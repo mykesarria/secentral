@@ -314,6 +314,8 @@ func renderUnboundFeaturesConfig(ctx context.Context, config map[string]string) 
 		HideIdentity:     config["hide_identity"] != "false",
 		LocalDomain:      config["local_domain"],
 		DomainForward:    config["domain_forward"],
+		UpstreamProfile:  config["dns_upstream_profile"],
+		UpstreamCustom:   config["dns_upstream_custom"],
 	}
 
 	return unboundconfig.RenderFeatures(cfg), nil

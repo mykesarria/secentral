@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net"
 	"net/netip"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -72,6 +73,26 @@ type FeaturesConfig struct {
 	HideIdentity     bool
 	LocalDomain      string
 	DomainForward    string
+	UpstreamProfile  string
+	UpstreamCustom   string
+}
+
+// forwardsToLoopback reports whether any upstream is on this machine, such as
+// the dnscrypt-proxy of the dnscrypt profile.
+func (cfg FeaturesConfig) forwardsToLoopback(entries []domainForwardEntry) bool {
+	profile := strings.ToLower(strings.TrimSpace(cfg.UpstreamProfile))
+	addresses := slices.Clone(profiles[profile])
+	if profile == "custom" {
+		addresses = strings.Fields(cfg.UpstreamCustom)
+	}
+	for _, entry := range entries {
+		addresses = append(addresses, entry.Servers...)
+	}
+	return slices.ContainsFunc(addresses, func(address string) bool {
+		host, _, _ := strings.Cut(address, "@")
+		ip, err := netip.ParseAddr(host)
+		return err == nil && ip.IsLoopback()
+	})
 }
 
 type domainForwardEntry struct {
@@ -200,6 +221,11 @@ func RenderFeatures(cfg FeaturesConfig) []byte {
 		privateDomains[entry.Domain] = struct{}{}
 	}
 
+	if cfg.forwardsToLoopback(forwardEntries) {
+		buf.WriteString("    # An upstream runs on this machine; Unbound refuses loopback by default\n")
+		buf.WriteString("    do-not-query-localhost: no\n")
+	}
+
 	if len(privateDomains) > 0 {
 		buf.WriteString("    # Local & Private Domain Protections (RFC 1918 / Active Directory)\n")
 		for d := range privateDomains {
@@ -251,12 +277,7 @@ func RenderForward(profile, custom string) ([]byte, error) {
 
 	tlsMode := false
 	plainMode := false
-	loopback := false
 	for _, address := range addresses {
-		host, _, _ := strings.Cut(address, "@")
-		if ip, err := netip.ParseAddr(host); err == nil && ip.IsLoopback() {
-			loopback = true
-		}
 		usesTLS, err := validateForwardAddress(address)
 		if err != nil {
 			return nil, err
@@ -273,9 +294,6 @@ func RenderForward(profile, custom string) ([]byte, error) {
 
 	var output bytes.Buffer
 	fmt.Fprintf(&output, "# SECENTRAL managed upstream profile: %s\n", profile)
-	if loopback {
-		output.WriteString("server:\n    do-not-query-localhost: no\n")
-	}
 	output.WriteString("forward-zone:\n")
 	output.WriteString("    name: \".\"\n")
 	if tlsMode {

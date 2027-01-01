@@ -106,24 +106,25 @@ func TestRenderForwardRejectsUnknownProfile(t *testing.T) {
 
 // Unbound refuses loopback upstreams unless told otherwise, which would leave
 // the DNSCrypt profile without answers.
-func TestRenderForwardAllowsLoopbackUpstream(t *testing.T) {
-	const option = "server:\n    do-not-query-localhost: no\n"
+func TestRenderFeaturesAllowsLoopbackUpstream(t *testing.T) {
 	for _, test := range []struct {
-		profile, custom string
-		want            bool
+		name   string
+		config FeaturesConfig
+		want   bool
 	}{
-		{"dnscrypt", "", true},
-		{"custom", "127.0.0.1@5300", true},
-		{"custom", "::1@5300", true},
-		{"quad9", "", false},
-		{"custom", "192.0.2.53", false},
+		{"dnscrypt", FeaturesConfig{UpstreamProfile: "dnscrypt"}, true},
+		{"custom IPv4", FeaturesConfig{UpstreamProfile: "custom", UpstreamCustom: "127.0.0.1@5300"}, true},
+		{"custom IPv6", FeaturesConfig{UpstreamProfile: "custom", UpstreamCustom: "::1@5300"}, true},
+		{"internal domain", FeaturesConfig{DomainForward: "corp.example 127.0.0.1"}, true},
+		{"quad9", FeaturesConfig{UpstreamProfile: "quad9"}, false},
+		{"unused custom value", FeaturesConfig{UpstreamProfile: "quad9", UpstreamCustom: "127.0.0.1"}, false},
+		{"remote custom", FeaturesConfig{UpstreamProfile: "custom", UpstreamCustom: "192.0.2.53"}, false},
 	} {
-		output, err := RenderForward(test.profile, test.custom)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if got := strings.Contains(string(output), option); got != test.want {
-			t.Errorf("%s %q: loopback option present = %v, want %v", test.profile, test.custom, got, test.want)
-		}
+		t.Run(test.name, func(t *testing.T) {
+			output := string(RenderFeatures(test.config))
+			if got := strings.Contains(output, "    do-not-query-localhost: no\n"); got != test.want {
+				t.Errorf("loopback option present = %v, want %v:\n%s", got, test.want, output)
+			}
+		})
 	}
 }

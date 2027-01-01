@@ -88,7 +88,7 @@ func requireUnboundForwardsToDNSCrypt(t *testing.T) {
 	}
 	directory := t.TempDir()
 	path := filepath.Join(directory, "unbound.conf")
-	content := fmt.Sprintf("server:\n    interface: 127.0.0.1\n    port: 5355\n    chroot: \"\"\n    username: \"\"\n    directory: %q\n    use-syslog: no\n%s", directory, forward)
+	content := fmt.Sprintf("server:\n    interface: 127.0.0.1\n    port: 5355\n    chroot: \"\"\n    username: \"\"\n    directory: %q\n    use-syslog: no\n%s\n%s", directory, RenderFeatures(FeaturesConfig{UpstreamProfile: "dnscrypt"}), forward)
 	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
