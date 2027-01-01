@@ -15,6 +15,14 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# A binary built without -trimpath carries the builder's home directory.
+for binary in "$ROOT"/dist/secentral-manager "$ROOT"/dist/secentral-netdaemon; do
+  if [[ -f "$binary" ]] && LC_ALL=C grep -aqE '/(home|root|Users)/[^/]+/go/|/root/go/' "$binary"; then
+    echo "$(basename -- "$binary") contains paths of the build machine; rebuild it with make build" >&2
+    exit 1
+  fi
+done
+
 mkdir -p "$STAGE/$PACKAGE_ROOT"
 # Copy only deliverable content into the staging tree. Excluding dependency
 # caches before copying avoids spending minutes duplicating node_modules/vendor

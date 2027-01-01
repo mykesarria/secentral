@@ -65,6 +65,13 @@ serves the API, the interface, authentication and the SQLite database without
 network privileges. The Net-Daemon is the only process allowed to interact with
 nftables, conntrack, interfaces and system services.
 
+## Download
+
+Packages are on the [releases page](https://github.com/mykesarria/secentral/releases),
+each with its SHA-256 checksum. They are pre-releases for testing. On a
+development version, the installer compiles the source again instead of using the
+bundled binaries.
+
 ## Development requirements
 
 - Linux;
@@ -297,5 +304,6 @@ SECENTRAL is free software under the
 warranty of any kind. Anyone who distributes a modified version, or lets other
 people use it over a network, must offer them the corresponding source code.
 
-Third-party libraries and fonts keep their own licenses; those of the interface
-are in [`cmd/manager/web/vendor/licenses`](cmd/manager/web/vendor/licenses).
+Third-party libraries and fonts keep their own licenses, listed in
+[`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt) and in
+[`cmd/manager/web/vendor/licenses`](cmd/manager/web/vendor/licenses).

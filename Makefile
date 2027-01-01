@@ -56,11 +56,11 @@ help:
 
 build:
 	@mkdir -p dist
-	CGO_ENABLED=0 $(GO) build -buildvcs=false \
+	CGO_ENABLED=0 $(GO) build -trimpath -buildvcs=false \
 		-ldflags="-s -w -X main.version=$(VERSION) -X main.buildTime=$(BUILD_TIME) -X main.commit=$(COMMIT)" \
 		-o $(BINARY_MANAGER) \
 		./cmd/manager
-	CGO_ENABLED=0 $(GO) build -buildvcs=false \
+	CGO_ENABLED=0 $(GO) build -trimpath -buildvcs=false \
 		-ldflags="-s -w" \
 		-o $(BINARY_DAEMON) \
 		./cmd/netdaemon

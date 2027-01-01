@@ -10,7 +10,8 @@
 4. Se alterar o README, atualize as duas versões: `README.md` (inglês) e
    `README.pt-BR.md`.
 5. Se alterar rotas, ações IPC ou páginas, execute `make docs-generate`.
-6. Atualize o documento da funcionalidade em `docs/features`.
+6. Se alterar dependências, execute `python3 scripts/collect-licenses.py`.
+7. Atualize o documento da funcionalidade em `docs/features`.
 
 Antes de enviar:
 
