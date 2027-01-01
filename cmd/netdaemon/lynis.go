@@ -584,7 +584,7 @@ func parseLynisReport(path string) (model.LynisScanResult, error) {
 		case "hardening_index":
 			result.HardeningIndex = boundedLynisInt(value, 0, 100)
 			recognizedFields++
-		case "tests_performed":
+		case "lynis_tests_done":
 			result.TestsPerformed = boundedLynisInt(value, 0, 100000)
 			recognizedFields++
 		case "warning[]", "suggestion[]":

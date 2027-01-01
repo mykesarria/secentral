@@ -12,7 +12,7 @@ func TestParseLynisReportNormalizesFindings(t *testing.T) {
 	data := strings.Join([]string{
 		"lynis_version=3.1.4",
 		"hardening_index=82",
-		"tests_performed=245",
+		"lynis_tests_done=245",
 		"warning[]=SSH-7408|Review SSH settings|sshd_config|Disable weak options|",
 		"suggestion[]=KRNL-6000|Review kernel sysctl values|sysctl|Apply hardened values|",
 	}, "\n") + "\n"
@@ -102,7 +102,7 @@ func TestParseLynisReportRejectsUnrecognizedContent(t *testing.T) {
 
 func TestParseLynisReportUsesUnknownHardeningSentinel(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "report.dat")
-	if err := os.WriteFile(path, []byte("lynis_version=3.1.4\ntests_performed=12\n"), 0600); err != nil {
+	if err := os.WriteFile(path, []byte("lynis_version=3.1.4\nlynis_tests_done=12\n"), 0600); err != nil {
 		t.Fatal(err)
 	}
 	got, err := parseLynisReport(path)

@@ -3,6 +3,7 @@ package unboundconfig
 import (
 	"bytes"
 	"fmt"
+	"path/filepath"
 	"strings"
 )
 
@@ -15,7 +16,12 @@ type DNSCryptConfig struct {
 	RequireNoFilter   bool     // Default: false
 	AnonymizedDNS     bool     // Default: false
 	FallbackResolvers []string // Default: 9.9.9.9:53, 1.1.1.1:53
+	CacheDir          string   // Default: /var/cache/dnscrypt-proxy
 }
+
+// dnscryptListKey verifies the lists published by the DNSCrypt project. Keep
+// the classic Minisign key: releases before 2.1.22 do not know Minisign 2.
+const dnscryptListKey = "RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3"
 
 // DefaultDNSCryptConfig returns standard hardened defaults for SECENTRAL.
 func DefaultDNSCryptConfig() DNSCryptConfig {
@@ -69,10 +75,27 @@ func RenderDNSCryptConfig(cfg DNSCryptConfig) []byte {
 	buf.WriteString("netprobe_address = '9.9.9.9:53'\n")
 	buf.WriteString("offline_mode = false\n")
 
+	cacheDir := cfg.CacheDir
+	if cacheDir == "" {
+		cacheDir = "/var/cache/dnscrypt-proxy"
+	}
+	lists := []string{"public-resolvers"}
+	if cfg.AnonymizedDNS {
+		lists = append(lists, "relays")
+	}
+	for _, list := range lists {
+		fmt.Fprintf(&buf, "\n[sources.'%s']\n", list)
+		fmt.Fprintf(&buf, "urls = ['https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/%[1]s.md', 'https://download.dnscrypt.info/resolvers-list/v3/%[1]s.md']\n", list)
+		fmt.Fprintf(&buf, "cache_file = %q\n", filepath.Join(cacheDir, list+".md"))
+		fmt.Fprintf(&buf, "minisign_key = '%s'\n", dnscryptListKey)
+		buf.WriteString("refresh_delay = 73\n")
+		buf.WriteString("prefix = ''\n")
+	}
+
 	if cfg.AnonymizedDNS {
 		buf.WriteString("\n[anonymized_dns]\n")
 		buf.WriteString("routes = [\n")
-		buf.WriteString("    { server_name='*', via=['anon-cs-pt', 'anon-cs-es', 'anon-cs-fr'] }\n")
+		buf.WriteString("    { server_name='*', via=['anon-cs-pt', 'anon-cs-fr'] }\n")
 		buf.WriteString("]\n")
 	}
 

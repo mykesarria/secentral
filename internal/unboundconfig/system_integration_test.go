@@ -1,12 +1,16 @@
 package unboundconfig
 
 import (
+	"bytes"
+	"context"
 	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
+	"time"
 )
 
 // Checks the generated files with the distribution's own programs. Run with
@@ -37,18 +41,40 @@ func TestSystemUnboundAcceptsGeneratedConfig(t *testing.T) {
 	}
 }
 
-func TestSystemDNSCryptAcceptsGeneratedConfig(t *testing.T) {
+// Resolves a name through the encrypted upstreams, as the DNSCrypt profile does.
+func TestSystemDNSCryptResolves(t *testing.T) {
 	requireSystemPackages(t)
 	for _, anonymized := range []bool{false, true} {
-		config := DefaultDNSCryptConfig()
-		config.AnonymizedDNS = anonymized
-		path := filepath.Join(t.TempDir(), "dnscrypt-proxy.toml")
-		if err := os.WriteFile(path, RenderDNSCryptConfig(config), 0o644); err != nil {
-			t.Fatal(err)
-		}
-		output, err := exec.Command("dnscrypt-proxy", "-config", path, "-check").CombinedOutput()
-		if err != nil || strings.Contains(string(output), "[FATAL]") {
-			t.Errorf("anonymized=%v: %v: %s", anonymized, err, output)
-		}
+		t.Run(fmt.Sprintf("anonymized=%v", anonymized), func(t *testing.T) {
+			directory := t.TempDir()
+			config := DefaultDNSCryptConfig()
+			config.AnonymizedDNS = anonymized
+			config.CacheDir = directory
+			path := filepath.Join(directory, "dnscrypt-proxy.toml")
+			if err := os.WriteFile(path, RenderDNSCryptConfig(config), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			if output, err := exec.Command("dnscrypt-proxy", "-config", path, "-check").CombinedOutput(); err != nil {
+				t.Fatalf("configuration refused: %v: %s", err, output)
+			}
+			ctx, cancel := context.WithCancel(context.Background())
+			command := exec.CommandContext(ctx, "dnscrypt-proxy", "-config", path)
+			var output bytes.Buffer
+			command.Stdout, command.Stderr = &output, &output
+			if err := command.Start(); err != nil {
+				t.Fatal(err)
+			}
+			stop := sync.OnceFunc(func() { cancel(); _ = command.Wait() })
+			defer stop()
+			var answer []byte
+			for deadline := time.Now().Add(60 * time.Second); time.Now().Before(deadline); time.Sleep(time.Second) {
+				answer, _ = exec.Command("dig", "+short", "+time=3", "+tries=1", "@127.0.0.1", "-p", "5354", "one.one.one.one", "A").Output()
+				if strings.Contains(string(answer), "1.1.1.1") {
+					return
+				}
+			}
+			stop()
+			t.Fatalf("no answer through dnscrypt-proxy (%q): %s", answer, output.String())
+		})
 	}
 }

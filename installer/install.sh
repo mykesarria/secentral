@@ -1519,7 +1519,7 @@ PACKAGES=(
   openssl
   python3
   sqlite3
-  dnsutils           # for dig (health check)
+  bind9-dnsutils     # for dig (health check)
   dnsmasq-base        # dnsmasq binary only; SECENTRAL owns its isolated DHCP unit
 )
 
