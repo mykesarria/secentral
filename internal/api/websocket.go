@@ -72,12 +72,12 @@ type Hub struct {
 	// Peak accumulators — updated on every 2-second poll, reset after each
 	// 30-second history write. Capture the true maximum rate seen within the
 	// window regardless of which instant the snapshot happens to fall on.
-	peakRX          float64
-	peakTX          float64
-	peakLANRX       float64
-	peakLANTX       float64
-	peakDiskRead    float64
-	peakDiskWrite   float64
+	peakRX        float64
+	peakTX        float64
+	peakLANRX     float64
+	peakLANTX     float64
+	peakDiskRead  float64
+	peakDiskWrite float64
 }
 
 func (h *Hub) SetDNSTelemetry(source DNSTelemetrySource) {

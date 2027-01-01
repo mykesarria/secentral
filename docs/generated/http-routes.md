@@ -116,7 +116,7 @@ Total: **119 rotas**, sendo **110 APIs**.
 | `POST` | `/api/vpn/control/{action}` | admin | `cmd/manager/main.go:1044` | `webui/src/features/vpn/vpn.api.ts` |
 | `GET` | `/api/vpn/overview` | authenticated | `cmd/manager/main.go:1036` | `webui/src/features/vpn/vpn.api.ts` |
 | `POST` | `/api/vpn/peers/provision` | admin | `cmd/manager/main.go:1041` | `webui/src/features/vpn/vpn.api.ts` |
-| `GET` | `/api/ws/metrics` | authenticated | `internal/api/websocket.go:349` | `webui/src/app/useShellRuntime.ts` |
+| `GET` | `/api/ws/metrics` | authenticated | `internal/api/websocket.go:407` | `webui/src/app/useShellRuntime.ts` |
 | `GET` | `/app` | public | `cmd/manager/main.go:785` | — |
 | `GET` | `/app/` | public | `cmd/manager/main.go:786` | — |
 | `GET` | `/favicon.ico` | public | `cmd/manager/main.go:745` | — |

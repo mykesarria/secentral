@@ -110,9 +110,6 @@ for needle in [
     'padding: 0 16px !important;',
     '.dashboard-traffic-card > .dashboard-traffic-inline-legend',
     'position: static;',
-    'flex-direction: row !important;',
-    'flex-wrap: nowrap !important;',
-    'justify-content: center !important;',
     'height: 100% !important;',
     '.dashboard-dns-donut-chart-container > canvas',
     'z-index: 1;',
@@ -127,6 +124,11 @@ legend_block = dashboard_css.split(
     '.dashboard-traffic-card > .dashboard-traffic-inline-legend',
     1,
 )[1].split('}', 1)[0]
+# The legend stays horizontal through selector specificity, and wraps so that the
+# four-item Gateway legend never overflows a narrow card.
+for needle in ['flex-direction: row;', 'flex-wrap: wrap;', 'justify-content: center;']:
+    if needle not in legend_block:
+        errors.append(f'traffic legend layout contract missing {needle!r}')
 if 'position: absolute' in legend_block:
     errors.append('traffic legend must not use absolute positioning')
 if '<Motion\n            as="div"\n            :id="cpuBarId"' in require(

@@ -44,10 +44,10 @@ type DashboardMetricSample struct {
 	// Peak values — highest instantaneous reading observed during the 30-second
 	// window before this sample was written. Zero means no peak was tracked
 	// (e.g. rows recorded before this field was added).
-	RXMbpsPeak       float64
-	TXMbpsPeak       float64
-	LANRXMbpsPeak    float64
-	LANTXMbpsPeak    float64
+	RXMbpsPeak        float64
+	TXMbpsPeak        float64
+	LANRXMbpsPeak     float64
+	LANTXMbpsPeak     float64
 	DiskReadMbpsPeak  float64
 	DiskWriteMbpsPeak float64
 }
@@ -84,10 +84,10 @@ type DashboardTimelinePoint struct {
 	DNSAllowed          uint64    `json:"dns_allowed"`
 	// Peak fields — MAX of the per-sample peaks within the bucket.
 	// Zero means no peak data was recorded (rows pre-dating this feature).
-	RXMbpsPeak       float64 `json:"rx_mbps_peak"`
-	TXMbpsPeak       float64 `json:"tx_mbps_peak"`
-	LANRXMbpsPeak    float64 `json:"lan_rx_mbps_peak"`
-	LANTXMbpsPeak    float64 `json:"lan_tx_mbps_peak"`
+	RXMbpsPeak        float64 `json:"rx_mbps_peak"`
+	TXMbpsPeak        float64 `json:"tx_mbps_peak"`
+	LANRXMbpsPeak     float64 `json:"lan_rx_mbps_peak"`
+	LANTXMbpsPeak     float64 `json:"lan_tx_mbps_peak"`
 	DiskReadMbpsPeak  float64 `json:"disk_read_mbps_peak"`
 	DiskWriteMbpsPeak float64 `json:"disk_write_mbps_peak"`
 }

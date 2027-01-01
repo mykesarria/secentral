@@ -14,7 +14,6 @@ import (
 	"time"
 )
 
-
 const networkManagerResolverMode = "networkmanager"
 
 type networkManagerDNSState struct {
@@ -300,7 +299,6 @@ func takeoverNetworkManagerDNSLegacy(ctx context.Context, d *Dispatcher, uuid st
 	_ = os.Remove(backup)
 	return nil
 }
-
 
 func networkManagerProfileUsesLocalUnbound(ctx context.Context, d *Dispatcher) (bool, string) {
 	uuid, managed, err := activeNetworkManagerConnection(ctx, d)

@@ -16,6 +16,7 @@ foi alterado.
 | Arquivo | Conteúdo |
 |---|---|
 | `sqlite.go` | abertura, fechamento e migrações |
+| `sqlite_dashboard.go` | migração das colunas de métricas do Dashboard |
 | `connections.go` | logs de conexão, timeline e métricas do dashboard |
 | `firewall.go` | regras de firewall e NAT |
 | `network.go` | interfaces, rotas, gateways, DHCP e inventário de rede |

@@ -896,7 +896,6 @@ func restoreDNS(ctx context.Context, d *Dispatcher) error {
 		return nil
 	}
 
-
 	resolvedMode := strings.HasPrefix(mode, "resolved-") || mode == "resolved"
 	if resolvedMode || systemdUnitLoaded(ctx, "systemd-resolved.service") {
 		revertResolvedLink(ctx, d)
