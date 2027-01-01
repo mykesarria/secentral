@@ -13,15 +13,10 @@ import (
 
 var failedRulesPattern = regexp.MustCompile(`(?i)(?:rules[_ -]?)?failed['\"]?\s*[:=]\s*([0-9]+)`)
 
-// Suricata 7 resolves unix-command.filename relative to the build-time
-// local-state base directory (typically /var on Debian/Ubuntu). It does not
-// resolve it relative to run-dir and an absolute value is not portable. Using
-// var/run's relative suffix lands on /var/run/suricata, which is the same
-// runtime directory as /run/suricata on supported systemd distributions.
-const (
-	controlSocketConfigValue = "run/suricata/secentral-command.socket"
-	controlSocketPath        = "/run/suricata/secentral-command.socket"
-)
+// Keep this path absolute. Suricata resolves a relative unix-command.filename
+// against a build-time directory that changed from /var to /var/run/suricata
+// between versions 7 and 8; both use an absolute path unchanged.
+const controlSocketPath = "/run/suricata/secentral-command.socket"
 
 var candidateControlSocketPaths = []string{
 	"/run/suricata/secentral-command.socket",

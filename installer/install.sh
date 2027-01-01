@@ -2913,9 +2913,8 @@ outputs:
 run-dir: /run/suricata/
 unix-command:
   enabled: yes
-  # Suricata resolves this relative to its build-time local-state directory.
-  # Debian/Ubuntu use /var, so it becomes /var/run/suricata/... == /run/suricata/....
-  filename: run/suricata/secentral-command.socket
+  # Keep this absolute: Suricata 7 and 8 resolve relative paths differently.
+  filename: /run/suricata/secentral-command.socket
 
 logging:
   default-log-level: notice
@@ -2998,7 +2997,7 @@ ExecReload=
 ExecStop=
 RuntimeDirectory=suricata
 RuntimeDirectoryMode=0755
-ExecStart=$(command -v suricata) --init-errors-fatal -c ${SURICATA_CONF} --pidfile /run/suricata.pid --set unix-command.enabled=yes --set unix-command.filename=run/suricata/secentral-command.socket --af-packet
+ExecStart=$(command -v suricata) --init-errors-fatal -c ${SURICATA_CONF} --pidfile /run/suricata.pid --set unix-command.enabled=yes --set unix-command.filename=/run/suricata/secentral-command.socket --af-packet
 # Capture mode is explicit in ExecStart. The dashboard rewrites this line to
 # -q 0 for IPS, so a missing environment file can never erase the runmode.
 # A failed managed start is returned to the web interface. The Manager owns

@@ -217,13 +217,11 @@ a seção `af-packet` está correta na YAML. O controle passa exclusivamente por
 
 - `run-dir: /run/suricata/`;
 - `unix-command.enabled: yes`;
-- `unix-command.filename: run/suricata/secentral-command.socket`.
+- `unix-command.filename: /run/suricata/secentral-command.socket`.
 
-O valor de `unix-command.filename` precisa ser **relativo**: no Suricata 7 ele é
-resolvido a partir do `localstatedir` usado na compilação, e não de `run-dir`.
-Nos pacotes Debian/Ubuntu (`--localstatedir=/var`), o valor acima vira
-`/var/run/suricata/secentral-command.socket`, equivalente a
-`/run/suricata/secentral-command.socket`.
+O valor de `unix-command.filename` precisa ser **absoluto**: o diretório usado
+para resolver um caminho relativo mudou de `/var` para `/var/run/suricata` entre
+o Suricata 7 e o 8. As duas versões aceitam o caminho absoluto sem alterá-lo.
 
 O readiness continua consultando `uptime`, `capture-mode`, `ruleset-stats` e
 `iface-list` pelo `suricatasc`, esperando `AF_PACKET` no IDS e `NFQ` no IPS sem

@@ -220,7 +220,7 @@ grep -q '/var/lib/secentral/dhcp/dnsmasq.leases rw,' installer/install.sh \
   || fail "dnsmasq AppArmor lease database allowance is missing"
 grep -q '^configure_dnsmasq_apparmor$' installer/install.sh \
   || fail "dnsmasq AppArmor policy is not applied by the installer"
-grep -q 'filename: run/suricata/secentral-command.socket' internal/template/writer.go \
+grep -q 'filename: /run/suricata/secentral-command.socket' internal/template/writer.go \
   || fail "managed Suricata control socket path is missing"
 grep -q 'RuntimeDirectory=suricata' internal/suricata/manager.go \
   || fail "Suricata runtime socket directory is not managed by systemd"

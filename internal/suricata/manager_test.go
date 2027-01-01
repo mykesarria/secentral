@@ -451,7 +451,7 @@ func TestWriteConfigDisablesSystemdRestartLoop(t *testing.T) {
 		t.Fatalf("IDS environment must explicitly select AF_PACKET capture: %q", environment)
 	}
 	if !strings.Contains(string(dropIn), "--set unix-command.enabled=yes") ||
-		!strings.Contains(string(dropIn), "--set unix-command.filename="+controlSocketConfigValue) {
+		!strings.Contains(string(dropIn), "--set unix-command.filename="+controlSocketPath) {
 		t.Fatalf("managed Suricata unit must pin the standard-mode command socket without --unix-socket:\n%s", dropIn)
 	}
 	if strings.Contains(string(dropIn), "$SURICATA_CAPTURE_ARGS") || strings.Contains(string(dropIn), "EnvironmentFile=") {

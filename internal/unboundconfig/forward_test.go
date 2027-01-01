@@ -103,3 +103,27 @@ func TestRenderForwardRejectsUnknownProfile(t *testing.T) {
 		t.Fatal("expected unknown profile to be rejected")
 	}
 }
+
+// Unbound refuses loopback upstreams unless told otherwise, which would leave
+// the DNSCrypt profile without answers.
+func TestRenderForwardAllowsLoopbackUpstream(t *testing.T) {
+	const option = "server:\n    do-not-query-localhost: no\n"
+	for _, test := range []struct {
+		profile, custom string
+		want            bool
+	}{
+		{"dnscrypt", "", true},
+		{"custom", "127.0.0.1@5300", true},
+		{"custom", "::1@5300", true},
+		{"quad9", "", false},
+		{"custom", "192.0.2.53", false},
+	} {
+		output, err := RenderForward(test.profile, test.custom)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := strings.Contains(string(output), option); got != test.want {
+			t.Errorf("%s %q: loopback option present = %v, want %v", test.profile, test.custom, got, test.want)
+		}
+	}
+}

@@ -175,7 +175,7 @@ detect-engine:
   - profile: medium
   - sgh-mpm-context: single
 
-# Suricata 7 exception-policy=auto is fail-closed in IPS mode and ignored in
+# exception-policy=auto is fail-closed in IPS mode and ignored in
 # passive IDS mode. Do not override individual memcap policies with bypass.
 exception-policy: auto
 
@@ -254,17 +254,15 @@ outputs:
             threads: no
             deltas: yes
 
-# Explicitly set the run directory for runtime state. Suricata resolves the
-# unix-command filename relative to its build-time local-state base directory,
-# not relative to run-dir. Debian/Ubuntu use /var, so this relative value maps
-# to /var/run/suricata/... (the same runtime directory as /run/suricata/).
+# Runtime state directory, created by the managed systemd unit.
 run-dir: /run/suricata/
 
 unix-command:
   enabled: yes
-  # Keep this relative. --unix-socket is intentionally not used because that
-  # CLI option selects the UNIX_SOCKET capture runmode.
-  filename: run/suricata/secentral-command.socket
+  # Keep this absolute: Suricata 7 and 8 resolve relative paths differently.
+  # --unix-socket is intentionally not used because that CLI option selects the
+  # UNIX_SOCKET capture runmode.
+  filename: /run/suricata/secentral-command.socket
 
 logging:
   default-log-level: notice

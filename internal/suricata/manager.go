@@ -183,7 +183,7 @@ Restart=no
 RestartSec=10s
 KillSignal=SIGTERM
 TimeoutStopSec=45s
-`, binary, paths.ConfigFile, controlSocketConfigValue, captureArgs)
+`, binary, paths.ConfigFile, controlSocketPath, captureArgs)
 	if err := atomicWrite(paths.ServiceDropIn, []byte(serviceDropIn), 0644); err != nil {
 		return fmt.Errorf("write Suricata systemd override: %w", err)
 	}

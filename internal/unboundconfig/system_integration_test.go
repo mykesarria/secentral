@@ -70,6 +70,7 @@ func TestSystemDNSCryptResolves(t *testing.T) {
 			for deadline := time.Now().Add(60 * time.Second); time.Now().Before(deadline); time.Sleep(time.Second) {
 				answer, _ = exec.Command("dig", "+short", "+time=3", "+tries=1", "@127.0.0.1", "-p", "5354", "one.one.one.one", "A").Output()
 				if strings.Contains(string(answer), "1.1.1.1") {
+					requireUnboundForwardsToDNSCrypt(t)
 					return
 				}
 			}
@@ -77,4 +78,32 @@ func TestSystemDNSCryptResolves(t *testing.T) {
 			t.Fatalf("no answer through dnscrypt-proxy (%q): %s", answer, output.String())
 		})
 	}
+}
+
+func requireUnboundForwardsToDNSCrypt(t *testing.T) {
+	t.Helper()
+	forward, err := RenderForward("dnscrypt", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	directory := t.TempDir()
+	path := filepath.Join(directory, "unbound.conf")
+	content := fmt.Sprintf("server:\n    interface: 127.0.0.1\n    port: 5355\n    chroot: \"\"\n    username: \"\"\n    directory: %q\n    use-syslog: no\n%s", directory, forward)
+	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	command := exec.CommandContext(ctx, "unbound", "-d", "-c", path)
+	if err := command.Start(); err != nil {
+		t.Fatal(err)
+	}
+	defer func() { cancel(); _ = command.Wait() }()
+	var answer []byte
+	for deadline := time.Now().Add(15 * time.Second); time.Now().Before(deadline); time.Sleep(500 * time.Millisecond) {
+		answer, _ = exec.Command("dig", "+short", "+time=3", "+tries=1", "@127.0.0.1", "-p", "5355", "one.one.one.one", "A").Output()
+		if strings.Contains(string(answer), "1.1.1.1") {
+			return
+		}
+	}
+	t.Fatalf("Unbound did not answer through dnscrypt-proxy: %q", answer)
 }

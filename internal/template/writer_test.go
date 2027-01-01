@@ -34,7 +34,7 @@ func TestWriteSuricataConfigUsesManagedRulesAndLightweightOutputs(t *testing.T) 
 		"reassembly:\n    memcap: 64mb",
 		"run-dir: /run/suricata/",
 		"unix-command:\n  enabled: yes",
-		"filename: run/suricata/secentral-command.socket",
+		"filename: /run/suricata/secentral-command.socket",
 		"mmap-locked: no",
 		"filename: /tmp/secentral-logs/suricata-eve.json",
 		"verdict: yes",
@@ -83,7 +83,7 @@ func TestWriteSuricataConfigIPSIsFailClosed(t *testing.T) {
 		"nfq:\n  mode: accept\n  fail-open: no",
 		"run-dir: /run/suricata/",
 		"unix-command:\n  enabled: yes",
-		"filename: run/suricata/secentral-command.socket",
+		"filename: /run/suricata/secentral-command.socket",
 	} {
 		if !strings.Contains(config, required) {
 			t.Errorf("generated IPS config is missing %q", required)

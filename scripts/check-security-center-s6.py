@@ -74,7 +74,7 @@ for m in ('SURICATA_CAPTURE_ARGS=', "RuntimeDirectory=suricata", " --af-packet")
     require(suricata,m,"Suricata managed unit")
 forbid(suricata,'$SURICATA_CAPTURE_ARGS',"Suricata capture mode environment expansion")
 require(installer,'SURICATA_CAPTURE_ARGS="--af-packet"',"Suricata explicit IDS capture mode")
-for m in ("unix-command:", "filename: run/suricata/secentral-command.socket"):
+for m in ("unix-command:", "filename: /run/suricata/secentral-command.socket"):
     require(text("internal/template/writer.go"),m,"Suricata YAML control socket")
 for m in ("capture-mode", "AF_PACKET", "NFQ"):
     require(control,m,"Suricata readiness capture validation")

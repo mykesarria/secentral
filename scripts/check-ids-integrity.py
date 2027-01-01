@@ -63,8 +63,8 @@ require("--unix-socket=/run/suricata/secentral-command.socket" not in manager an
 require('SURICATA_CAPTURE_ARGS=' in manager and 'SURICATA_CAPTURE_ARGS="--af-packet"' in installer and
         ' --af-packet' in manager and ' --af-packet' in installer and '$SURICATA_CAPTURE_ARGS' not in manager,
         "Suricata IDS capture mode is not explicit in the effective ExecStart")
-require('unix-command:' in template and 'enabled: yes' in template and 'filename: run/suricata/secentral-command.socket' in template,
-        "Suricata control socket must use Suricata's relative local-state semantics")
+require('unix-command:' in template and 'enabled: yes' in template and 'filename: /run/suricata/secentral-command.socket' in template,
+        "Suricata control socket must use an absolute path")
 require("isSuricataStartupDiagnostic" in suricata_runtime and 'strings.Contains(lower, "error")' not in suricata_runtime,
         "Suricata startup diagnostics still misclassify NFQ counters such as Errors 0")
 print("PASS: DNS quick-block IPC, Suricata capture/control separation, telemetry, DoT canary, catalog-aware feed trust and LKG invariants")

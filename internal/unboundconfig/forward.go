@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"fmt"
 	"net"
+	"net/netip"
 	"strconv"
 	"strings"
 )
@@ -250,7 +251,12 @@ func RenderForward(profile, custom string) ([]byte, error) {
 
 	tlsMode := false
 	plainMode := false
+	loopback := false
 	for _, address := range addresses {
+		host, _, _ := strings.Cut(address, "@")
+		if ip, err := netip.ParseAddr(host); err == nil && ip.IsLoopback() {
+			loopback = true
+		}
 		usesTLS, err := validateForwardAddress(address)
 		if err != nil {
 			return nil, err
@@ -267,6 +273,9 @@ func RenderForward(profile, custom string) ([]byte, error) {
 
 	var output bytes.Buffer
 	fmt.Fprintf(&output, "# SECENTRAL managed upstream profile: %s\n", profile)
+	if loopback {
+		output.WriteString("server:\n    do-not-query-localhost: no\n")
+	}
 	output.WriteString("forward-zone:\n")
 	output.WriteString("    name: \".\"\n")
 	if tlsMode {
