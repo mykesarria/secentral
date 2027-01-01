@@ -26,7 +26,7 @@ VERSION         ?= $(shell git describe --tags --always --dirty 2>/dev/null || c
 BUILD_TIME      ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 COMMIT          ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
 
-.PHONY: help build frontend frontend-check frontend-assets-check build-all package-source package-evidence package-release install run-manager run-daemon format format-check check-contracts docs-generate docs-check test test-backend test-nftables test-frontend check-test-only check-fix-scope check-connections-phase1-scope test-frontend-behavior test-frontend-behavior-optional lint verify clean setup-group
+.PHONY: help build frontend frontend-check frontend-assets-check build-all package-source package-evidence package-release install run-manager run-daemon format format-check check-contracts docs-generate docs-check privacy-check test test-backend test-nftables test-frontend check-test-only check-fix-scope check-connections-phase1-scope test-frontend-behavior test-frontend-behavior-optional lint verify clean setup-group
 
 help:
 	@printf '%s\n' \
@@ -45,6 +45,7 @@ help:
 	  '  make build-all       Build frontend and both Go binaries' \
 	  '  make docs-generate   Regenerate architecture inventories' \
 	  '  make docs-check      Verify generated inventories are current' \
+	  '  make privacy-check   Search the files to publish for secrets and personal data' \
 	  '  make verify          Run the full project validation' \
 	  '  make package-source  Create a reproducible source package' \
 	  '  make package-evidence Package reports and archived references' \
@@ -170,6 +171,11 @@ check-contracts:
 
 docs-generate:
 	python3 scripts/generate-architecture-inventory.py
+
+# Needs a Git checkout: reads only the files that would be published.
+privacy-check:
+	bash scripts/test-check-publication.sh
+	python3 scripts/check-publication.py
 
 docs-check:
 	python3 scripts/generate-architecture-inventory.py --check

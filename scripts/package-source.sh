@@ -23,6 +23,9 @@ rsync -a \
   --exclude '/.git/' \
   --exclude '/.agents/' \
   --exclude '/.codex/' \
+  --exclude '/docs/debug/' \
+  --exclude '/.private-terms' \
+  --exclude '/netdaemon' \
   --exclude '/node_modules/' \
   --exclude '/webui/node_modules/' \
   --exclude '/vendor/' \

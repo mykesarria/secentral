@@ -6,6 +6,21 @@ OPNsense e pfSense, mas projetado para dois cenários de proteção:
 - **Host:** protege somente a máquina onde o SECENTRAL está instalado;
 - **Gateway:** atua como firewall de borda para os dispositivos da rede LAN.
 
+![Dashboard do SECENTRAL no modo Gateway](docs/screenshots/dashboard.png)
+
+| Firewall | Rede |
+|---|---|
+| ![Regras de firewall](docs/screenshots/firewall.png) | ![Interfaces e VLANs](docs/screenshots/rede.png) |
+| **DNS** | **Conexões** |
+| ![Unbound e eventos DNS](docs/screenshots/dns.png) | ![Fluxos observados](docs/screenshots/conexoes.png) |
+| **VPN WireGuard** | **Segurança** |
+| ![Túnel e pares](docs/screenshots/vpn.png) | ![Central de Segurança](docs/screenshots/seguranca.png) |
+
+Há também um [tema claro](docs/screenshots/dashboard-claro.png). As capturas usam
+dados fictícios.
+
+## Como funciona
+
 No **modo Host**, uma instalação nova é isolada por padrão: `INPUT` usa política
 `DROP` e SSH, painel Web, ICMP de diagnóstico e exposição DNS começam
 desabilitados. Loopback e conexões `established,related` continuam permitidos;
@@ -190,6 +205,15 @@ binário Go. As telas editáveis de `/app` ficam em `webui/src/features`. O
 material em `webui/legacy` é somente fixture histórico de migração/paridade e
 não é servido. Os componentes de shell e paridade em `webui/src/generated` são
 gerados e não devem ser editados diretamente.
+
+## Segurança e privacidade
+
+- [Política de segurança](SECURITY.md): como relatar falhas e onde ficam os segredos;
+- [Privacidade e proteção de dados](docs/privacy.md): o que é gravado, por quanto
+  tempo e o que sai da máquina;
+- [Como contribuir](CONTRIBUTING.md).
+
+Execute `make privacy-check` antes de publicar qualquer alteração.
 
 ## Documentação
 
