@@ -136,13 +136,21 @@ apenas em clientes que tentam encaminhar TCP/UDP 853 da LAN para a Internet.
 Quando **Bloquear bypass de DNS** está habilitado e o Unbound está ativo, o
 Net-Daemon mantém duas cadeias nftables próprias:
 
-- DNS clássico TCP/UDP porta 53 originado na LAN é redirecionado para o
+- DNS clássico TCP/UDP porta 53 originado na LAN e em cada rede DHCP ativa
+  (VLANs incluídas) é redirecionado para o
   Unbound local; o IP originalmente solicitado continua observável no
   conntrack;
 - DNS-over-TLS e DNS-over-QUIC externos em TCP/UDP porta 853 são registrados
-  via NFLOG e bloqueados antes das permissões gerais LAN → WAN;
+  via NFLOG e bloqueados antes das permissões gerais LAN → WAN, nas mesmas
+  interfaces;
 - DNS-over-HTTPS em porta 443 não é classificado apenas pela porta e permanece
   uma camada futura baseada em inteligência de destinos.
+
+A cobertura acompanha as redes DHCP: ativar ou remover uma VLAN atualiza as duas
+cadeias na mesma transação. O Unbound escuta no gateway de todas essas redes,
+inclusive nas que anunciam um DNS externo, pois suas consultas também são
+redirecionadas. Uma VLAN sem DHCP do SECENTRAL não tem resolvedor local e não é
+coberta pelo Anti-Bypass.
 
 O estado exibido separa a opção persistida da política efetivamente encontrada
 no kernel. Salvar a configuração, reiniciar o firewall, reconectar a WAN ou

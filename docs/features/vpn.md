@@ -28,7 +28,9 @@ domínio de broadcast 802.1Q até o cliente remoto.
   interface WAN/Host antes do serviço subir; ao parar ou desativar, a cadeia
   `vpn_input` é esvaziada e a permissão é removida;
 - no modo Gateway, cada par recebe regras IPv4 limitadas às LANs/VLANs
-  selecionadas, com Internet via NAT apenas quando explicitamente habilitada;
+  selecionadas, com Internet via NAT apenas quando explicitamente habilitada; a
+  opção Internet libera somente a saída pela WAN e se soma às redes selecionadas,
+  sem abrir nenhuma outra LAN/VLAN;
 - o gerador possui os modos **Dispositivo remoto** e **Ligação entre filiais**;
   no segundo, recebe redes locais e redes pertencentes à filial, gera o perfil
   remoto uma única vez e aplica regras simétricas local → filial e filial →
@@ -45,7 +47,8 @@ Rotas `0.0.0.0/0` e `::/0` continuam recusadas no `AllowedIPs` do lado servidor,
 evitando que um par reivindique todo o roteamento do appliance. Um perfil remoto
 pode receber `0.0.0.0/0` somente pelo controle explícito “Internet pelo
 SECENTRAL”; nesse caso o tráfego entra por `secentral-wg0`, passa pela regra do
-par e usa o masquerade da WAN. Redes pertencentes a pares distintos não podem se
+par, restrita à interface WAN, e usa o masquerade da WAN. Destinos internos que
+não foram selecionados para o par continuam bloqueados. Redes pertencentes a pares distintos não podem se
 sobrepor.
 
 Uma ligação entre filiais é uma VPN **roteada em camada 3**. Ela oferece uma

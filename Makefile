@@ -26,7 +26,7 @@ VERSION         ?= $(shell git describe --tags --always --dirty 2>/dev/null || c
 BUILD_TIME      ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 COMMIT          ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
 
-.PHONY: help build frontend frontend-check frontend-assets-check build-all package-source package-evidence package-release install run-manager run-daemon format format-check check-contracts docs-generate docs-check test test-backend test-frontend check-test-only check-fix-scope check-connections-phase1-scope test-frontend-behavior test-frontend-behavior-optional lint verify clean setup-group
+.PHONY: help build frontend frontend-check frontend-assets-check build-all package-source package-evidence package-release install run-manager run-daemon format format-check check-contracts docs-generate docs-check test test-backend test-nftables test-frontend check-test-only check-fix-scope check-connections-phase1-scope test-frontend-behavior test-frontend-behavior-optional lint verify clean setup-group
 
 help:
 	@printf '%s\n' \
@@ -35,6 +35,7 @@ help:
 	  '  make format-check    Check Go formatting without changing files' \
 	  '  make check-contracts Validate current routes, IPC, SQL and cumulative invariants' \
 	  '  make test-backend    Run Go tests with race detector and coverage' \
+	  '  make test-nftables   Load the generated policy in an isolated network namespace' \
 	  '  make test-frontend   Type-check and build the Vue frontend' \
 	  '  make check-fix-scope Validate the cumulative technical closure contract for phases 1-6' \
 	  '  make test-frontend-behavior Run browser-based functional frontend checks' \
@@ -179,6 +180,12 @@ test: test-backend
 test-backend:
 	$(GO) test ./... -race -cover -coverprofile=coverage.out
 	$(GO) tool cover -func=coverage.out | tail -1
+
+# Needs unprivileged user namespaces (or root). The host firewall is not touched.
+test-nftables:
+	$(GO) test -c -o .nftables.test ./internal/netlink
+	unshare -rn env SECENTRAL_TEST_NFTABLES=1 ./.nftables.test -test.run TestKernel -test.v; \
+	  status=$$?; rm -f .nftables.test; exit $$status
 
 test-frontend:
 	cd $(WEBUI_DIR) && $(NPM) ci && $(NPM) run build

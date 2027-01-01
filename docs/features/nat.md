@@ -3,7 +3,9 @@
 A tela NAT administra regras de Port Forward (DNAT). Cada regra encaminha uma
 porta recebida em uma interface WAN para um endereço IPv4 e uma porta interna.
 O backend persiste a coleção no SQLite e reaplica todas as regras habilitadas
-atomicamente pelo Net-Daemon.
+atomicamente pelo Net-Daemon. O destino pode estar na LAN ou em qualquer VLAN:
+o encaminhamento é liberado somente para o IP e a porta da regra, na interface
+escolhida pela tabela de rotas, nunca de volta pela interface de entrada.
 
 ## Arquitetura
 

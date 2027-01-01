@@ -37,6 +37,30 @@ func TestDHCPLocalResolverGatewaysIncludesImplicitGatewayDNS(t *testing.T) {
 	}
 }
 
+// DNS Anti-Bypass redirects port 53 on every DHCP network to the appliance,
+// including networks that advertise an external server. Unbound must listen
+// there too, otherwise the redirect would leave those clients without DNS.
+func TestDHCPUnboundListenersCoverNetworksWithExternalDNS(t *testing.T) {
+	config := model.DHCPConfig{Enabled: true, Scopes: []model.DHCPScope{
+		{Enabled: true, Gateway: "192.168.20.1", DNS: []string{}},
+		{Enabled: true, Gateway: "192.168.40.1", DNS: []string{"9.9.9.9"}},
+		{Enabled: false, Gateway: "192.168.50.1", DNS: []string{"9.9.9.9"}},
+	}}
+	rendered := string(renderDHCPUnboundNetworks(config))
+	for _, gateway := range []string{"192.168.20.1", "192.168.40.1"} {
+		if !strings.Contains(rendered, "interface: "+gateway+"\n") {
+			t.Fatalf("missing listener for %s: %q", gateway, rendered)
+		}
+	}
+	// VLAN addresses may appear after Unbound starts during boot.
+	if !strings.Contains(rendered, "ip-freebind: yes\n") {
+		t.Fatalf("listeners would fail before the VLAN address exists: %q", rendered)
+	}
+	if strings.Contains(rendered, "192.168.50.1") {
+		t.Fatalf("disabled network received a listener: %q", rendered)
+	}
+}
+
 func TestEnsureDHCPLeaseFileOwnedPreservesContentsAndRepairsMode(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.Chmod(dir, 0750); err != nil {

@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/user"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -220,6 +221,23 @@ func dhcpLocalResolverGateways(config model.DHCPConfig) []string {
 	return result
 }
 
+// dhcpNetworkGateways returns the appliance address on every enabled DHCP
+// network, whichever DNS server that network advertises.
+func dhcpNetworkGateways(config model.DHCPConfig) []string {
+	if !config.Enabled {
+		return nil
+	}
+	var result []string
+	for _, scope := range config.Scopes {
+		gateway := strings.TrimSpace(scope.Gateway)
+		if scope.Enabled && net.ParseIP(gateway).To4() != nil {
+			result = append(result, gateway)
+		}
+	}
+	sort.Strings(result)
+	return slices.Compact(result)
+}
+
 func existingUnboundListenerAddresses() map[string]struct{} {
 	result := make(map[string]struct{})
 	fragments, _ := filepath.Glob(filepath.Join(unboundIncludeDirectory, "*.conf"))
@@ -246,15 +264,17 @@ func existingUnboundListenerAddresses() map[string]struct{} {
 	return result
 }
 
+// renderDHCPUnboundNetworks also covers networks that advertise an external
+// DNS server: DNS Anti-Bypass redirects their queries to this address.
 func renderDHCPUnboundNetworks(config model.DHCPConfig) []byte {
 	existing := existingUnboundListenerAddresses()
 	var output bytes.Buffer
-	for _, gateway := range dhcpLocalResolverGateways(config) {
+	for _, gateway := range dhcpNetworkGateways(config) {
 		if _, duplicate := existing[gateway]; duplicate {
 			continue
 		}
 		if output.Len() == 0 {
-			output.WriteString("# Managed by SECENTRAL from enabled DHCP networks.\nserver:\n")
+			output.WriteString("# Managed by SECENTRAL from enabled DHCP networks.\nserver:\n    ip-freebind: yes\n")
 		}
 		fmt.Fprintf(&output, "    interface: %s\n", gateway)
 	}

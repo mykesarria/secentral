@@ -14,6 +14,7 @@
 package netlink
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -23,6 +24,7 @@ import (
 	"net"
 	"net/netip"
 	"os"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -536,6 +538,8 @@ func (fm *FirewallManager) ApplyRules(ctx context.Context, payload json.RawMessa
 // from a Gateway LAN is logged and blocked. Unbound's upstream DoT uses OUTPUT
 // and is therefore unaffected. DNS-over-HTTPS on 443 remains outside this
 // port-based policy and requires destination intelligence in a later layer.
+// Anti-Bypass covers the LAN and every internal network that already has DNS
+// access to the appliance (see ApplyInternalNetworkPolicy).
 func (fm *FirewallManager) ApplyDNSPolicy(policy model.DNSFirewallPolicy) error {
 	if (policy.AntiBypass || policy.DoTLAN) && !fm.mode.IsGateway() {
 		return errors.New("DNS LAN firewall policy requires SECENTRAL Gateway mode")
@@ -610,11 +614,45 @@ func (fm *FirewallManager) ApplyDNSPolicy(policy model.DNSFirewallPolicy) error 
 		}
 	}
 
+	var enforced []string
 	if policy.AntiBypass {
+		internal, readErr := internalNetworkInterfaces(conn, table)
+		if readErr != nil {
+			return fmt.Errorf("read internal networks for DNS policy: %w", readErr)
+		}
+		enforced = fm.dnsAntiBypassInterfaces(internal)
+		if err := fm.addDNSAntiBypassRules(conn, table, enforced); err != nil {
+			return err
+		}
+	}
+
+	if err := conn.Flush(); err != nil {
+		return fmt.Errorf("replace DNS service firewall policy: %w", err)
+	}
+	slog.Info("DNS service firewall policy applied", "anti_bypass", policy.AntiBypass,
+		"dot_lan", policy.DoTLAN, "lan_interface", fm.lanIface,
+		"anti_bypass_interfaces", enforced, "plain_dns_redirected", policy.AntiBypass, "external_dot_blocked", policy.AntiBypass)
+	return nil
+}
+
+// dnsAntiBypassInterfaces returns the LAN plus the given internal networks,
+// sorted and without duplicates.
+func (fm *FirewallManager) dnsAntiBypassInterfaces(internal []string) []string {
+	interfaces := append([]string{fm.lanIface}, internal...)
+	sort.Strings(interfaces)
+	return slices.Compact(interfaces)
+}
+
+// addDNSAntiBypassRules queues the redirect and external DoT block for each
+// interface. The caller flushes both helper chains in the same batch.
+func (fm *FirewallManager) addDNSAntiBypassRules(conn *nftables.Conn, table *nftables.Table, interfaces []string) error {
+	dnsRedirect := &nftables.Chain{Name: dnsRedirectChainName, Table: table}
+	dnsForward := &nftables.Chain{Name: dnsForwardChainName, Table: table}
+	for _, interfaceName := range interfaces {
 		for _, protocol := range []byte{unix.IPPROTO_TCP, unix.IPPROTO_UDP} {
 			expressions := append(ipv4FamilyExprs(),
 				&expr.Meta{Key: expr.MetaKeyIIFNAME, Register: 1},
-				&expr.Cmp{Op: expr.CmpOpEq, Register: 1, Data: ifaceBytes(fm.lanIface)},
+				&expr.Cmp{Op: expr.CmpOpEq, Register: 1, Data: ifaceBytes(interfaceName)},
 				&expr.Meta{Key: expr.MetaKeyL4PROTO, Register: 1},
 				&expr.Cmp{Op: expr.CmpOpEq, Register: 1, Data: []byte{protocol}},
 				&expr.Payload{DestRegister: 1, Base: expr.PayloadBaseTransportHeader, Offset: 2, Len: 2},
@@ -626,13 +664,13 @@ func (fm *FirewallManager) ApplyDNSPolicy(policy model.DNSFirewallPolicy) error 
 			conn.AddRule(&nftables.Rule{Table: table, Chain: dnsRedirect, Exprs: expressions})
 		}
 
-		variants, buildErr := fm.buildRuleVariants(FirewallRule{
+		variants, err := buildRuleVariantsForManagement(FirewallRule{
 			ID: "dns-external-encrypted", Chain: "forward", Family: "any", Protocol: "tcp/udp",
 			SrcAddr: "any", DstAddr: "any", DstPort: "853", Action: "drop", Enabled: true,
 			SystemMatch: "lan_ingress",
-		})
-		if buildErr != nil {
-			return fmt.Errorf("compile external encrypted DNS block: %w", buildErr)
+		}, interfaceName)
+		if err != nil {
+			return fmt.Errorf("compile external encrypted DNS block for %s: %w", interfaceName, err)
 		}
 		for _, expressions := range variants {
 			addFirewallEventLogRule(conn, table, dnsForward, firewallEventMatch(expressions),
@@ -640,14 +678,43 @@ func (fm *FirewallManager) ApplyDNSPolicy(policy model.DNSFirewallPolicy) error 
 			conn.AddRule(&nftables.Rule{Table: table, Chain: dnsForward, Exprs: expressions})
 		}
 	}
-
-	if err := conn.Flush(); err != nil {
-		return fmt.Errorf("replace DNS service firewall policy: %w", err)
-	}
-	slog.Info("DNS service firewall policy applied", "anti_bypass", policy.AntiBypass,
-		"dot_lan", policy.DoTLAN, "lan_interface", fm.lanIface,
-		"plain_dns_redirected", policy.AntiBypass, "external_dot_blocked", policy.AntiBypass)
 	return nil
+}
+
+// internalNetworkInterfaces reads the networks currently allowed to use the
+// appliance from the kernel, so the answer survives a Net-Daemon restart.
+func internalNetworkInterfaces(conn *nftables.Conn, table *nftables.Table) ([]string, error) {
+	rules, err := chainRules(conn, table, internalInputChainName)
+	if err != nil {
+		return nil, err
+	}
+	return ruleInterfaces(rules, expr.MetaKeyIIFNAME), nil
+}
+
+// chainRules treats a helper chain that does not exist yet as empty.
+func chainRules(conn *nftables.Conn, table *nftables.Table, name string) ([]*nftables.Rule, error) {
+	rules, err := conn.GetRules(table, &nftables.Chain{Name: name, Table: table})
+	if errors.Is(err, unix.ENOENT) {
+		return nil, nil
+	}
+	return rules, err
+}
+
+// ruleInterfaces lists, sorted and without duplicates, the interfaces that
+// rules match through the given meta key.
+func ruleInterfaces(rules []*nftables.Rule, key expr.MetaKey) []string {
+	var interfaces []string
+	for _, rule := range rules {
+		for index := 0; index+1 < len(rule.Exprs); index++ {
+			meta, isMeta := rule.Exprs[index].(*expr.Meta)
+			match, isMatch := rule.Exprs[index+1].(*expr.Cmp)
+			if isMeta && isMatch && meta.Key == key && match.Op == expr.CmpOpEq {
+				interfaces = append(interfaces, string(bytes.TrimRight(match.Data, "\x00")))
+			}
+		}
+	}
+	sort.Strings(interfaces)
+	return slices.Compact(interfaces)
 }
 
 // DNSDoTLANPolicyStatus confirms that the local TCP/853 permission is both
@@ -669,7 +736,8 @@ func (fm *FirewallManager) DNSDoTLANPolicyStatus() (bool, error) {
 }
 
 // DNSPolicyStatus verifies the helper chains and their reachability without
-// relying on the persisted UI setting alone.
+// relying on the persisted UI setting alone. The policy is ready only when it
+// covers every internal network that is currently active.
 func (fm *FirewallManager) DNSPolicyStatus() (bool, error) {
 	if !fm.mode.IsGateway() {
 		return false, nil
@@ -685,20 +753,32 @@ func (fm *FirewallManager) DNSPolicyStatus() (bool, error) {
 		!nftChainHasJump(conn, table, forward, dnsForwardChainName) {
 		return false, nil
 	}
-	redirectRules, redirectErr := conn.GetRules(table, &nftables.Chain{Name: dnsRedirectChainName, Table: table})
-	if redirectErr != nil || len(redirectRules) != 2 {
-		return false, redirectErr
+	internal, err := internalNetworkInterfaces(conn, table)
+	if err != nil {
+		return false, err
 	}
-	forwardRules, forwardErr := conn.GetRules(table, &nftables.Chain{Name: dnsForwardChainName, Table: table})
-	// tcp/udp x IPv4/IPv6, with a separate NFLOG rule before each verdict.
-	return forwardErr == nil && len(forwardRules) == 8, forwardErr
+	interfaces := fm.dnsAntiBypassInterfaces(internal)
+	redirectRules, err := chainRules(conn, table, dnsRedirectChainName)
+	if err != nil {
+		return false, err
+	}
+	forwardRules, err := chainRules(conn, table, dnsForwardChainName)
+	if err != nil {
+		return false, err
+	}
+	// Per interface: TCP/UDP redirects, and TCP/UDP x IPv4/IPv6 blocks with a
+	// separate NFLOG rule before each verdict.
+	return len(redirectRules) == 2*len(interfaces) && len(forwardRules) == 8*len(interfaces) &&
+		slices.Equal(ruleInterfaces(redirectRules, expr.MetaKeyIIFNAME), interfaces) &&
+		slices.Equal(ruleInterfaces(forwardRules, expr.MetaKeyIIFNAME), interfaces), nil
 }
 
 // ApplyInternalNetworkPolicy converges the narrow firewall contract required
 // by every enabled SECENTRAL DHCP network. It intentionally does not allow
 // lateral forwarding between LANs/VLANs: each interface receives DHCP and DNS
 // access to the appliance plus IPv4 egress to WAN, while segmentation remains
-// controlled by explicit firewall and VPN rules.
+// controlled by explicit firewall and VPN rules. When DNS Anti-Bypass is active
+// its coverage follows the new set of networks in the same transaction.
 func (fm *FirewallManager) ApplyInternalNetworkPolicy(policy model.InternalNetworkFirewallPolicy) error {
 	interfaces, err := fm.validateInternalNetworkPolicy(policy)
 	if err != nil {
@@ -719,6 +799,10 @@ func (fm *FirewallManager) ApplyInternalNetworkPolicy(policy model.InternalNetwo
 	table := &nftables.Table{Family: nftables.TableFamilyINet, Name: "secentral"}
 	inputChain := conn.AddChain(&nftables.Chain{Name: internalInputChainName, Table: table})
 	forwardChain := conn.AddChain(&nftables.Chain{Name: internalForwardChainName, Table: table})
+	redirectRules, err := chainRules(conn, table, dnsRedirectChainName)
+	if err != nil {
+		return fmt.Errorf("read DNS policy before changing internal networks: %w", err)
+	}
 	conn.FlushChain(inputChain)
 	conn.FlushChain(forwardChain)
 
@@ -763,6 +847,14 @@ func (fm *FirewallManager) ApplyInternalNetworkPolicy(policy model.InternalNetwo
 					&expr.Cmp{Op: expr.CmpOpEq, Register: 1, Data: ifaceBytes(fm.wanIface)},
 					&expr.Counter{}, &expr.Verdict{Kind: expr.VerdictAccept},
 				)})
+		}
+	}
+
+	if len(redirectRules) > 0 {
+		conn.FlushChain(&nftables.Chain{Name: dnsRedirectChainName, Table: table})
+		conn.FlushChain(&nftables.Chain{Name: dnsForwardChainName, Table: table})
+		if err := fm.addDNSAntiBypassRules(conn, table, fm.dnsAntiBypassInterfaces(interfaces)); err != nil {
+			return err
 		}
 	}
 
@@ -868,27 +960,39 @@ func (fm *FirewallManager) ApplyVPNPolicy(policy model.VPNFirewallPolicy) error 
 
 		if fm.mode.IsGateway() {
 			for _, peer := range policy.Peers {
-				destinations := append([]string{}, peer.Destinations...)
-				if peer.InternetAccess {
-					destinations = []string{"0.0.0.0/0"}
-				}
-				for _, source := range peer.SourceNetworks {
-					for _, destination := range destinations {
-						variants, buildErr := fm.buildRuleVariants(FirewallRule{
+				addPeerRules := func(destination string, interfaceMatch ...expr.Any) error {
+					for _, source := range peer.SourceNetworks {
+						variants, err := fm.buildRuleVariants(FirewallRule{
 							ID: "vpn-peer-" + peer.ID, Chain: "forward", Family: "ipv4", Protocol: "any",
 							SrcAddr: source, DstAddr: destination, Action: "pass", Enabled: true,
 						})
-						if buildErr != nil {
-							return fmt.Errorf("compile VPN route permission for peer %s: %w", peer.ID, buildErr)
+						if err != nil {
+							return fmt.Errorf("compile VPN route permission for peer %s: %w", peer.ID, err)
 						}
 						for _, expressions := range variants {
-							interfaceMatch := []expr.Any{
-								&expr.Meta{Key: expr.MetaKeyIIFNAME, Register: 1},
-								&expr.Cmp{Op: expr.CmpOpEq, Register: 1, Data: ifaceBytes(policy.InterfaceName)},
-							}
 							conn.AddRule(&nftables.Rule{Table: table, Chain: forwardChain,
-								Exprs: append(interfaceMatch, expressions...)})
+								Exprs: append(slices.Clone(interfaceMatch), expressions...)})
 						}
+					}
+					return nil
+				}
+				fromTunnel := []expr.Any{
+					&expr.Meta{Key: expr.MetaKeyIIFNAME, Register: 1},
+					&expr.Cmp{Op: expr.CmpOpEq, Register: 1, Data: ifaceBytes(policy.InterfaceName)},
+				}
+				for _, destination := range peer.Destinations {
+					if err := addPeerRules(destination, fromTunnel...); err != nil {
+						return err
+					}
+				}
+				if peer.InternetAccess {
+					// Internet means the WAN only. Without the output interface this
+					// rule would also open every LAN and VLAN behind the appliance.
+					toWAN := append(slices.Clone(fromTunnel),
+						&expr.Meta{Key: expr.MetaKeyOIFNAME, Register: 1},
+						&expr.Cmp{Op: expr.CmpOpEq, Register: 1, Data: ifaceBytes(fm.wanIface)})
+					if err := addPeerRules("any", toWAN...); err != nil {
+						return err
 					}
 				}
 				if peer.Mode == "site_to_site" {
@@ -991,13 +1095,13 @@ func (fm *FirewallManager) VPNPolicyStatus(policy model.VPNFirewallPolicy) (bool
 	}
 	needsForward := false
 	expectedForwardRules := 0
+	expectedInternetRules := 0
 	for _, peer := range policy.Peers {
 		needsForward = needsForward || len(peer.Destinations) > 0 || peer.InternetAccess
-		destinations := len(peer.Destinations)
+		expectedForwardRules += len(peer.SourceNetworks) * len(peer.Destinations)
 		if peer.InternetAccess {
-			destinations = 1
+			expectedInternetRules += len(peer.SourceNetworks)
 		}
-		expectedForwardRules += len(peer.SourceNetworks) * destinations
 		if peer.Mode == "site_to_site" {
 			expectedForwardRules += len(peer.Destinations) * len(peer.SourceNetworks)
 		}
@@ -1011,7 +1115,19 @@ func (fm *FirewallManager) VPNPolicyStatus(policy model.VPNFirewallPolicy) (bool
 		return false, nil
 	}
 	forwardRules, err := conn.GetRules(table, vpnForward)
-	return err == nil && len(forwardRules) == expectedForwardRules, err
+	if err != nil {
+		return false, err
+	}
+	// Internet rules are counted by their WAN restriction: a rule without it
+	// would also expose the internal networks and must never look healthy.
+	internetRules := 0
+	for _, rule := range forwardRules {
+		if slices.Contains(ruleInterfaces([]*nftables.Rule{rule}, expr.MetaKeyOIFNAME), fm.wanIface) {
+			internetRules++
+		}
+	}
+	return internetRules == expectedInternetRules &&
+		len(forwardRules) == expectedForwardRules+expectedInternetRules, nil
 }
 
 func nftChainHasJump(conn *nftables.Conn, table *nftables.Table, chain *nftables.Chain, target string) bool {
@@ -1427,20 +1543,18 @@ func (fm *FirewallManager) natDNATExpressions(rule compiledNATRule) []expr.Any {
 // DNAT rule existed in prerouting but the default forward policy dropped every
 // new WAN->LAN connection, making the NAT screen appear functional while no
 // Port Forward could actually pass traffic.
+//
+// The destination may live behind the LAN or any VLAN, so the output interface
+// is whatever the routing table selects for that exact host, except the ingress
+// interface itself.
 func (fm *FirewallManager) natForwardExpressions(rule compiledNATRule) []expr.Any {
 	expressions := make([]expr.Any, 0, 14)
 	expressions = append(expressions, ipv4FamilyExprs()...)
 	expressions = append(expressions,
 		&expr.Meta{Key: expr.MetaKeyIIFNAME, Register: 1},
 		&expr.Cmp{Op: expr.CmpOpEq, Register: 1, Data: ifaceBytes(rule.rule.Interface)},
-	)
-	if fm.lanIface != "" {
-		expressions = append(expressions,
-			&expr.Meta{Key: expr.MetaKeyOIFNAME, Register: 1},
-			&expr.Cmp{Op: expr.CmpOpEq, Register: 1, Data: ifaceBytes(fm.lanIface)},
-		)
-	}
-	expressions = append(expressions,
+		&expr.Meta{Key: expr.MetaKeyOIFNAME, Register: 1},
+		&expr.Cmp{Op: expr.CmpOpNeq, Register: 1, Data: ifaceBytes(rule.rule.Interface)},
 		&expr.Meta{Key: expr.MetaKeyL4PROTO, Register: 1},
 		&expr.Cmp{Op: expr.CmpOpEq, Register: 1, Data: []byte{rule.protoNum}},
 		&expr.Payload{DestRegister: 1, Base: expr.PayloadBaseNetworkHeader, Offset: 16, Len: 4},
