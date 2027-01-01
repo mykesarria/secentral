@@ -1,124 +1,128 @@
 # SECENTRAL
 
+**English** | [Português (Brasil)](README.pt-BR.md)
+
 > [!WARNING]
-> **Projeto em desenvolvimento (0.1.0-dev). Não use em produção.**
+> **Work in progress (0.1.0-dev). Do not use in production.**
 >
-> - A instalação assume o controle do firewall da máquina: desativa UFW e
->   firewalld e apaga as regras existentes, inclusive as do Docker e do libvirt.
-> - O instalador e o desinstalador ainda não foram validados em uma máquina real.
->   Teste somente em uma VM descartável.
-> - Não houve auditoria de segurança externa. API, banco e configuração podem
->   mudar sem compatibilidade entre versões.
-> - O software é fornecido sem garantia, nos termos da [AGPL-3.0](LICENSE).
->
-> *Work in progress. Not ready for production: test only in a disposable VM.*
+> - Installing it takes over the machine's firewall: it disables UFW and
+>   firewalld and erases existing rules, including those of Docker and libvirt.
+> - The installer and the uninstaller have not been validated on a real machine
+>   yet. Test only in a disposable VM.
+> - There has been no external security audit. The API, database and
+>   configuration may change without compatibility between versions.
+> - The software comes with no warranty, under the terms of the
+>   [AGPL-3.0](LICENSE).
 
-SECENTRAL é um firewall Linux com interface web, inspirado na experiência de
-OPNsense e pfSense, mas projetado para dois cenários de proteção:
+SECENTRAL is a Linux firewall with a web interface, inspired by the OPNsense and
+pfSense experience but designed for two protection scenarios:
 
-- **Host:** protege somente a máquina onde o SECENTRAL está instalado;
-- **Gateway:** atua como firewall de borda para os dispositivos da rede LAN.
+- **Host:** protects only the machine where SECENTRAL is installed;
+- **Gateway:** acts as an edge firewall for the devices on the LAN.
 
-![Dashboard do SECENTRAL no modo Gateway](docs/screenshots/dashboard.png)
+The web interface and the rest of the documentation are in Brazilian Portuguese
+for now.
 
-| Firewall | Rede |
+![SECENTRAL dashboard in Gateway mode](docs/screenshots/dashboard.png)
+
+| Firewall | Network |
 |---|---|
-| ![Regras de firewall](docs/screenshots/firewall.png) | ![Interfaces e VLANs](docs/screenshots/rede.png) |
-| **DNS** | **Conexões** |
-| ![Unbound e eventos DNS](docs/screenshots/dns.png) | ![Fluxos observados](docs/screenshots/conexoes.png) |
-| **VPN WireGuard** | **Segurança** |
-| ![Túnel e pares](docs/screenshots/vpn.png) | ![Central de Segurança](docs/screenshots/seguranca.png) |
+| ![Firewall rules](docs/screenshots/firewall.png) | ![Interfaces and VLANs](docs/screenshots/rede.png) |
+| **DNS** | **Connections** |
+| ![Unbound and DNS events](docs/screenshots/dns.png) | ![Observed flows](docs/screenshots/conexoes.png) |
+| **WireGuard VPN** | **Security** |
+| ![Tunnel and peers](docs/screenshots/vpn.png) | ![Security center](docs/screenshots/seguranca.png) |
 
-Há também um [tema claro](docs/screenshots/dashboard-claro.png). As capturas usam
-dados fictícios.
+There is also a [light theme](docs/screenshots/dashboard-claro.png). The
+screenshots use made-up data.
 
-## Como funciona
+## How it works
 
-No **modo Host**, uma instalação nova é isolada por padrão: `INPUT` usa política
-`DROP` e SSH, painel Web, ICMP de diagnóstico e exposição DNS começam
-desabilitados. Loopback e conexões `established,related` continuam permitidos;
-respostas DHCP de cliente são limitadas à interface Host selecionada e somente
-os tipos ICMPv6 estruturais necessários a erro/PMTU, Router Advertisement e
-Neighbor Discovery são aceitos. **Echo-request continua bloqueado**. Essas
-exceções mantêm a pilha IP funcional sem publicar um serviço. O painel permanece disponível
-localmente por loopback (`https://127.0.0.1:1699`). Portas remotas só passam a
-ser alcançáveis quando uma regra SECENTRAL correspondente é explicitamente
-habilitada/criada. Em atualização, o banco SQLite existente não é resemeado,
-portanto as regras e escolhas do operador são preservadas. Quando um upgrade
-Host encontra apenas o próprio ruleset SECENTRAL na mesma interface, o ruleset
-ativo também é mantido até a reconciliação, evitando uma janela temporária que
-feche permissões SECENTRAL já confirmadas.
+In **Host mode**, a new installation is isolated by default: `INPUT` uses a
+`DROP` policy, and SSH, the web panel, diagnostic ICMP and DNS exposure start
+disabled. Loopback and `established,related` connections remain allowed. DHCP
+client replies are limited to the selected Host interface, and only the
+structural ICMPv6 types needed for errors/PMTU, Router Advertisement and
+Neighbor Discovery are accepted. **Echo requests stay blocked.** These
+exceptions keep the IP stack working without publishing a service. The panel
+remains available locally over loopback (`https://127.0.0.1:1699`). Remote ports
+become reachable only when a matching SECENTRAL rule is explicitly enabled or
+created. Upgrades do not reseed the existing SQLite database, so the operator's
+rules and choices are preserved. When a Host upgrade finds only SECENTRAL's own
+ruleset on the same interface, the active ruleset is also kept until
+reconciliation, which avoids a temporary window that would close permissions
+already confirmed in SECENTRAL.
 
-A instalação assume **propriedade exclusiva do firewall**. UFW, firewalld e
-serviços legados de persistência iptables são desativados/mascarados, e o
-ruleset ativo anterior é substituído por nftables gerenciado pelo SECENTRAL. O
-instalador não tenta mesclar regras de outro firewall. Ele registra o estado
-anterior para o [desinstalador](docs/operations/uninstall.md), mas isso não
-substitui um backup ou snapshot do sistema, que é responsabilidade do operador.
+The installation takes **exclusive ownership of the firewall**. UFW, firewalld
+and legacy iptables persistence services are disabled and masked, and the
+previously active ruleset is replaced by nftables managed by SECENTRAL. The
+installer does not try to merge rules from another firewall. It records the
+previous state for the [uninstaller](docs/operations/uninstall.md), but that does
+not replace a system backup or snapshot, which is the operator's responsibility.
 
-O projeto separa o plano de controle do plano privilegiado. O Manager atende a
-API, a interface, a autenticação e o banco SQLite sem privilégios de rede. O
-Net-Daemon é o único processo autorizado a interagir com nftables, conntrack,
-interfaces e serviços do sistema.
+The project separates the control plane from the privileged plane. The Manager
+serves the API, the interface, authentication and the SQLite database without
+network privileges. The Net-Daemon is the only process allowed to interact with
+nftables, conntrack, interfaces and system services.
 
-## Requisitos de desenvolvimento
+## Development requirements
 
 - Linux;
-- Go 1.25 ou superior;
-- Node.js 22 LTS e npm;
-- ferramentas Linux opcionais para testes de integração: nftables, conntrack,
-  Unbound com dnstap e systemd.
+- Go 1.25 or later;
+- Node.js 22 LTS and npm;
+- optional Linux tools for integration tests: nftables, conntrack, Unbound with
+  dnstap, and systemd.
 
-## Primeiros comandos
+## First commands
 
-Instale e gere a interface:
+Install the dependencies and generate the interface:
 
 ```bash
 make frontend
 ```
 
-Execute a validação completa disponível no ambiente:
+Run the full validation available in your environment:
 
 ```bash
 make verify
 ```
 
-Para uma verificação rápida dos contratos e da organização sem compilar:
+For a quick check of contracts and layout without compiling:
 
 ```bash
 make check-contracts
 make docs-check
 ```
 
-Valide botões, chamadas HTTP, estados e desmontagem das telas em Chromium:
+Validate buttons, HTTP calls, states and screen teardown in Chromium:
 
 ```bash
 make test-frontend-behavior
 ```
 
-A variante `make test-frontend-behavior-optional` executa os contratos e pula
-somente a etapa de navegador quando Chromium/Chrome não estiver disponível.
+The `make test-frontend-behavior-optional` variant runs the contracts and skips
+only the browser stage when Chromium/Chrome is not available.
 
-Gere a interface e os dois binários:
+Build the interface and both binaries:
 
 ```bash
 make build-all
 ```
 
-Gere a fonte executável e as evidências históricas em pacotes separados:
+Package the buildable source and the historical evidence separately:
 
 ```bash
 make package-source
 make package-evidence
 ```
 
-A entrega completa pode ser produzida com:
+Produce the complete delivery with:
 
 ```bash
 make package-release
 ```
 
-Para usar um arquivo oficial do Go 1.26.5 sem substituir o Go do sistema:
+To use an official Go 1.26.5 archive without replacing the system's Go:
 
 ```bash
 mkdir -p "$HOME/.local/toolchains/go1.26.5"
@@ -130,42 +134,42 @@ go version
 ./scripts/verify.sh
 ```
 
-O script baixa as dependências declaradas no `go.mod`, compila o frontend,
-executa testes, `go vet` e produz os dois binários. Portanto, a máquina de build
-precisa de acesso à Internet na primeira execução ou de um cache de módulos já
-preenchido.
+The script downloads the dependencies declared in `go.mod`, compiles the
+frontend, runs the tests and `go vet`, and produces both binaries. The build
+machine therefore needs Internet access on the first run, or an already
+populated module cache.
 
-### Contrato de firewall por modo
+### Firewall contract per mode
 
-SECENTRAL mantém duas posturas deliberadamente diferentes, e alterações em uma
-não devem ser propagadas automaticamente para a outra:
+SECENTRAL keeps two deliberately different postures, and changes to one must not
+be propagated automatically to the other:
 
-- **Host:** protege a própria máquina com `INPUT DROP` e `OUTPUT ACCEPT`. Uma
-  instalação nova não expõe SSH, painel HTTPS, DNS nem ICMP de diagnóstico;
-  essas entradas só existem quando o operador as habilita explicitamente.
-  Loopback, conexões já estabelecidas e o tráfego de controle indispensável à
-  conectividade continuam permitidos de forma restrita.
-- **Gateway:** opera como firewall de borda. SSH e painel HTTPS nascem
-  habilitados no escopo de gerenciamento escolhido para permitir administração
-  do appliance, enquanto `INPUT` e `FORWARD` permanecem fail-closed para o
-  restante do tráfego. O escopo pode ser somente LAN ou WAN + LAN.
+- **Host:** protects the machine itself with `INPUT DROP` and `OUTPUT ACCEPT`. A
+  new installation does not expose SSH, the HTTPS panel, DNS or diagnostic ICMP;
+  those inputs exist only when the operator explicitly enables them. Loopback,
+  established connections and the control traffic essential to connectivity
+  remain allowed in a restricted way.
+- **Gateway:** operates as an edge firewall. SSH and the HTTPS panel start
+  enabled in the chosen management scope so the appliance can be administered,
+  while `INPUT` and `FORWARD` stay fail-closed for all other traffic. The scope
+  can be LAN only or WAN + LAN.
 
-Em ambos os modos, o SECENTRAL assume propriedade exclusiva do ruleset
-`nftables`; firewalls concorrentes são desativados durante o takeover. Upgrades
-preservam o desired state já persistido pelo próprio SECENTRAL.
+In both modes, SECENTRAL takes exclusive ownership of the `nftables` ruleset;
+competing firewalls are disabled during the takeover. Upgrades preserve the
+desired state already persisted by SECENTRAL itself.
 
-### Provisionamento inicial no modo Gateway
+### Initial provisioning in Gateway mode
 
-O assistente do instalador atribui WAN/LAN antes de ativar a política do
-appliance. A WAN pode preservar o endereço/DHCP já fornecido pelo sistema ou
-ser configurada com IPv4 estático; a LAN recebe um IPv4/CIDR administrado pelo
-SECENTRAL e pode iniciar um pool DHCP. No primeiro provisionamento interativo, o painel HTTPS fica em **somente LAN**
-por padrão; o operador pode escolher **WAN + LAN** quando precisar de
-comissionamento pela rede upstream e alterar essa política depois na tela
-**Rede**. NAT ou CGNAT anterior ao SECENTRAL continua
-exigindo roteamento/encaminhamento no equipamento upstream.
+The installer's wizard assigns WAN/LAN before activating the appliance policy.
+The WAN can keep the address/DHCP already provided by the system or be configured
+with static IPv4; the LAN receives an IPv4/CIDR managed by SECENTRAL and can start
+a DHCP pool. In the first interactive provisioning, the HTTPS panel is **LAN
+only** by default; the operator can choose **WAN + LAN** when commissioning over
+the upstream network is needed, and change this policy later on the **Rede**
+(Network) screen. NAT or CGNAT in front of SECENTRAL still requires
+routing/forwarding on the upstream equipment.
 
-Exemplo não interativo:
+Non-interactive example:
 
 ```bash
 sudo ./installer/install.sh --mode gateway --wan enp1s0 --lan enp2s0 \
@@ -175,24 +179,23 @@ sudo ./installer/install.sh --mode gateway --wan enp1s0 --lan enp2s0 \
   --lan-dhcp-end 192.168.50.200 --management-access wan-lan
 ```
 
-Instalações existentes continuam com endereçamento físico em modo
-**Sistema/DHCP existente** até que o operador escolha explicitamente
-**Estático — SECENTRAL**. A mudança de acesso administrativo também sincroniza
-a política de recuperação carregada pelo nftables no próximo boot.
+Existing installations keep physical addressing in **Sistema/DHCP existente**
+(existing system/DHCP) mode until the operator explicitly chooses **Estático —
+SECENTRAL** (static). Changing administrative access also synchronizes the
+recovery policy that nftables loads on the next boot.
 
-Para remover, devolvendo o firewall, o DNS, o sysctl e os serviços ao estado
-registrado antes da instalação (`--dry-run` mostra o que será feito):
+To remove it, returning the firewall, DNS, sysctl and services to the state
+recorded before the installation (`--dry-run` shows what would be done):
 
 ```bash
 sudo secentral-uninstall --dry-run
 sudo secentral-uninstall
 ```
 
-Os dados são mantidos, a menos que se use `--purge`. Veja
+Your data is kept unless you use `--purge`. See
 [docs/operations/uninstall.md](docs/operations/uninstall.md).
 
-Para desenvolver somente a interface, com o Manager atendendo em
-`127.0.0.1:1699`:
+To develop only the interface, with the Manager listening on `127.0.0.1:1699`:
 
 ```bash
 cd webui
@@ -200,98 +203,99 @@ npm ci
 npm run dev
 ```
 
-## Interfaces web
+## Web interfaces
 
-- `/`: autenticação e redirecionamento para a interface principal;
-- `/app/`: única interface administrativa, composição Vue com todas as telas e
-  o mockup nativo opcional do Tetragon eBPF; Interfaces, Rotas e DHCP ficam
-  reunidos em **Rede**;
-- `/dashboard` e `/dashboard.html`: removidos; o Manager responde `404`.
+- `/`: authentication and redirection to the main interface;
+- `/app/`: the only administrative interface, a Vue composition with every screen
+  and the optional native Tetragon eBPF mockup; Interfaces, Routes and DHCP are
+  grouped under **Rede** (Network);
+- `/dashboard` and `/dashboard.html`: removed; the Manager answers `404`.
 
-## Estrutura do repositório
+## Repository layout
 
-| Diretório | Responsabilidade |
+| Directory | Responsibility |
 |---|---|
-| `cmd/manager` | processo sem privilégios, API e conteúdo web incorporado |
-| `cmd/netdaemon` | processo privilegiado e integração com o Linux |
-| `internal` | pacotes internos de domínio e infraestrutura |
-| `webui` | fontes, geração, validação e build da interface |
-| `configs` | arquivos-base de systemd e Unbound |
-| `installer` | instalação e integração com a distribuição |
-| `scripts` | diagnóstico e validação do projeto |
-| `docs` | arquitetura, funcionalidades, inventários, arquivo e relatórios históricos |
+| `cmd/manager` | unprivileged process, API and embedded web content |
+| `cmd/netdaemon` | privileged process and Linux integration |
+| `internal` | internal domain and infrastructure packages |
+| `webui` | interface sources, generation, validation and build |
+| `configs` | base files for systemd and Unbound |
+| `installer` | installation, removal and distribution integration |
+| `scripts` | project diagnostics and validation |
+| `docs` | architecture, features, inventories, archive and historical reports |
 
-O conteúdo de `cmd/manager/web` é preparado pelo build para ser incorporado ao
-binário Go. As telas editáveis de `/app` ficam em `webui/src/features`. O
-material em `webui/legacy` é somente fixture histórico de migração/paridade e
-não é servido. Os componentes de shell e paridade em `webui/src/generated` são
-gerados e não devem ser editados diretamente.
+The content of `cmd/manager/web` is prepared by the build to be embedded in the
+Go binary. The editable `/app` screens are in `webui/src/features`. The material
+in `webui/legacy` is only a historical migration/parity fixture and is not
+served. The shell and parity components in `webui/src/generated` are generated
+and must not be edited directly.
 
-## Segurança e privacidade
+## Security and privacy
 
-- [Política de segurança](SECURITY.md): como relatar falhas e onde ficam os segredos;
-- [Privacidade e proteção de dados](docs/privacy.md): o que é gravado, por quanto
-  tempo e o que sai da máquina;
-- [Como contribuir](CONTRIBUTING.md).
+- [Security policy](SECURITY.md): how to report flaws and where secrets are kept;
+- [Privacy and data protection](docs/privacy.md): what is recorded, for how long,
+  and what leaves the machine;
+- [Contributing](CONTRIBUTING.md).
 
-Execute `make privacy-check` antes de publicar qualquer alteração.
+Run `make privacy-check` before publishing any change.
 
-## Documentação
+## Documentation
 
-Comece pelo [índice da documentação](docs/README.md). A
-[visão de arquitetura](docs/architecture/overview.md) descreve os processos,
-limites de privilégio e responsabilidades. O fluxo de migração da interface
-está em [arquitetura do frontend](docs/architecture/frontend.md), o limite
-privilegiado em [Manager / Net-Daemon](docs/architecture/manager-netdaemon.md)
-e o controle único de serviços em
-[controle canônico](docs/architecture/service-control.md). Inventários de
-rotas, IPC e páginas são gerados em `docs/generated`. As funções planejadas
-estão separadas em [ideias e releases futuras](docs/roadmap/future-releases.md).
+Start with the [documentation index](docs/README.md). The
+[architecture overview](docs/architecture/overview.md) describes the processes,
+privilege boundaries and responsibilities. The interface migration flow is in
+[frontend architecture](docs/architecture/frontend.md), the privilege boundary in
+[Manager / Net-Daemon](docs/architecture/manager-netdaemon.md), and the single
+service control in [canonical control](docs/architecture/service-control.md).
+Route, IPC and page inventories are generated in `docs/generated`. Planned
+features are kept separately in
+[ideas and future releases](docs/roadmap/future-releases.md).
 
-## Configurações
+## Settings
 
-A tela **Configurações** possui backend real para Geral, Serviços, Segurança,
-Manutenção, Rede e Sistema. Operações privilegiadas são executadas somente pelo
-Net-Daemon; usuários, sessões e backups possuem revogação e validações próprias.
-Consulte [Configurações: backend, API e segurança](docs/features/settings-backend.md)
-para a matriz de endpoints e o roteiro obrigatório de testes na VM.
-A auditoria mais recente está em [Backend, build e integridade](docs/reports/backend-integrity-audit-2026-08-04.md).
+The **Configurações** (Settings) screen has a real backend for General, Services,
+Security, Maintenance, Network and System. Privileged operations are executed
+only by the Net-Daemon; users, sessions and backups have their own revocation and
+validation. See
+[Settings: backend, API and security](docs/features/settings-backend.md) for the
+endpoint matrix and the mandatory VM test script. The latest audit is in
+[Backend, build and integrity](docs/reports/backend-integrity-audit-2026-08-04.md).
 
-A revisão de integridade operacional e desempenho de 2026-08-12 está em [Integridade operacional e desempenho](docs/reports/operational-integrity-performance-2026-08-12.md).
+The operational integrity and performance review of 2026-08-12 is in
+[Operational integrity and performance](docs/reports/operational-integrity-performance-2026-08-12.md).
 
+## Visual polish and asynchronous loading
 
-## Polimento visual e carregamento assíncrono
+The Vue application uses a global shell and loads each screen on demand. The
+build generates independent chunks for Dashboard, Firewall, NAT, Connections,
+DNS, IDS/IPS, Security, Network, Settings and Logs. Run `npm run check:chunks` to
+verify that no screen has returned to the initial bundle. The token base and the
+global `MotionConfig` are in `webui/src/app`.
 
-A aplicação Vue usa um shell global e carrega cada tela sob demanda. O build
-gera chunks independentes para Dashboard, Firewall, NAT, Conexões, DNS,
-IDS/IPS, Segurança, Rede, Configurações e Logs. Execute `npm run check:chunks`
-para validar que nenhuma tela voltou ao bundle inicial. A base de tokens e o
-`MotionConfig` global estão em `webui/src/app`.
+### Visual standardization — Phase 2
 
-### Padronização visual — Fase 2
+The shared visual identity is in `webui/src/app/design-system.css`. IDS/IPS and
+Tetragon are the references for finish; the other screens keep their own
+information architecture but use the same language for surfaces, controls,
+tables, modals, focus and motion. The Firewall screen also shows the real
+nftables status through the Net-Daemon. See the
+[Phase 2 report](docs/reports/visual-polish-phase-2-2026-08-04.md) and the
+[VM checklist](docs/testing/visual-polish-phase-2-checklist.md).
 
-A identidade visual compartilhada está em `webui/src/app/design-system.css`.
-IDS/IPS e Tetragon são as referências de acabamento; as demais telas mantêm a
-própria arquitetura de informação, mas utilizam a mesma linguagem de superfícies,
-controles, tabelas, modais, foco e movimento. O Firewall também possui status
-real do nftables por meio do Net-Daemon. Consulte o
-[relatório da Fase 2](docs/reports/visual-polish-phase-2-2026-08-04.md) e o
-[checklist para a VM](docs/testing/visual-polish-phase-2-checklist.md).
+### Fluent identity 0.3
 
-### Identidade Fluent 0.3
+The Fluent / WinUI 3 redesign extends the contract to the modern dark, modern
+light and classic themes, with structural Mica, Acrylic only on transient
+surfaces, pointer-driven micro-lighting, and reduced effects independent of the
+palette. The full reference is in
+[Fluent visual identity](docs/design/secentral-identidade-visual-fluent-design.html).
 
-O redesign Fluent / WinUI 3 amplia o contrato para os temas moderno escuro,
-moderno claro e clássico, com Mica estrutural, Acrylic apenas em superfícies
-transitórias, micro-iluminação orientada ao ponteiro e efeitos reduzidos
-independentes da paleta. A referência completa está em
-[identidade visual Fluent](docs/design/secentral-identidade-visual-fluent-design.html).
+## License
 
-## Licença
+SECENTRAL is free software under the
+[GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`), with no
+warranty of any kind. Anyone who distributes a modified version, or lets other
+people use it over a network, must offer them the corresponding source code.
 
-O SECENTRAL é software livre sob a [GNU Affero General Public License v3.0](LICENSE)
-(`AGPL-3.0-only`), sem garantia de qualquer tipo. Quem distribuir uma versão
-modificada, ou permitir que outras pessoas a usem pela rede, precisa oferecer a
-elas o código-fonte correspondente.
-
-As bibliotecas e fontes de terceiros mantêm as próprias licenças; as da interface
-estão em [`cmd/manager/web/vendor/licenses`](cmd/manager/web/vendor/licenses).
+Third-party libraries and fonts keep their own licenses; those of the interface
+are in [`cmd/manager/web/vendor/licenses`](cmd/manager/web/vendor/licenses).

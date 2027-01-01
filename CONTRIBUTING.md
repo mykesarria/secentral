@@ -3,12 +3,14 @@
 > O projeto está em desenvolvimento e ainda muda bastante. Antes de um trabalho
 > grande, abra uma issue para combinar a direção.
 
-1. Prepare o ambiente conforme o [README](README.md#requisitos-de-desenvolvimento).
+1. Prepare o ambiente conforme o [README](README.pt-BR.md#requisitos-de-desenvolvimento).
 2. Escreva primeiro um teste que falhe e depois a correção.
 3. Se alterar `webui/src`, execute `make frontend` e inclua os arquivos gerados em
    `cmd/manager/web`: eles são incorporados ao binário.
-4. Se alterar rotas, ações IPC ou páginas, execute `make docs-generate`.
-5. Atualize o documento da funcionalidade em `docs/features`.
+4. Se alterar o README, atualize as duas versões: `README.md` (inglês) e
+   `README.pt-BR.md`.
+5. Se alterar rotas, ações IPC ou páginas, execute `make docs-generate`.
+6. Atualize o documento da funcionalidade em `docs/features`.
 
 Antes de enviar:
 
