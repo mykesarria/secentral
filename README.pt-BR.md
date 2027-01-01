@@ -63,7 +63,7 @@ interfaces e serviços do sistema.
 
 ## Download
 
-Os pacotes estão na [página de releases](https://github.com/mykesarria/secentral/releases),
+Os pacotes estão na [página de releases](../../releases),
 cada um com seu SHA-256. São pré-lançamentos para teste. Em uma versão de
 desenvolvimento, o instalador compila o código novamente em vez de usar os
 binários incluídos.

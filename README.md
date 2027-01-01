@@ -67,7 +67,7 @@ nftables, conntrack, interfaces and system services.
 
 ## Download
 
-Packages are on the [releases page](https://github.com/mykesarria/secentral/releases),
+Packages are on the [releases page](../../releases),
 each with its SHA-256 checksum. They are pre-releases for testing. On a
 development version, the installer compiles the source again instead of using the
 bundled binaries.
