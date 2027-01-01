@@ -33,6 +33,7 @@ uma funcionalidade, atualize também o documento da categoria correspondente.
 
 - [Privacidade e proteção de dados](privacy.md)
 - [Política de segurança](../SECURITY.md)
+- [Desinstalação e restauração da máquina](operations/uninstall.md)
 - [Compatibilidade de serviços Linux](operations/linux-service-compatibility.md)
 
 ## Desenvolvimento

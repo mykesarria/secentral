@@ -170,6 +170,17 @@ Instalações existentes continuam com endereçamento físico em modo
 **Estático — SECENTRAL**. A mudança de acesso administrativo também sincroniza
 a política de recuperação carregada pelo nftables no próximo boot.
 
+Para remover, devolvendo o firewall, o DNS, o sysctl e os serviços ao estado
+registrado antes da instalação (`--dry-run` mostra o que será feito):
+
+```bash
+sudo secentral-uninstall --dry-run
+sudo secentral-uninstall
+```
+
+Os dados são mantidos, a menos que se use `--purge`. Veja
+[docs/operations/uninstall.md](docs/operations/uninstall.md).
+
 Para desenvolver somente a interface, com o Manager atendendo em
 `127.0.0.1:1699`:
 

@@ -26,7 +26,7 @@ VERSION         ?= $(shell git describe --tags --always --dirty 2>/dev/null || c
 BUILD_TIME      ?= $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 COMMIT          ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
 
-.PHONY: help build frontend frontend-check frontend-assets-check build-all package-source package-evidence package-release install run-manager run-daemon format format-check check-contracts docs-generate docs-check privacy-check test test-backend test-nftables test-frontend check-test-only check-fix-scope check-connections-phase1-scope test-frontend-behavior test-frontend-behavior-optional lint verify clean setup-group
+.PHONY: help build frontend frontend-check frontend-assets-check build-all package-source package-evidence package-release install run-manager run-daemon format format-check check-contracts docs-generate docs-check privacy-check test test-backend test-nftables test-uninstaller test-frontend check-test-only check-fix-scope check-connections-phase1-scope test-frontend-behavior test-frontend-behavior-optional lint verify clean setup-group
 
 help:
 	@printf '%s\n' \
@@ -36,6 +36,7 @@ help:
 	  '  make check-contracts Validate current routes, IPC, SQL and cumulative invariants' \
 	  '  make test-backend    Run Go tests with race detector and coverage' \
 	  '  make test-nftables   Load the generated policy in an isolated network namespace' \
+	  '  make test-uninstaller Check the uninstaller in isolated namespaces' \
 	  '  make test-frontend   Type-check and build the Vue frontend' \
 	  '  make check-fix-scope Validate the cumulative technical closure contract for phases 1-6' \
 	  '  make test-frontend-behavior Run browser-based functional frontend checks' \
@@ -165,6 +166,7 @@ check-contracts:
 	bash scripts/test-installer-port.sh
 	bash scripts/test-installer-tls.sh
 	bash scripts/test-systemd-units.sh
+	bash scripts/test-uninstaller.sh
 	python3 scripts/check-phases1-6-closure.py
 	python3 scripts/check-source-layout.py
 	python3 scripts/generate-architecture-inventory.py --check
@@ -192,6 +194,11 @@ test-nftables:
 	$(GO) test -c -o .nftables.test ./internal/netlink
 	unshare -rn env SECENTRAL_TEST_NFTABLES=1 ./.nftables.test -test.run TestKernel -test.v; \
 	  status=$$?; rm -f .nftables.test; exit $$status
+
+# Needs unprivileged user namespaces; run it as a regular user.
+test-uninstaller:
+	bash scripts/test-uninstaller.sh
+	bash scripts/test-uninstaller-kernel.sh
 
 test-frontend:
 	cd $(WEBUI_DIR) && $(NPM) ci && $(NPM) run build

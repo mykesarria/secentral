@@ -183,6 +183,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "${SCRIPT_DIR}/lib/input.sh"
 # shellcheck source=installer/lib/tls.sh
 . "${SCRIPT_DIR}/lib/tls.sh"
+# shellcheck source=installer/lib/state.sh
+. "${SCRIPT_DIR}/lib/state.sh"
 
 # Preserve explicit operator listener choices. Only the legacy installer
 # default is migrated to the new SECENTRAL default port.
@@ -1471,6 +1473,17 @@ fi
 
 ok "Prerequisites checked"
 
+# Record services, firewall, sysctl, DNS and packages before the first change,
+# so the uninstaller can give the machine back as it was.
+step "Recording the current machine state"
+_state_status=0
+secentral_state_capture || _state_status=$?
+case "$_state_status" in
+  0) ok "Previous state recorded in ${SECENTRAL_STATE_DIR}" ;;
+  3) warn "SECENTRAL was already installed without a state record; the uninstaller will not be able to restore the original firewall and services" ;;
+  *) error "Unable to record the current machine state; nothing was changed" ;;
+esac
+
 # Install only non-daemon bootstrap dependencies before source validation. This
 # keeps a Go/test failure from creating or starting DNS/IDS/DHCP/firewall units.
 step "Installing build prerequisites"
@@ -1548,6 +1561,10 @@ if [[ "$INSTALL_WIREGUARD" == true ]]; then
   PACKAGES+=(wireguard-tools)
 fi
 debug "APT packages: ${PACKAGES[*]}"
+
+# From here on the machine changes: the recorded state is never replaced.
+secentral_state_mark_changes_started "${PACKAGES[@]}" curl ca-certificates \
+  || error "Unable to update the recorded machine state"
 
 # Track only runtime masks created by this installer so a failed APT transaction
 # cannot leave temporary service state behind. Persistent operator overrides in
@@ -2062,6 +2079,9 @@ BINARY_DAEMON="${SCRIPT_DIR}/../dist/secentral-netdaemon"
 install -o root -g "$SECENTRAL_GROUP" -m 750 "$BINARY_MANAGER" "${INSTALL_DIR}/secentral-manager"
 install -o root -g root -m 750 "$BINARY_DAEMON" "${INSTALL_DIR}/secentral-netdaemon"
 install -o root -g root -m 755 "${SCRIPT_DIR}/../scripts/doctor.sh" /usr/local/sbin/secentral-doctor
+install -o root -g root -m 755 "${SCRIPT_DIR}/uninstall.sh" /usr/local/sbin/secentral-uninstall
+install -d -o root -g root -m 0755 /usr/local/lib/secentral
+install -o root -g root -m 644 "${SCRIPT_DIR}/lib/state.sh" /usr/local/lib/secentral/state.sh
 
 # The Net-Daemon is launched only by its root systemd unit. File capabilities
 # would let any account able to execute the binary acquire network privileges,
@@ -3539,6 +3559,7 @@ else
 fi
 echo ""
 echo -e "  ${BOLD}Change the admin password after first login!${RESET}"
+echo -e "  To remove SECENTRAL and restore the previous state: ${BOLD}sudo secentral-uninstall${RESET}"
 echo ""
 
 if [[ $ERRORS -gt 0 ]]; then

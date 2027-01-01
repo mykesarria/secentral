@@ -52,7 +52,9 @@ make build
 [ -x dist/secentral-netdaemon ] || fail "netdaemon binary was not produced"
 pass "both production binaries compile"
 
-bash -n installer/install.sh installer/lib/preflight.sh scripts/package-source.sh scripts/package-evidence.sh
+for script in installer/install.sh installer/uninstall.sh installer/lib/*.sh scripts/package-source.sh scripts/package-evidence.sh; do
+  bash -n "$script"
+done
 pass "installer and packaging shell syntax"
 
 bash scripts/test-installer-go.sh
@@ -60,6 +62,9 @@ pass "installer Go discovery"
 
 bash scripts/test-installer-port.sh
 pass "installer management-port preflight"
+
+bash scripts/test-uninstaller.sh
+pass "pre-install state record and uninstaller"
 
 bash -n scripts/doctor.sh
 pass "doctor shell syntax"
