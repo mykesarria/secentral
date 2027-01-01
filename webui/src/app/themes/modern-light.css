@@ -1,0 +1,2574 @@
+/* SECENTRAL Modern Light — visual source of truth: secentral-identidade-visual-fluent-design.html */
+:root[data-theme='modern-light'] {
+  color-scheme: light;
+  --theme-page: #edf3fb;
+  --theme-shell: #ffffff;
+  --theme-topbar: #f7faff;
+  --theme-surface-1: #ffffff;
+  --theme-surface-2: #f7faff;
+  --theme-surface-3: #eef3fb;
+  --theme-surface-4: #dbe7f6;
+  --theme-surface-hover: #e8f0fb;
+  --theme-surface-active: #dfeafa;
+  --theme-chart: #ffffff;
+  --theme-table-head: #f1f6fe;
+  --theme-table-row: #ffffff;
+  --theme-table-row-alt: rgba(234, 241, 250, 0.52);
+  --theme-table-hover: rgba(59, 130, 246, 0.06);
+  --theme-overlay: rgba(15, 29, 49, 0.56);
+  --theme-text-strong: #10243e;
+  --theme-text: #274160;
+  --theme-text-muted: #55708f;
+  --theme-text-faint: #526d8a;
+  --theme-text-disabled: #66778c;
+  --theme-line-soft: rgba(44, 95, 170, 0.08);
+  --theme-line: rgba(44, 95, 170, 0.13);
+  --theme-line-strong: rgba(44, 95, 170, 0.24);
+  --theme-line-focus: rgba(37, 99, 235, 0.70);
+  --theme-line-functional: #6f86a3;
+  --theme-highlight: rgba(255, 255, 255, 0.7);
+  --theme-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 8px 18px rgba(52, 84, 132, 0.06);
+  --theme-shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 12px 24px rgba(52, 84, 132, 0.10);
+  --theme-shadow-overlay: 0 18px 42px rgba(52, 84, 132, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --theme-shadow-input: inset 0 1px 2px rgba(52, 84, 132, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --theme-shadow-topbar: 0 8px 24px rgba(52, 84, 132, 0.08);
+  --theme-acrylic: rgba(255, 255, 255, 0.78);
+  --theme-acrylic-solid: #ffffff;
+  --theme-panel-aurora: radial-gradient(240px 180px at var(--pointer-x, 108%) var(--pointer-y, 118%), rgba(96, 165, 250, 0.1), transparent 62%),
+    radial-gradient(290px 210px at calc(var(--pointer-x, 108%) - 10%) calc(var(--pointer-y, 118%) - 8%), rgba(167, 139, 250, 0.075), transparent 68%);
+  --theme-button-aurora: radial-gradient(150px 110px at var(--pointer-x, 110%) var(--pointer-y, 120%), rgba(96, 165, 250, 0.11), transparent 70%),
+    radial-gradient(185px 130px at calc(var(--pointer-x, 110%) - 10%) calc(var(--pointer-y, 120%) - 8%), rgba(167, 139, 250, 0.08), transparent 76%);
+  --mica-base: #ffffff;
+  --mica-alt: #f7faff;
+  --mica-tint-blue: rgba(59, 130, 246, 0.045);
+  --mica-tint-violet: rgba(167, 139, 250, 0.035);
+  --acrylic-fill: rgba(255, 255, 255, 0.78);
+  --acrylic-fill-strong: rgba(255, 255, 255, 0.88);
+  --noise-texture: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAAAAABWESUoAAADPUlEQVR42gXBy3KkNhQAUElXgIR49cP9tj2exdRsUllNJZssU5Vdfidfm9hu2+OmaZpGgAAhKefgf9osxw9vs+L+0sLK5aJ76D+fjkH71OaieXondlY9Aokj9rEO52eO7mxOH1Wc7uQYmfj1QHGwkndl3WzHD1FvlX3+giuMhf2Jo/SjzxD82SD0ufSnOr3ioLIzgd9sjIKbvYtvGaMV/NKbgQ/lrtf8hubJGMlp/Z6C407fEnemRLMZHgL42S7VV2P+u5worhajLkufbtBIDCWsWRZREe4lQjqc18Cd9JXY23awEHJL9qF/VNU9nN2iWb1pbE0rVPbv1FVDZDyTwm/nKAurwZhaJ9c10hu4yUE9nKKJXsPOD+mYqrmBYRHQARyVG/Oyv7aQY9CHjs4Qoenn/XNEeUF3BIbXjYweC39GyUSYjdNTVsAfiiau8RaNdoU3q0jFR8UgH2VKsApvERmtfcePCTaC7DjXyj+psD9isKhCDVsmVKAyK7vslJ2obifE1froJVyp0W9KKCWDXyFIte9nUogylmY4eDozMmrWWHipJoRyNfn80vXU87iEFauN/7qfSoFfsqDNbppcAs+0Jt7gpFvxkD1LLINJpZVa2DL6oB657zypvvgMIKWte8emnxu3C0mZ4t1VeRXF2+PhaNsmKi0+kLDYNeew8KIYyPDyIEkM34dVvZJRHNy2jSuyCkS7CZ03mMIFiUUN/K2vok6x/vDzLfDexVr0V54nXtzTPJwEfEvZJUFNmQ4I1xYl/tAF0WkbB1ett34NZJ8LKoHPcRzbDBEAT8srNGZa8a1Gi45QXhiseEWmAAlTTi3eQRKzIypXWlLfg2/cJcyboERy7sJKCTYFbYdxu3xL5ex5gN/J6s2/uSzsSEPYlPXdud672Abtkk6hGeEv9+nIHXwimLGBXRiDBJ04L/CsNFqlDn7g6dANgpU4OHtnJk6dSTJzQRhP08p/F5S51Lj+xUsas758ze3CsNzueyFGxbvABfDDP/PbtnM+kT5v/ILCyNp2IGXM0EBnBc0Kq4M6Q3wcRBHf4jC3h8zV3d2njVozLCmaIe0E1Eke157o/S6abDFRr4xG6iJo/wcDxN10HJrVZgAAAABJRU5ErkJggg==");
+  --secentral-reveal-blue: rgba(96, 165, 250, 0.07);
+  --secentral-reveal-violet: rgba(167, 139, 250, 0.05);
+  --secentral-reveal-border: rgba(44, 95, 170, 0.14);
+  --secentral-surface-stroke: rgba(44, 95, 170, 0.11);
+  --secentral-surface-stroke-strong: rgba(44, 95, 170, 0.18);
+  --secentral-card-stroke: rgba(44, 95, 170, 0.09);
+  --secentral-card-background: radial-gradient(240px 170px at var(--pointer-x, 110%) var(--pointer-y, 118%), rgba(96, 165, 250, 0.06), transparent 64%),
+    radial-gradient(290px 210px at 92% 112%, rgba(167, 139, 250, 0.045), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 250, 255, 0.86));
+  --secentral-panel-background: radial-gradient(260px 190px at var(--light-x, 108%) var(--light-y, 116%), var(--secentral-reveal-blue), transparent 68%),
+    radial-gradient(300px 220px at calc(var(--light-x, 108%) - 10%) calc(var(--light-y, 116%) - 9%), var(--secentral-reveal-violet), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.010), transparent 30%),
+    var(--theme-surface-1);
+  --secentral-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    0 8px 18px rgba(52, 84, 132, 0.06);
+  --secentral-card-header-background: linear-gradient(180deg, rgba(255, 255, 255, 0.014), rgba(255, 255, 255, 0) 78%);
+  --secentral-period-background: radial-gradient(220px 150px at var(--light-x, 108%) var(--light-y, 116%), rgba(96, 165, 250, 0.06), transparent 60%),
+    radial-gradient(250px 170px at calc(var(--light-x, 108%) - 12%) calc(var(--light-y, 116%) - 8%), rgba(167, 139, 250, 0.05), transparent 64%),
+    var(--theme-surface-1);
+  --primary-fill: rgba(37, 99, 235, 0.94);
+  --primary-fill-hover: rgba(43, 106, 234, 0.98);
+  --primary-fill-pressed: rgba(30, 78, 164, 0.96);
+  --primary-stroke: rgba(34, 96, 190, 0.20);
+  --primary-stroke-hover: rgba(34, 96, 190, 0.28);
+  --primary-stroke-pressed: rgba(34, 96, 190, 0.22);
+  --primary-text: #f7fbff;
+  --primary-reveal-blue: rgba(96, 165, 250, 0.24);
+  --primary-reveal-violet: rgba(167, 139, 250, 0.13);
+  --primary-shadow: 0 8px 18px rgba(37, 99, 235, 0.18);
+  --button-outline-soft: rgba(44, 95, 170, 0.06);
+  --button-outline-hover: rgba(44, 95, 170, 0.10);
+  --button-halo-dark: rgba(37, 99, 235, 0.08);
+  --button-halo-dark-strong: rgba(37, 99, 235, 0.12);
+  --elevation-2: 0 1px 2px rgba(42, 72, 116, 0.08), 0 2px 5px rgba(52, 84, 132, 0.06);
+  --elevation-8: 0 2px 6px rgba(42, 72, 116, 0.08), 0 8px 20px rgba(52, 84, 132, 0.08);
+  --elevation-16: 0 6px 16px rgba(42, 72, 116, 0.09), 0 18px 48px rgba(52, 84, 132, 0.11);
+  --motion-duration-fast: 110ms;
+  --motion-duration-normal: 170ms;
+  --motion-duration-slow: 240ms;
+  --ease-fluent: cubic-bezier(.16, 1, .3, 1);
+  --control-fill: rgba(37, 99, 235, 0.035);
+  --control-fill-hover: rgba(37, 99, 235, 0.065);
+  --control-fill-pressed: rgba(37, 99, 235, 0.045);
+  --control-stroke: rgba(44, 95, 170, 0.14);
+  --control-stroke-hover: rgba(44, 95, 170, 0.20);
+  --focus-ring: rgba(37, 99, 235, 0.82);
+  --focus-ring-soft: rgba(37, 99, 235, 0.16);
+  --theme-accent: #2563eb;
+  --theme-accent-soft: #1d4ed8;
+  --theme-accent-deep: #1e40af;
+  --theme-accent-muted: rgba(37, 99, 235, 0.10);
+  --theme-accent-line: rgba(37, 99, 235, 0.26);
+  --theme-teal: #0f766e;
+  --theme-teal-soft: #08718a;
+  --theme-violet: #7c3aed;
+  --theme-violet-text: #6d28d9;
+  --button-primary-top: #2563eb;
+  --button-primary-bottom: #1d4ed8;
+  --button-primary-hover-top: #2f6ff0;
+  --button-primary-hover-bottom: #1e53cf;
+  --button-primary-active: #1e40af;
+  --button-primary-border: rgba(30, 64, 175, 0.38);
+  --button-primary-text: #ffffff;
+  --button-primary-shadow: 0 8px 18px rgba(37, 99, 235, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  --button-primary-shadow-hover: 0 12px 22px rgba(37, 99, 235, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --button-secondary-top: #ffffff;
+  --button-secondary-bottom: #f1f6fd;
+  --button-secondary-hover-top: #ffffff;
+  --button-secondary-hover-bottom: #e9f2ff;
+  --button-secondary-active: #e1eafa;
+  --button-secondary-border: rgba(44, 95, 170, 0.18);
+  --button-secondary-border-hover: rgba(44, 95, 170, 0.3);
+  --button-secondary-text: #21405f;
+  --button-secondary-shadow: 0 2px 8px rgba(52, 84, 132, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --button-ghost-bg: rgba(255, 255, 255, 0.5);
+  --button-ghost-hover: rgba(37, 99, 235, 0.07);
+  --button-ghost-border: rgba(44, 95, 170, 0.14);
+  --button-ghost-text: #3e5c7a;
+  --state-success: #16a34a;
+  --state-success-strong: #13713a;
+  --state-success-soft: rgba(22, 163, 74, 0.12);
+  --state-success-line: rgba(19, 122, 67, 0.26);
+  --state-warning: #d97706;
+  --state-warning-strong: #9a5500;
+  --state-warning-soft: rgba(217, 119, 6, 0.12);
+  --state-warning-line: rgba(153, 92, 0, 0.27);
+  --state-danger: #dc2626;
+  --state-danger-strong: #b4232b;
+  --state-danger-soft: rgba(220, 38, 38, 0.11);
+  --state-danger-line: rgba(180, 35, 60, 0.25);
+  --state-info: #2563eb;
+  --state-info-soft: rgba(37, 99, 235, 0.10);
+  --state-info-line: rgba(29, 95, 191, 0.25);
+  --state-neutral: #64748b;
+  --state-neutral-soft: rgba(100, 116, 139, 0.08);
+  --state-neutral-line: rgba(82, 109, 138, 0.22);
+  /* Semantic text aliases used by the Fluent component recipes below. */
+  --action-text: #1f5fc5;
+  --state-normal-text: var(--state-success-strong);
+  --state-warning-text: var(--state-warning-strong);
+  --state-critical-text: var(--state-danger-strong);
+  --state-unavailable-text: #526d8a;
+  --button-success-top: #18864b;
+  --button-success-bottom: #116b3b;
+  --button-success-border: rgba(17, 107, 59, 0.4);
+  --button-warning-top: #b76b00;
+  --button-warning-bottom: #814b00;
+  --button-warning-border: rgba(129, 75, 0, 0.4);
+  --button-danger-top: #d23f56;
+  --button-danger-bottom: #9f1f36;
+  --button-danger-border: rgba(159, 31, 54, 0.4);
+  --chart-primary: #2563eb;
+  --chart-primary-fill: rgba(37, 99, 235, 0.12);
+  --chart-secondary: #0891b2;
+  --chart-secondary-fill: rgba(8, 145, 178, 0.10);
+  --chart-tertiary: #7c3aed;
+  --chart-tertiary-fill: rgba(124, 58, 237, 0.09);
+  --chart-success: #168044;
+  --chart-success-fill: rgba(19, 122, 67, 0.09);
+  --chart-warning: #a45a08;
+  --chart-warning-fill: rgba(153, 92, 0, 0.09);
+  --chart-danger: #b4232b;
+  --chart-danger-fill: rgba(180, 35, 60, 0.09);
+  --chart-pink: #be185d;
+  --chart-neutral: #64748b;
+  --chart-grid: rgba(44, 95, 170, 0.10);
+  --chart-tick: #526d8a;
+  --chart-tooltip: rgba(255, 255, 255, 0.95);
+  --chart-tooltip-line: rgba(44, 95, 170, 0.12);
+  --chart-tooltip-title: #193653;
+  --chart-tooltip-body: #56718f;
+  --bg0: var(--theme-page);
+  --bg1: var(--theme-surface-1);
+  --bg2: var(--theme-surface-2);
+  --bg3: var(--theme-surface-3);
+  --bg3-deep: #e7edf7;
+  --bg4: var(--theme-surface-4);
+  --accent: #dbe7ff;
+  --accent-l: #bfd6ff;
+  --accent-ll: #99beff;
+  --blue1: #1e40af;
+  --blue2: #2563eb;
+  --blue3: #2563eb;
+  --blue4: #1d5fbf;
+  --blue5: #1e3a8a;
+  --teal1: #0f766e;
+  --teal2: #0f766e;
+  --teal3: #08718a;
+  --cyan: #0891b2;
+  --indigo-soft: #4f46e5;
+  --sky-soft: #2563eb;
+  --green1: #13713a;
+  --green2: #13713a;
+  --green3: #16a34a;
+  --amber1: #9a5500;
+  --amber2: #9a5500;
+  --amber3: #d97706;
+  --amber4: #9a5500;
+  --red1: #b4232b;
+  --red2: #b4232b;
+  --red3: #dc2626;
+  --purple2: #7c3aed;
+  --purple3: #6d28d9;
+  --text0: var(--theme-text-strong);
+  --text1: var(--theme-text);
+  --text2: var(--theme-text-muted);
+  --text3: var(--theme-text-faint);
+  --text4: var(--theme-text-disabled);
+  --num-bg: #dce8fb;
+  --num-text: #15345b;
+  --border0: var(--theme-line-soft);
+  --border1: var(--theme-line);
+  --border2: var(--theme-line-strong);
+  --border3: var(--theme-line-focus);
+}
+
+/* Extracted from src/app/design-system.css */
+:root[data-theme="modern-light"] body{
+  background-image:
+    radial-gradient(34rem 22rem at 16% -6%, rgba(96, 165, 250, 0.15), transparent 68%),
+    radial-gradient(28rem 19rem at 84% 0%, rgba(167, 139, 250, 0.09), transparent 72%),
+    linear-gradient(180deg, #f5f8fe 0%, var(--theme-page) 100%) !important;
+}:root[data-theme="modern-light"] .sidebar{
+  box-shadow: 8px 0 28px rgba(52, 84, 132, 0.08) !important;
+}:root[data-theme="modern-light"] :where(
+  .card-header,
+  .cfg-card-header,
+  .cfg-svc-head,
+  .conn-analytics-card-header,
+  .conn-table-toolbar,
+  .network-card-header,
+  .dashboard-card-heading,
+  .nat-table-card > .nat-toolbar,
+  .fw-table-card > .toolbar
+){
+  box-shadow: inset 0 -1px 0 var(--theme-line-soft) !important;
+}
+
+/* ========================================================================== */
+/* Modern Light application mapping                                            */
+/*                                                                            */
+/* Every recipe below is a direct application/correlation of the final visual */
+/* identity reference: light shell, white permanent surfaces, restrained      */
+/* blue/violet Aurora, Mica-like persistent chrome and Acrylic only for        */
+/* transient surfaces. No structural/layout changes are introduced here.      */
+/* ========================================================================== */
+
+:root[data-theme='modern-light'] {
+  /* Historical/reference bridges that are consumed by real feature CSS. */
+  --panel-aurora:
+    radial-gradient(180px 140px at var(--light-x, 108%) var(--light-y, 118%), rgba(96,165,250,.07), transparent 62%),
+    radial-gradient(220px 170px at calc(var(--light-x, 108%) - 10%) calc(var(--light-y, 118%) - 8%), rgba(167,139,250,.05), transparent 68%);
+  --card-aurora:
+    radial-gradient(210px 150px at var(--light-x, 110%) var(--light-y, 116%), rgba(96,165,250,.055), transparent 66%),
+    radial-gradient(250px 180px at calc(var(--light-x, 110%) - 12%) calc(var(--light-y, 116%) - 10%), rgba(167,139,250,.04), transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,.66), rgba(255,255,255,0) 44%);
+  --button-aurora:
+    radial-gradient(150px 110px at var(--pointer-x, 110%) var(--pointer-y, 120%), rgba(96,165,250,.11), transparent 72%),
+    radial-gradient(185px 130px at calc(var(--pointer-x, 110%) - 10%) calc(var(--pointer-y, 120%) - 8%), rgba(167,139,250,.08), transparent 76%);
+
+  --secentral-card-background:
+    radial-gradient(240px 170px at var(--pointer-x, 110%) var(--pointer-y, 118%), rgba(96,165,250,.06), transparent 64%),
+    radial-gradient(290px 210px at 92% 112%, rgba(167,139,250,.045), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,.96), rgba(247,250,255,.86));
+  --secentral-panel-background:
+    radial-gradient(260px 190px at var(--light-x, 108%) var(--light-y, 116%), rgba(96,165,250,.07), transparent 68%),
+    radial-gradient(300px 220px at calc(var(--light-x, 108%) - 10%) calc(var(--light-y, 116%) - 9%), rgba(167,139,250,.05), transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,.96), rgba(247,250,255,.90));
+  --secentral-card-shadow:
+    inset 0 1px 0 rgba(255,255,255,.86),
+    0 8px 18px rgba(52,84,132,.06);
+  --secentral-card-header-background:
+    linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,0));
+  --secentral-period-background:
+    radial-gradient(220px 150px at var(--light-x, 108%) var(--light-y, 116%), rgba(96,165,250,.07), transparent 60%),
+    radial-gradient(250px 170px at calc(var(--light-x, 108%) - 12%) calc(var(--light-y, 116%) - 8%), rgba(167,139,250,.05), transparent 64%),
+    linear-gradient(180deg, rgba(255,255,255,.96), rgba(245,249,255,.88));
+
+  /* app-shell compatibility aliases */
+  --surface-base: var(--theme-surface-1);
+  --surface-raised: rgba(255,255,255,.88);
+  --surface-overlay: rgba(255,255,255,.96);
+  --border-soft: rgba(44,95,170,.11);
+  --border-emphasis: rgba(44,95,170,.20);
+  --shadow-card: 0 8px 20px rgba(52,84,132,.08);
+  --shadow-card-hover: 0 12px 28px rgba(52,84,132,.11);
+  --glow-primary: 0 0 18px rgba(37,99,235,.10);
+  --glow-success: 0 0 16px rgba(22,163,74,.10);
+  --glow-danger: 0 0 16px rgba(220,38,38,.09);
+}
+
+:root[data-theme='modern-light'],
+:root[data-theme='modern-light'] body {
+  background: var(--theme-page) !important;
+  color: var(--theme-text) !important;
+}
+
+:root[data-theme='modern-light'] body {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(34rem 22rem at 16% -6%, rgba(96,165,250,.10), transparent 72%),
+    radial-gradient(28rem 19rem at 84% 0%, rgba(167,139,250,.055), transparent 76%),
+    radial-gradient(34rem 22rem at 50% -18%, rgba(59,130,246,.045), transparent 76%),
+    linear-gradient(180deg, #f5f8fe 0%, #edf3fb 100%) !important;
+}
+
+:root[data-theme='modern-light'] body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-image: var(--noise-texture);
+  background-size: 150px 150px;
+  content: '';
+  opacity: .010;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+:root[data-theme='modern-light'] ::selection {
+  background: rgba(37,99,235,.16);
+  color: var(--theme-text-strong);
+}
+
+/* Persistent shell = light Mica-like, intentionally opaque. */
+:root[data-theme='modern-light'] body .sidebar {
+  border-right-color: rgba(44,95,170,.08) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.96), rgba(249,251,255,.88)),
+    var(--mica-base) !important;
+  box-shadow: 8px 0 28px rgba(52,84,132,.08) !important;
+}
+
+:root[data-theme='modern-light'] body .topbar {
+  border-bottom-color: rgba(44,95,170,.08) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.96), rgba(247,250,255,.82)),
+    rgba(255,255,255,.78) !important;
+  box-shadow: 0 8px 24px rgba(52,84,132,.08) !important;
+}
+
+:root[data-theme='modern-light'] body .main {
+  background:
+    radial-gradient(28rem 18rem at 100% 0%, rgba(96,165,250,.10), transparent 68%),
+    radial-gradient(24rem 16rem at 0% 100%, rgba(167,139,250,.055), transparent 70%),
+    linear-gradient(180deg, #f8fbff 0%, #eff5fd 100%) !important;
+}
+
+:root[data-theme='modern-light'] body .logo-icon-box {
+  border-color: rgba(44,95,170,.14) !important;
+  background:
+    radial-gradient(42px 34px at 104% 112%, rgba(96,165,250,.18), transparent 70%),
+    linear-gradient(155deg, #eaf2ff, #dbe7ff) !important;
+  color: #2563eb !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.90), 0 6px 14px rgba(52,84,132,.08) !important;
+}
+
+:root[data-theme='modern-light'] body .nav-item-slim {
+  color: var(--theme-text-faint) !important;
+}
+:root[data-theme='modern-light'] body .nav-item-slim:hover {
+  background: rgba(37,99,235,.05) !important;
+  color: #234568 !important;
+}
+:root[data-theme='modern-light'] body .nav-item-slim.active {
+  background: rgba(37,99,235,.08) !important;
+  color: #2563eb !important;
+}
+:root[data-theme='modern-light'] body .nav-item-slim.active::before {
+  background: linear-gradient(180deg, #60a5fa, #818cf8) !important;
+  box-shadow: 0 0 10px rgba(37,99,235,.16) !important;
+}
+
+/* Permanent surfaces: white cards, restrained Aurora and soft blue lines. */
+:root[data-theme='modern-light'] body :where(
+  .card,
+  .mcard,
+  .cfg-card,
+  .cfg-svc-card,
+  .cfg-maint-card,
+  .cfg-diag-card,
+  .cfg-session,
+  .cfg-role-card,
+  .cfg-conn-item,
+  .network-interface-card,
+  .network-summary-card,
+  .network-panel,
+  .network-topology-card,
+  .network-gateway-card,
+  .network-managed-gateway-card,
+  .network-table-card,
+  .conn-filter-card,
+  .conn-context-card,
+  .conn-analytics-card,
+  .conn-table-card,
+  .nat-table-card,
+  .fw-table-card,
+  .ids-overview-card,
+  .ids-config-card,
+  .ids-recent-card,
+  .ids-rule-card,
+  .ids-alert-table-card,
+  .dns-config-card,
+  .dns-override-card,
+  .bl-card,
+  .audit-filter-panel,
+  .audit-services-card,
+  .audit-timeline-card,
+  .tetragon-coverage-card,
+  .tetragon-policy-card,
+  .rset-card,
+  .app-page-state-card
+) {
+  border-color: rgba(44,95,170,.09) !important;
+  background:
+    radial-gradient(240px 170px at var(--pointer-x, 110%) var(--pointer-y, 118%), rgba(96,165,250,.06), transparent 64%),
+    radial-gradient(290px 210px at 92% 112%, rgba(167,139,250,.045), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,.96), rgba(247,250,255,.86)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.86),
+    0 8px 18px rgba(52,84,132,.06) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .card,
+  .mcard,
+  .cfg-card,
+  .cfg-svc-card,
+  .network-interface-card,
+  .network-summary-card,
+  .conn-analytics-card,
+  .dns-config-card,
+  .ids-rule-card
+):hover {
+  border-color: rgba(44,95,170,.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.90),
+    0 12px 24px rgba(52,84,132,.09) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .card-header,
+  .dashboard-card-heading,
+  .cfg-card-header,
+  .cfg-svc-head,
+  .conn-analytics-card-header,
+  .conn-table-toolbar,
+  .network-card-header,
+  .audit-card-header
+) {
+  border-bottom-color: rgba(44,95,170,.08) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,0)) !important;
+  box-shadow: inset 0 -1px 0 rgba(44,95,170,.035) !important;
+}
+
+/* Operational/focal bars use the light variant of the approved Aurora recipe. */
+:root[data-theme='modern-light'] body :where(
+  .fw-actionbar,
+  .dns-actionbar,
+  .ids-actionbar,
+  .cfg-actionbar,
+  .conn-context-card,
+  .dashboard-chart-controls,
+  .audit-hero
+) {
+  border-color: rgba(44,95,170,.10) !important;
+  background:
+    radial-gradient(260px 170px at 110% 118%, rgba(96,165,250,.10), transparent 60%),
+    radial-gradient(300px 200px at 94% 114%, rgba(167,139,250,.07), transparent 66%),
+    linear-gradient(135deg, rgba(59,130,246,.04), #f7faff 42%, rgba(231,238,248,.94)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.82),
+    0 8px 20px rgba(52,84,132,.07) !important;
+}
+
+:root[data-theme='modern-light'] body .tetragon-hero {
+  border-color: rgba(44,95,170,.10) !important;
+  background:
+    radial-gradient(280px 180px at 100% 115%, rgba(34,211,238,.08), transparent 64%),
+    radial-gradient(320px 210px at 86% 112%, rgba(96,165,250,.07), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,.94), rgba(245,249,255,.88)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.82), 0 8px 20px rgba(52,84,132,.07) !important;
+}
+:root[data-theme='modern-light'] body .tetragon-hero::after {
+  border-color: rgba(96,165,250,.12) !important;
+}
+
+/* Segmented navigation / mode selectors. */
+:root[data-theme='modern-light'] body :where(
+  .cfg-tabs,
+  .fw-section-tabs,
+  .fw-chain-tabs,
+  .dns-section-tabs,
+  .dns-tabs,
+  .ids-tabs,
+  .network-tabs,
+  .tetragon-tabs,
+  .tetragon-mode-buttons
+) {
+  border-color: rgba(44,95,170,.11) !important;
+  background: rgba(236,242,251,.88) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), inset 0 0 0 1px rgba(44,95,170,.05) !important;
+}
+:root[data-theme='modern-light'] body :where(
+  .cfg-tabs .tab,
+  .fw-section-tabs .tab,
+  .fw-chain-tabs .tab,
+  .dns-section-tabs .tab,
+  .dns-tabs .tab,
+  .ids-tabs .tab,
+  .network-tabs .tab,
+  .tetragon-tabs .tab,
+  .tetragon-mode-buttons button
+) {
+  color: #5f7897 !important;
+}
+:root[data-theme='modern-light'] body :where(
+  .cfg-tabs .tab,
+  .fw-section-tabs .tab,
+  .fw-chain-tabs .tab,
+  .dns-section-tabs .tab,
+  .dns-tabs .tab,
+  .ids-tabs .tab,
+  .network-tabs .tab,
+  .tetragon-tabs .tab,
+  .tetragon-mode-buttons button
+):hover {
+  background: rgba(37,99,235,.05) !important;
+  color: #234568 !important;
+}
+:root[data-theme='modern-light'] body :where(
+  .cfg-tabs .tab.active,
+  .fw-section-tabs .tab.active,
+  .fw-chain-tabs .tab.active,
+  .dns-section-tabs .tab.active,
+  .dns-tabs .tab.active,
+  .ids-tabs .tab.active,
+  .network-tabs .tab.active,
+  .tetragon-tabs .tab.active,
+  .tetragon-mode-buttons button.active
+) {
+  border-color: rgba(59,130,246,.14) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(225,237,255,.86)) !important;
+  color: #2563eb !important;
+  box-shadow: inset 0 0 0 1px rgba(59,130,246,.14), 0 4px 10px rgba(52,84,132,.06) !important;
+}
+
+/* Controls and toolbars follow the reference control plane. */
+:root[data-theme='modern-light'] body :where(
+  .fw-toolbar,
+  .nat-toolbar,
+  .dns-event-toolbar,
+  .dns-list-toolbar,
+  .dns-override-toolbar,
+  .ids-toolbar,
+  .ids-section-toolbar,
+  .ids-alert-toolbar,
+  .network-toolbar,
+  .network-filter-toolbar,
+  .conn-analytics-toolbar,
+  .blocklists-toolbar,
+  .logs-toolbar
+) {
+  border-color: rgba(44,95,170,.09) !important;
+  background:
+    radial-gradient(220px 150px at 108% 116%, rgba(96,165,250,.07), transparent 60%),
+    radial-gradient(250px 170px at 96% 108%, rgba(167,139,250,.05), transparent 64%),
+    linear-gradient(180deg, rgba(255,255,255,.96), rgba(245,249,255,.88)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.88), 0 6px 16px rgba(52,84,132,.05) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  input:not([type]),
+  input[type='text'], input[type='number'], input[type='search'], input[type='url'], input[type='email'],
+  input[type='password'], input[type='tel'], input[type='date'], input[type='time'], input[type='datetime-local'],
+  select, textarea, .ui-select-trigger, .ui-datetime-trigger
+) {
+  border-color: rgba(44,95,170,.12) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(241,246,255,.86)) !important;
+  color: #294868 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.90) !important;
+}
+:root[data-theme='modern-light'] body :where(
+  input, select, textarea, .ui-select-trigger, .ui-datetime-trigger
+):hover:not(:disabled) {
+  border-color: rgba(44,95,170,.18) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.99), rgba(238,245,255,.90)) !important;
+}
+:root[data-theme='modern-light'] body :where(
+  input, select, textarea, .ui-select-trigger, .ui-datetime-trigger
+):focus,
+:root[data-theme='modern-light'] body :where(.ui-select-trigger, .ui-datetime-trigger).is-open {
+  border-color: rgba(37,99,235,.70) !important;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.10), inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+
+/* Acrylic is reserved for transient surfaces exactly as in the reference. */
+:root[data-theme='modern-light'] body :where(
+  .ui-select-menu,
+  .ui-datetime-popover,
+  .modal,
+  .modal-content,
+  .ui-confirm-dialog,
+  .cfg-modal,
+  .nat-modal,
+  .network-modal,
+  .conn-block-modal,
+  .conn-details-modal,
+  .blocklists-modal
+) {
+  border-color: rgba(44,95,170,.12) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.82), rgba(245,249,255,.60) 36%),
+    rgba(255,255,255,.78) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.86), 0 8px 20px rgba(52,84,132,.10) !important;
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+}
+:root[data-theme='modern-light'] body :where(
+  .modal-bg, .modal-overlay, .ui-confirm-backdrop, .cfg-modal-backdrop,
+  .nat-modal-bg, .network-modal-backdrop, .blocklists-modal-bg
+) {
+  background: rgba(15,29,49,.32) !important;
+}
+
+/* Tables: clean white rows, subtle zebra and blue hover. */
+:root[data-theme='modern-light'] body :where(
+  .tbl,
+  .fw-table, .nat-table, .conn-table, .cfg-users-table,
+  .network-device-table, .network-route-table,
+  .dns-cache-table, .dns-event-table,
+  .ids-alert-table, .tetragon-events-table,
+  .routes-table, .dhcp-table
+) {
+  background: #ffffff !important;
+}
+:root[data-theme='modern-light'] body :where(
+  .tbl, .fw-table, .nat-table, .conn-table, .cfg-users-table,
+  .network-device-table, .network-route-table,
+  .dns-cache-table, .dns-event-table,
+  .ids-alert-table, .tetragon-events-table,
+  .routes-table, .dhcp-table
+) thead th {
+  border-bottom-color: rgba(44,95,170,.08) !important;
+  background: rgba(241,246,254,.92) !important;
+  color: var(--theme-text-faint) !important;
+}
+:root[data-theme='modern-light'] body :where(
+  .tbl, .fw-table, .nat-table, .conn-table, .cfg-users-table,
+  .network-device-table, .network-route-table,
+  .dns-cache-table, .dns-event-table,
+  .ids-alert-table, .tetragon-events-table,
+  .routes-table, .dhcp-table
+) tbody td {
+  border-bottom-color: rgba(44,95,170,.06) !important;
+  background: #ffffff !important;
+  color: #47627f !important;
+}
+:root[data-theme='modern-light'] body :where(
+  .tbl, .fw-table, .nat-table, .conn-table, .cfg-users-table,
+  .network-device-table, .network-route-table,
+  .dns-cache-table, .dns-event-table,
+  .ids-alert-table, .tetragon-events-table,
+  .routes-table, .dhcp-table
+) tbody tr:nth-child(even) td {
+  background: rgba(234,241,250,.52) !important;
+}
+:root[data-theme='modern-light'] body :where(
+  .tbl, .fw-table, .nat-table, .conn-table, .cfg-users-table,
+  .network-device-table, .network-route-table,
+  .dns-cache-table, .dns-event-table,
+  .ids-alert-table, .tetragon-events-table,
+  .routes-table, .dhcp-table
+) tbody tr:hover td {
+  background: rgba(59,130,246,.06) !important;
+  color: #1f3d61 !important;
+}
+
+/* Stats strips use the same permanent-surface language. */
+:root[data-theme='modern-light'] body :where(
+  .stats-strip, .cfg-stats, .fw-stats-strip, .nat-stats-strip, .dns-stats-strip,
+  .ids-stats-strip, .conn-stats-strip, .tetragon-status-strip, .network-stats, .audit-stats
+) {
+  border-color: rgba(44,95,170,.09) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(247,250,255,.88)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.86), 0 6px 16px rgba(52,84,132,.05) !important;
+}
+:root[data-theme='modern-light'] body :where(.stat-cell, .cfg-stat, .audit-stat) {
+  border-color: rgba(44,95,170,.08) !important;
+}
+
+/* Chart planes and loading/empty states. */
+:root[data-theme='modern-light'] body :where(
+  .dashboard-chart-body,
+  .conn-analytics-chart-body,
+  .conn-state-chart-wrap,
+  .dashboard-chart-empty,
+  .conn-chart-state,
+  .conn-state-empty
+) {
+  border-color: rgba(44,95,170,.08) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.94), rgba(245,249,255,.84)) !important;
+  color: var(--theme-text-faint) !important;
+}
+:root[data-theme='modern-light'] body :where(.sys-stat-bar-bg, .iface-bar-wrap, .severity-meter) {
+  border-color: rgba(44,95,170,.07) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.80), rgba(227,236,249,.75)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.72) !important;
+}
+
+/* Semantic status fills: same meaning, light-background opacity from reference. */
+:root[data-theme='modern-light'] body :where(.pill, .badge, .status-badge, .conn-state) {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.50) !important;
+}
+:root[data-theme='modern-light'] body :where(.pill-info, .badge-info, .sev-low, .lease-static) {
+  border-color: rgba(59,130,246,.18) !important;
+  background: rgba(59,130,246,.10) !important;
+  color: #2563eb !important;
+}
+:root[data-theme='modern-light'] body :where(.pill-gray, .status-unknown) {
+  border-color: rgba(100,116,139,.16) !important;
+  background: rgba(100,116,139,.08) !important;
+  color: #64748b !important;
+}
+:root[data-theme='modern-light'] body :where(.pill-ok, .badge-pass, .status-active) {
+  background: rgba(34,197,94,.10) !important;
+}
+:root[data-theme='modern-light'] body :where(.pill-warn, .badge-alert, .badge-reject, .status-inactive) {
+  background: rgba(245,158,11,.11) !important;
+}
+:root[data-theme='modern-light'] body :where(.pill-err, .badge-drop, .status-failed) {
+  background: rgba(239,68,68,.10) !important;
+}
+
+/* Notices/warnings keep semantic colour without importing a dark surface. */
+:root[data-theme='modern-light'] body :where(
+  .cfg-load-banner,
+  .network-context-warning,
+  .tetragon-preview-notice,
+  .tetragon-demo-banner,
+  .tetragon-policy-warning
+) {
+  background: rgba(245,158,11,.10) !important;
+}
+:root[data-theme='modern-light'] body :where(
+  .dashboard-inline-error,
+  .dashboard-updates-modal-error,
+  .conn-error-banner,
+  .conn-chart-inline-error,
+  .network-alert-error,
+  .fw-load-error,
+  .fw-form-error,
+  .nat-load-error,
+  .nat-form-error,
+  .dns-table-error
+) {
+  background: rgba(239,68,68,.08) !important;
+}
+
+/* Monospace/code surfaces in diagnostic and operational details. */
+:root[data-theme='modern-light'] body :where(pre, code, .mono) {
+  color: #536d8b;
+}
+:root[data-theme='modern-light'] body :where(.cfg-diag-output, .code-sample) {
+  border-color: rgba(44,95,170,.10) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(241,246,255,.92)) !important;
+  color: #385271 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.90), 0 6px 16px rgba(52,84,132,.05) !important;
+}
+
+/* Light-theme focus is the reference blue operational ring. */
+:root[data-theme='modern-light'] body :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: rgba(37,99,235,.82) !important;
+  box-shadow: 0 0 0 4px rgba(37,99,235,.16);
+}
+
+/* Theme preview swatch must represent the active light system, not legacy dark defaults. */
+:root[data-theme='modern-light'] body .theme-preview {
+  border-color: rgba(44,95,170,.11) !important;
+  background: rgba(255,255,255,.82) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme='modern-light'][data-effects='auto'] body :where(
+    .topbar, .ui-select-menu, .ui-datetime-popover, .modal, .modal-content,
+    .ui-confirm-dialog, .cfg-modal, .nat-modal, .network-modal, .conn-block-modal,
+    .conn-details-modal, .blocklists-modal
+  ) {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Canonical final component layer — Modern Light. */
+:root[data-theme='modern-light'] {
+  --ui-radius-button: 7px;
+  --ui-radius-compact: 6px;
+  --ui-radius-segment: 9px;
+  --ui-focus-inner: #ffffff;
+  --ui-focus-outer: rgba(37,99,235,.70);
+  --ui-focus-soft: rgba(37,99,235,.14);
+  --ui-shadow-neutral-rest: 0 2px 4px rgba(44,95,170,.045), 0 7px 16px rgba(49,93,158,.045);
+  --ui-shadow-neutral-hover: 0 3px 6px rgba(44,95,170,.055), 0 9px 20px rgba(49,93,158,.065);
+  --ui-shadow-brand-rest: 0 2px 4px rgba(28,85,145,.085), 0 7px 16px rgba(32,147,222,.135);
+  --ui-shadow-brand-hover: 0 3px 6px rgba(28,85,145,.10), 0 10px 22px rgba(32,147,222,.17);
+}
+
+:root[data-theme='modern-light'] body :where(.btn, .ui-confirm-button, .ui-datetime-button, .conn-page-button) {
+  border-width: 1px;
+  border-radius: var(--ui-radius-button) !important;
+  letter-spacing: .01em;
+}
+:root[data-theme='modern-light'] body :where(
+  .btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-ghost),
+  .btn-secondary,
+  .ui-datetime-button:not(.is-ghost),
+  .conn-page-button
+) {
+  border-color: rgba(47,91,154,.10) !important;
+  background:
+    radial-gradient(145px 92px at 108% 122%, rgba(96,165,250,.075), transparent 68%),
+    radial-gradient(170px 108px at 94% 116%, rgba(167,139,250,.04), transparent 73%),
+    linear-gradient(180deg, rgba(255,255,255,.99), rgba(244,248,254,.91) 74%),
+    rgba(255,255,255,.85) !important;
+  color: #294665 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.98), inset 0 0 0 1px rgba(255,255,255,.30), var(--ui-shadow-neutral-rest) !important;
+}
+:root[data-theme='modern-light'] body :where(
+  .btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-ghost),
+  .btn-secondary,
+  .ui-datetime-button:not(.is-ghost),
+  .conn-page-button
+):hover:not(:disabled) {
+  border-color: rgba(47,91,154,.14) !important;
+  background:
+    radial-gradient(155px 98px at 108% 122%, rgba(96,165,250,.105), transparent 68%),
+    radial-gradient(180px 114px at 94% 116%, rgba(167,139,250,.055), transparent 73%),
+    linear-gradient(180deg, #ffffff, rgba(242,247,255,.94) 76%),
+    rgba(255,255,255,.91) !important;
+  color: #173a62 !important;
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(147,197,253,.045), var(--ui-shadow-neutral-hover) !important;
+}
+:root[data-theme='modern-light'] body :where(
+  .btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-ghost),
+  .btn-secondary,
+  .ui-datetime-button:not(.is-ghost),
+  .conn-page-button
+):active:not(:disabled) {
+  border-color: rgba(47,91,154,.12) !important;
+  background: linear-gradient(180deg, rgba(236,243,253,.97), rgba(246,249,254,.92)) !important;
+  box-shadow: inset 0 1px 2px rgba(69,96,132,.09), 0 1px 2px rgba(42,72,116,.045) !important;
+}
+:root[data-theme='modern-light'] body :where(.btn-ghost, .dashboard-update-button-secondary, .ui-confirm-cancel, .ui-datetime-button.is-ghost):not(:hover) {
+  border-color: rgba(47,91,154,.10) !important;
+  background: rgba(255,255,255,.46) !important;
+  color: var(--text2) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.68), 0 1px 3px rgba(42,72,116,.045) !important;
+}
+
+:root[data-theme='modern-light'] body :where(.btn-primary, .dashboard-update-button-primary, .ui-confirm-accept) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: color-mix(in srgb, #2a86e6 18%, transparent) !important;
+  background:
+    radial-gradient(150px 96px at 108% 118%, rgba(191,219,254,.19), transparent 60%),
+    radial-gradient(185px 118px at 94% 116%, rgba(196,181,253,.085), transparent 68%),
+    linear-gradient(100deg, #2093de 0%, #23a3e7 48%, #29acec 76%, #34b3ee 100%) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 1px rgba(18,66,111,.10);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.20), inset 0 0 0 1px rgba(255,255,255,.03), var(--ui-shadow-brand-rest) !important;
+}
+:root[data-theme='modern-light'] body :where(.btn-primary, .dashboard-update-button-primary, .ui-confirm-accept)::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(172px 110px at var(--pointer-x,110%) var(--pointer-y,120%), rgba(224,242,254,.20), transparent 64%),
+    radial-gradient(205px 130px at calc(var(--pointer-x,110%) - 10%) calc(var(--pointer-y,120%) - 8%), rgba(196,181,253,.07), transparent 72%);
+  content: "";
+  opacity: .22;
+  pointer-events: none;
+}
+:root[data-theme='modern-light'] body :where(.btn-primary, .dashboard-update-button-primary, .ui-confirm-accept)::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(132px 86px at 108% 120%, rgba(255,255,255,.11), transparent 56%), radial-gradient(178px 112px at 96% 116%, rgba(191,219,254,.085), transparent 66%);
+  content: "";
+  opacity: .38;
+  pointer-events: none;
+}
+:root[data-theme='modern-light'] body :where(.btn-primary, .dashboard-update-button-primary, .ui-confirm-accept):hover:not(:disabled) {
+  border-color: color-mix(in srgb, #2a86e6 23%, transparent) !important;
+  background:
+    radial-gradient(160px 102px at 108% 118%, rgba(219,234,254,.23), transparent 60%),
+    radial-gradient(195px 124px at 94% 116%, rgba(196,181,253,.105), transparent 68%),
+    linear-gradient(100deg, #2099e4 0%, #24a9eb 48%, #30b3ef 76%, #3ab8f1 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), inset 0 0 0 1px rgba(255,255,255,.035), var(--ui-shadow-brand-hover) !important;
+}
+:root[data-theme='modern-light'] body :where(.btn-primary, .dashboard-update-button-primary, .ui-confirm-accept):hover:not(:disabled)::before { opacity: .34; }
+:root[data-theme='modern-light'] body :where(.btn-primary, .dashboard-update-button-primary, .ui-confirm-accept):hover:not(:disabled)::after { opacity: .52; }
+:root[data-theme='modern-light'] body :where(.btn-primary, .dashboard-update-button-primary, .ui-confirm-accept):active:not(:disabled) {
+  border-color: color-mix(in srgb, #2a86e6 17%, transparent) !important;
+  background: radial-gradient(132px 82px at 106% 118%, rgba(191,219,254,.13), transparent 62%), linear-gradient(100deg, #1b88cf 0%, #2398db 56%, #2ca6e5 100%) !important;
+  box-shadow: inset 0 2px 3px rgba(15,69,117,.13), 0 2px 5px rgba(32,147,222,.095) !important;
+}
+
+:root[data-theme='modern-light'] body .btn-success {
+  border-color: color-mix(in srgb, #22c55e 18%, transparent) !important;
+  background: radial-gradient(146px 94px at 108% 118%, rgba(187,247,208,.14), transparent 62%), linear-gradient(180deg, rgba(247,253,249,.99), rgba(230,249,238,.94)) !important;
+  color: var(--state-normal-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 2px 4px rgba(22,163,74,.035), 0 7px 16px rgba(22,163,74,.045) !important;
+}
+:root[data-theme='modern-light'] body .btn-danger {
+  border-color: color-mix(in srgb, #ef4444 16%, transparent) !important;
+  background: radial-gradient(148px 96px at 108% 118%, rgba(254,202,202,.14), transparent 62%), linear-gradient(180deg, rgba(255,248,248,.99), rgba(254,234,234,.94)) !important;
+  color: var(--state-critical-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 2px 4px rgba(220,38,38,.035), 0 7px 16px rgba(220,38,38,.04) !important;
+}
+/* Warning follows the same approved semantic tint grammar used by success/danger. */
+:root[data-theme='modern-light'] body .btn-warning {
+  border-color: color-mix(in srgb, #f59e0b 17%, transparent) !important;
+  background: radial-gradient(146px 94px at 108% 118%, rgba(254,240,138,.13), transparent 62%), linear-gradient(180deg, rgba(255,252,246,.99), rgba(255,243,219,.94)) !important;
+  color: var(--state-warning-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 2px 4px rgba(217,119,6,.035), 0 7px 16px rgba(217,119,6,.04) !important;
+}
+
+:root[data-theme='modern-light'] body :where(.pill, .badge, .status-badge, .conn-state) {
+  border-radius: 7px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.82) !important;
+}
+:root[data-theme='modern-light'] body :where(.pill-info, .badge-info, .sev-low, .lease-static) {
+  border-color: color-mix(in srgb, #3b82f6 15%, transparent) !important;
+  background: linear-gradient(180deg, rgba(246,250,255,.98), rgba(225,238,255,.90)) !important;
+  color: var(--action-text) !important;
+}
+:root[data-theme='modern-light'] body :where(.pill-ok, .badge-pass, .status-active) {
+  border-color: color-mix(in srgb, #22c55e 15%, transparent) !important;
+  background: linear-gradient(180deg, rgba(246,253,248,.98), rgba(225,247,233,.90)) !important;
+  color: var(--state-normal-text) !important;
+}
+:root[data-theme='modern-light'] body :where(.pill-warn, .badge-alert, .badge-reject, .status-inactive) {
+  border-color: color-mix(in srgb, #f59e0b 15%, transparent) !important;
+  background: linear-gradient(180deg, rgba(255,250,243,.98), rgba(255,240,212,.90)) !important;
+  color: var(--state-warning-text) !important;
+}
+:root[data-theme='modern-light'] body :where(.pill-err, .pill-error, .badge-drop, .status-failed) {
+  border-color: color-mix(in srgb, #ef4444 14%, transparent) !important;
+  background: linear-gradient(180deg, rgba(255,247,247,.98), rgba(254,227,227,.90)) !important;
+  color: var(--state-critical-text) !important;
+}
+:root[data-theme='modern-light'] body :where(.pill-gray, .status-unknown) {
+  border-color: rgba(71,85,105,.09) !important;
+  background: linear-gradient(180deg, rgba(251,253,255,.98), rgba(239,243,248,.90)) !important;
+  color: var(--state-unavailable-text) !important;
+}
+
+:root[data-theme='modern-light'] body :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid transparent !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--ui-focus-inner), 0 0 0 4px var(--ui-focus-outer), 0 0 0 7px var(--ui-focus-soft) !important;
+}
+:root[data-theme='modern-light'] body :where(.btn, .control, input, select, textarea, .ui-select-trigger, .ui-datetime-trigger):disabled {
+  border-color: rgba(90,116,151,.10) !important;
+  background: linear-gradient(180deg, rgba(245,248,252,.94), rgba(235,241,248,.88)) !important;
+  color: rgba(66,88,116,.52) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.78) !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Modern Light screenshot-led dark-leak containment */
+/*
+ * These recipes are direct correlations of the final SECENTRAL visual identity:
+ * white permanent surfaces, restrained blue/violet Aurora, light Mica tracks,
+ * short contact shadows and semantic tint instead of dark mass. The selectors
+ * intentionally include each real page root so lazy feature CSS cannot restore
+ * Modern Dark fills after the active theme asset has loaded.
+ */
+:root[data-theme='modern-light'] {
+  --modern-light-reference-card:
+    radial-gradient(240px 170px at var(--pointer-x, 110%) var(--pointer-y, 118%), rgba(96,165,250,.055), transparent 64%),
+    radial-gradient(290px 210px at 92% 112%, rgba(167,139,250,.040), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,.97), rgba(247,250,255,.88));
+  --modern-light-reference-panel:
+    radial-gradient(260px 190px at var(--pointer-x, 108%) var(--pointer-y, 116%), rgba(96,165,250,.070), transparent 68%),
+    radial-gradient(300px 220px at 94% 112%, rgba(167,139,250,.050), transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,.965), rgba(246,250,255,.90));
+  --modern-light-reference-focal:
+    radial-gradient(300px 200px at 106% 118%, rgba(96,165,250,.105), transparent 62%),
+    radial-gradient(340px 220px at 90% 110%, rgba(167,139,250,.065), transparent 70%),
+    linear-gradient(135deg, rgba(255,255,255,.98), rgba(246,250,255,.92) 45%, rgba(235,242,252,.94));
+  --modern-light-reference-track:
+    linear-gradient(180deg, rgba(229,237,248,.92), rgba(237,243,251,.90)),
+    rgba(244,248,254,.92);
+  --modern-light-reference-toolbar:
+    radial-gradient(220px 150px at 108% 116%, rgba(96,165,250,.070), transparent 60%),
+    radial-gradient(250px 170px at 96% 108%, rgba(167,139,250,.045), transparent 64%),
+    linear-gradient(180deg, rgba(255,255,255,.98), rgba(245,249,255,.90));
+  --modern-light-reference-empty:
+    linear-gradient(180deg, rgba(255,255,255,.94), rgba(244,248,254,.86)),
+    rgba(255,255,255,.86);
+  --modern-light-reference-code:
+    radial-gradient(260px 150px at 108% 118%, rgba(96,165,250,.055), transparent 66%),
+    linear-gradient(180deg, rgba(248,251,255,.98), rgba(236,243,252,.94));
+  --modern-light-reference-table-head:
+    linear-gradient(180deg, rgba(249,252,255,.98), rgba(237,244,253,.94));
+  --modern-light-reference-line: rgba(44,95,170,.10);
+  --modern-light-reference-line-strong: rgba(44,95,170,.16);
+  --modern-light-reference-shadow:
+    inset 0 1px 0 rgba(255,255,255,.90),
+    0 8px 20px rgba(52,84,132,.07);
+  --modern-light-reference-control-shadow:
+    inset 0 1px 0 rgba(255,255,255,.94),
+    0 2px 6px rgba(42,72,116,.055);
+}
+
+/* Dashboard: period selector and chart no-data plane. */
+:root[data-theme='modern-light'] body #page-dashboard .dashboard-chart-controls {
+  border-color: var(--modern-light-reference-line-strong) !important;
+  background: var(--modern-light-reference-focal) !important;
+  box-shadow: var(--modern-light-reference-shadow) !important;
+}
+:root[data-theme='modern-light'] body #page-dashboard .dashboard-chart-controls-copy > span {
+  color: var(--theme-text-strong) !important;
+}
+:root[data-theme='modern-light'] body #page-dashboard .dashboard-chart-controls-copy > small,
+:root[data-theme='modern-light'] body #page-dashboard .dashboard-chart-range-separator {
+  color: var(--theme-text-muted) !important;
+}
+:root[data-theme='modern-light'] body #page-dashboard .dashboard-chart-empty {
+  border: 1px dashed var(--modern-light-reference-line-strong) !important;
+  background: var(--modern-light-reference-empty) !important;
+  color: var(--theme-text-muted) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.92) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root[data-theme='modern-light'] body #page-dashboard :where(.dashboard-chart-source, .dashboard-service-pill) {
+  border: 1px solid rgba(44,95,170,.10) !important;
+  background: linear-gradient(180deg, rgba(250,253,255,.98), rgba(232,241,253,.90)) !important;
+  color: var(--action-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.88) !important;
+}
+:root[data-theme='modern-light'] body #page-dashboard :where(.dashboard-chart-source.is-unavailable, .dashboard-service-pill.offline) {
+  border-color: rgba(82,109,138,.12) !important;
+  background: linear-gradient(180deg, rgba(251,253,255,.98), rgba(239,243,248,.90)) !important;
+  color: var(--theme-text-faint) !important;
+}
+
+/* Firewall: section selector, action toolbar, table heading and compact tags. */
+:root[data-theme='modern-light'] body #page-firewall .fw-section-tabs {
+  border-color: rgba(47,91,154,.08) !important;
+  background: var(--modern-light-reference-track) !important;
+  box-shadow: inset 0 1px 2px rgba(69,96,132,.045), inset 0 0 0 1px rgba(255,255,255,.60) !important;
+}
+:root[data-theme='modern-light'] body #page-firewall .fw-section-tabs .tab {
+  color: var(--theme-text-muted) !important;
+}
+:root[data-theme='modern-light'] body #page-firewall .fw-section-tabs .tab:hover {
+  border-color: rgba(47,91,154,.05) !important;
+  background: rgba(255,255,255,.58) !important;
+  color: var(--theme-text) !important;
+}
+:root[data-theme='modern-light'] body #page-firewall .fw-section-tabs .tab.active {
+  border-color: color-mix(in srgb, #60a5fa 13%, transparent) !important;
+  background:
+    radial-gradient(130px 84px at 106% 120%, rgba(96,165,250,.075), transparent 68%),
+    linear-gradient(180deg, rgba(255,255,255,.995), rgba(244,248,255,.94)) !important;
+  color: var(--action-text) !important;
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(147,197,253,.018), 0 2px 5px rgba(49,93,158,.045) !important;
+}
+:root[data-theme='modern-light'] body #page-firewall .fw-toolbar {
+  border-color: var(--modern-light-reference-line) !important;
+  background: var(--modern-light-reference-toolbar) !important;
+  box-shadow: var(--modern-light-reference-control-shadow) !important;
+}
+:root[data-theme='modern-light'] body #page-firewall .fw-table thead th {
+  border-bottom-color: var(--modern-light-reference-line) !important;
+  background: var(--modern-light-reference-table-head) !important;
+  color: var(--theme-text-faint) !important;
+}
+:root[data-theme='modern-light'] body #page-firewall :where(.fw-system-badge, .proto) {
+  border: 1px solid rgba(44,95,170,.10) !important;
+  background: linear-gradient(180deg, rgba(250,253,255,.98), rgba(232,241,253,.90)) !important;
+  color: var(--action-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.86) !important;
+}
+:root[data-theme='modern-light'] body #page-firewall .fw-family-badge {
+  border-color: rgba(8,145,178,.16) !important;
+  background: linear-gradient(180deg, rgba(247,254,255,.98), rgba(219,247,250,.90)) !important;
+  color: #08718a !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.86) !important;
+}
+:root[data-theme='modern-light'] body #page-firewall .fw-sync-state {
+  border-color: color-mix(in srgb, #f59e0b 15%, transparent) !important;
+  background: linear-gradient(180deg, rgba(255,250,243,.98), rgba(255,240,212,.90)) !important;
+  color: var(--state-warning-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.82) !important;
+}
+:root[data-theme='modern-light'] body #page-firewall .fw-sync-state.is-synced {
+  border-color: color-mix(in srgb, #22c55e 15%, transparent) !important;
+  background: linear-gradient(180deg, rgba(246,253,248,.98), rgba(225,247,233,.90)) !important;
+  color: var(--state-normal-text) !important;
+}
+:root[data-theme='modern-light'] body #page-firewall .fw-empty-cell {
+  background: var(--modern-light-reference-empty) !important;
+  color: var(--theme-text-muted) !important;
+}
+
+/* Connections: protection context, chart empty layers, controls and semantic tags. */
+:root[data-theme='modern-light'] body #page-connections .conn-context-card {
+  border-color: var(--modern-light-reference-line-strong) !important;
+  background: var(--modern-light-reference-focal) !important;
+  box-shadow: var(--modern-light-reference-shadow) !important;
+}
+:root[data-theme='modern-light'] body #page-connections .conn-context-card::before {
+  background: linear-gradient(180deg, #60a5fa, #818cf8) !important;
+  box-shadow: 0 0 10px rgba(37,99,235,.16) !important;
+}
+:root[data-theme='modern-light'] body #page-connections .conn-context-title,
+:root[data-theme='modern-light'] body #page-connections .conn-dns-summary-value {
+  color: var(--theme-text-strong) !important;
+}
+:root[data-theme='modern-light'] body #page-connections :where(.conn-context-desc, .conn-dns-summary-label, .conn-dns-summary-note) {
+  color: var(--theme-text-muted) !important;
+}
+:root[data-theme='modern-light'] body #page-connections :where(.conn-chart-state, .conn-top-empty) {
+  border: 1px dashed var(--modern-light-reference-line-strong) !important;
+  background: var(--modern-light-reference-empty) !important;
+  color: var(--theme-text-muted) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.90) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root[data-theme='modern-light'] body #page-connections :where(
+  input[type='text'], input[type='search'], select, textarea,
+  .ui-select-trigger, .ui-datetime-trigger
+) {
+  border-color: rgba(44,95,170,.12) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(241,246,255,.88)) !important;
+  color: #294868 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+:root[data-theme='modern-light'] body #page-connections :where(
+  input[type='text'], input[type='search'], select, textarea,
+  .ui-select-trigger, .ui-datetime-trigger
+):hover:not(:disabled) {
+  border-color: rgba(37,99,235,.22) !important;
+  background: linear-gradient(180deg, #ffffff, rgba(243,248,255,.94)) !important;
+}
+:root[data-theme='modern-light'] body #page-connections :where(
+  input[type='text']:focus, input[type='search']:focus, select:focus, textarea:focus,
+  .ui-select-trigger:focus-visible, .ui-select-trigger.is-open,
+  .ui-datetime-trigger:focus-visible, .ui-datetime-trigger.is-open
+) {
+  border-color: rgba(37,99,235,.38) !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.96), 0 0 0 4px rgba(37,99,235,.70), 0 0 0 7px rgba(37,99,235,.10) !important;
+}
+:root[data-theme='modern-light'] body #page-connections :where(.conn-confidence, .conn-policy-badge, .conn-direction, .conn-filter-pill) {
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.82) !important;
+}
+:root[data-theme='modern-light'] body #page-connections :where(.conn-confidence.medium, .conn-direction.outbound, .conn-direction.local-outbound) {
+  background: linear-gradient(180deg, rgba(246,250,255,.98), rgba(225,238,255,.90)) !important;
+  color: var(--action-text) !important;
+}
+:root[data-theme='modern-light'] body #page-connections :where(.conn-confidence.high, .conn-state.established) {
+  background: linear-gradient(180deg, rgba(246,253,248,.98), rgba(225,247,233,.90)) !important;
+  color: var(--state-normal-text) !important;
+}
+:root[data-theme='modern-light'] body #page-connections :where(.conn-confidence.low, .conn-direction.inbound, .conn-direction.local-inbound) {
+  background: linear-gradient(180deg, rgba(255,250,243,.98), rgba(255,240,212,.90)) !important;
+  color: var(--state-warning-text) !important;
+}
+:root[data-theme='modern-light'] body #page-connections .conn-policy-badge {
+  background: linear-gradient(180deg, rgba(255,247,247,.98), rgba(254,227,227,.90)) !important;
+  color: var(--state-critical-text) !important;
+}
+:root[data-theme='modern-light'] body #page-connections :where(.conn-direction.transit, .conn-direction.unknown) {
+  background: linear-gradient(180deg, rgba(251,253,255,.98), rgba(239,243,248,.90)) !important;
+  color: var(--state-unavailable-text) !important;
+}
+
+/* DNS: section tracks, toolbars, list/override surfaces, status tags and inputs. */
+:root[data-theme='modern-light'] body #page-dns .dns-section-tabs {
+  border-color: rgba(47,91,154,.08) !important;
+  background: var(--modern-light-reference-track) !important;
+  box-shadow: inset 0 1px 2px rgba(69,96,132,.045), inset 0 0 0 1px rgba(255,255,255,.60) !important;
+}
+:root[data-theme='modern-light'] body #page-dns .dns-section-tabs .tab {
+  color: var(--theme-text-muted) !important;
+}
+:root[data-theme='modern-light'] body #page-dns .dns-section-tabs .tab:hover {
+  background: rgba(255,255,255,.58) !important;
+  color: var(--theme-text) !important;
+}
+:root[data-theme='modern-light'] body #page-dns .dns-section-tabs .tab.active {
+  border-color: color-mix(in srgb, #60a5fa 13%, transparent) !important;
+  background:
+    radial-gradient(130px 84px at 106% 120%, rgba(96,165,250,.075), transparent 68%),
+    linear-gradient(180deg, rgba(255,255,255,.995), rgba(244,248,255,.94)) !important;
+  color: var(--action-text) !important;
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(147,197,253,.018), 0 2px 5px rgba(49,93,158,.045) !important;
+}
+:root[data-theme='modern-light'] body #page-dns :where(.dns-list-toolbar, .dns-override-toolbar, .dns-event-toolbar) {
+  border-color: var(--modern-light-reference-line) !important;
+  background: var(--modern-light-reference-toolbar) !important;
+  box-shadow: var(--modern-light-reference-control-shadow) !important;
+}
+:root[data-theme='modern-light'] body #page-dns .bl-card {
+  border-color: rgba(44,95,170,.09) !important;
+  background: var(--modern-light-reference-card) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.88), 0 6px 16px rgba(52,84,132,.05) !important;
+}
+:root[data-theme='modern-light'] body #page-dns .bl-card:hover {
+  border-color: rgba(44,95,170,.15) !important;
+  background: var(--modern-light-reference-panel) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.92), 0 10px 22px rgba(52,84,132,.08) !important;
+}
+:root[data-theme='modern-light'] body #page-dns :where(.dns-list-state, .dns-override-empty, .dns-empty-cell) {
+  border-color: var(--modern-light-reference-line-strong) !important;
+  background: var(--modern-light-reference-empty) !important;
+  color: var(--theme-text-muted) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.90) !important;
+}
+:root[data-theme='modern-light'] body #page-dns .dns-event-table thead th {
+  border-bottom-color: var(--modern-light-reference-line) !important;
+  background: var(--modern-light-reference-table-head) !important;
+  color: var(--theme-text-faint) !important;
+}
+:root[data-theme='modern-light'] body #page-dns :where(
+  input[type='text'], input[type='search'], select, textarea,
+  .ui-select-trigger, .ui-datetime-trigger
+) {
+  border-color: rgba(44,95,170,.12) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(241,246,255,.88)) !important;
+  color: #294868 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+:root[data-theme='modern-light'] body #page-dns :where(
+  input[type='text'], input[type='search'], select, textarea,
+  .ui-select-trigger, .ui-datetime-trigger
+):hover:not(:disabled) {
+  border-color: rgba(37,99,235,.22) !important;
+  background: linear-gradient(180deg, #ffffff, rgba(243,248,255,.94)) !important;
+}
+:root[data-theme='modern-light'] body #page-dns :where(
+  input[type='text']:focus, input[type='search']:focus, select:focus, textarea:focus,
+  .ui-select-trigger:focus-visible, .ui-select-trigger.is-open,
+  .ui-datetime-trigger:focus-visible, .ui-datetime-trigger.is-open
+) {
+  border-color: rgba(37,99,235,.38) !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.96), 0 0 0 4px rgba(37,99,235,.70), 0 0 0 7px rgba(37,99,235,.10) !important;
+}
+:root[data-theme='modern-light'] body #page-dns .dns-event-filter {
+  color: var(--theme-text-muted) !important;
+}
+:root[data-theme='modern-light'] body #page-dns .dns-event-filter:hover {
+  background: rgba(255,255,255,.62) !important;
+  color: var(--theme-text) !important;
+}
+:root[data-theme='modern-light'] body #page-dns .dns-event-filter.active {
+  border-color: rgba(59,130,246,.13) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.995), rgba(232,241,255,.92)) !important;
+  color: var(--action-text) !important;
+  box-shadow: inset 0 1px 0 #ffffff !important;
+}
+:root[data-theme='modern-light'] body #page-dns .dns-status-active {
+  border-color: color-mix(in srgb, #22c55e 15%, transparent) !important;
+  background: linear-gradient(180deg, rgba(246,253,248,.98), rgba(225,247,233,.90)) !important;
+  color: var(--state-normal-text) !important;
+}
+:root[data-theme='modern-light'] body #page-dns :where(.dns-status-inactive, .dns-status-unknown) {
+  border-color: rgba(71,85,105,.09) !important;
+  background: linear-gradient(180deg, rgba(251,253,255,.98), rgba(239,243,248,.90)) !important;
+  color: var(--state-unavailable-text) !important;
+}
+:root[data-theme='modern-light'] body #page-dns .dns-status-masked {
+  border-color: color-mix(in srgb, #f59e0b 15%, transparent) !important;
+  background: linear-gradient(180deg, rgba(255,250,243,.98), rgba(255,240,212,.90)) !important;
+  color: var(--state-warning-text) !important;
+}
+:root[data-theme='modern-light'] body #page-dns .dns-status-failed {
+  border-color: color-mix(in srgb, #ef4444 14%, transparent) !important;
+  background: linear-gradient(180deg, rgba(255,247,247,.98), rgba(254,227,227,.90)) !important;
+  color: var(--state-critical-text) !important;
+}
+
+/* Network: section track, filters, pagination, tables and empty states. */
+:root[data-theme='modern-light'] body #page-network .network-tabs {
+  border-color: rgba(47,91,154,.08) !important;
+  background: var(--modern-light-reference-track) !important;
+  box-shadow: inset 0 1px 2px rgba(69,96,132,.045), inset 0 0 0 1px rgba(255,255,255,.60) !important;
+}
+:root[data-theme='modern-light'] body #page-network .network-tabs .tab {
+  color: var(--theme-text-muted) !important;
+}
+:root[data-theme='modern-light'] body #page-network .network-tabs .tab:hover {
+  background: rgba(255,255,255,.58) !important;
+  color: var(--theme-text) !important;
+}
+:root[data-theme='modern-light'] body #page-network .network-tabs .tab.active {
+  border-color: color-mix(in srgb, #60a5fa 13%, transparent) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.995), rgba(244,248,255,.94)) !important;
+  color: var(--action-text) !important;
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(147,197,253,.018), 0 2px 5px rgba(49,93,158,.045) !important;
+}
+:root[data-theme='modern-light'] body #page-network :where(.network-filter-toolbar, .network-pagination, .network-toolbar) {
+  border-color: var(--modern-light-reference-line) !important;
+  background: var(--modern-light-reference-toolbar) !important;
+  box-shadow: var(--modern-light-reference-control-shadow) !important;
+}
+:root[data-theme='modern-light'] body #page-network :where(.network-empty, .network-empty-cell, .network-gateway-empty, .network-member-empty) {
+  border-color: var(--modern-light-reference-line-strong) !important;
+  background: var(--modern-light-reference-empty) !important;
+  color: var(--theme-text-muted) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.90) !important;
+}
+:root[data-theme='modern-light'] body #page-network :where(.network-device-table, .network-route-table) thead th {
+  border-bottom-color: var(--modern-light-reference-line) !important;
+  background: var(--modern-light-reference-table-head) !important;
+  color: var(--theme-text-faint) !important;
+}
+:root[data-theme='modern-light'] body #page-network .network-member-option {
+  border-color: rgba(44,95,170,.10) !important;
+  background: var(--modern-light-reference-empty) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.88) !important;
+}
+:root[data-theme='modern-light'] body #page-network .network-member-option:hover,
+:root[data-theme='modern-light'] body #page-network .network-member-option.selected {
+  border-color: rgba(37,99,235,.20) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(229,239,255,.92)) !important;
+}
+:root[data-theme='modern-light'] body #page-network .network-pool-meter {
+  background: rgba(44,95,170,.10) !important;
+  box-shadow: inset 0 1px 2px rgba(69,96,132,.07) !important;
+}
+
+/* IDS/IPS: period/action bars, fact tiles, form controls and semantic actions. */
+:root[data-theme='modern-light'] body #page-idsips :where(.ids-actionbar, .ids-periodbar) {
+  border-color: var(--modern-light-reference-line-strong) !important;
+  background: var(--modern-light-reference-focal) !important;
+  box-shadow: var(--modern-light-reference-shadow) !important;
+}
+:root[data-theme='modern-light'] body #page-idsips .ids-facts > div {
+  border-color: rgba(44,95,170,.10) !important;
+  background: var(--modern-light-reference-empty) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.88) !important;
+}
+:root[data-theme='modern-light'] body #page-idsips .ids-check-field {
+  border-color: rgba(44,95,170,.10) !important;
+  background: var(--modern-light-reference-empty) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.88) !important;
+}
+:root[data-theme='modern-light'] body #page-idsips :where(.ids-field input, .ids-field textarea, .ids-alert-toolbar .toolbar-search) {
+  border-color: rgba(44,95,170,.12) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(241,246,255,.88)) !important;
+  color: #294868 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+:root[data-theme='modern-light'] body #page-idsips :where(.ids-field input, .ids-field textarea, .ids-alert-toolbar .toolbar-search):focus {
+  border-color: rgba(37,99,235,.38) !important;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.10), inset 0 1px 0 rgba(255,255,255,.94) !important;
+}
+:root[data-theme='modern-light'] body #page-idsips :where(.ids-toolbar, .ids-section-toolbar, .ids-alert-toolbar) {
+  border-color: var(--modern-light-reference-line) !important;
+  background: var(--modern-light-reference-toolbar) !important;
+  box-shadow: var(--modern-light-reference-control-shadow) !important;
+}
+:root[data-theme='modern-light'] body #page-idsips .ids-mini-alert {
+  border-bottom-color: rgba(44,95,170,.08) !important;
+}
+:root[data-theme='modern-light'] body #page-idsips .btn-danger {
+  border-color: color-mix(in srgb, #ef4444 16%, transparent) !important;
+  background: radial-gradient(148px 96px at 108% 118%, rgba(254,202,202,.14), transparent 62%), linear-gradient(180deg, rgba(255,248,248,.99), rgba(254,234,234,.94)) !important;
+  color: var(--state-critical-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 2px 4px rgba(220,38,38,.035), 0 7px 16px rgba(220,38,38,.04) !important;
+}
+:root[data-theme='modern-light'] body #page-idsips .btn-danger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, #ef4444 20%, transparent) !important;
+  background: radial-gradient(152px 98px at 108% 118%, rgba(254,202,202,.17), transparent 62%), linear-gradient(180deg, #fffafa, rgba(254,232,232,.96)) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 7px 16px rgba(220,38,38,.06) !important;
+}
+
+/* Tetragon: light hero and all nested operational surfaces. */
+:root[data-theme='modern-light'] body #page-tetragon {
+  --tetragon-surface: rgba(255,255,255,.86) !important;
+}
+:root[data-theme='modern-light'] body #page-tetragon .tetragon-hero {
+  border-color: var(--modern-light-reference-line-strong) !important;
+  background:
+    radial-gradient(280px 180px at 100% 115%, rgba(34,211,238,.08), transparent 64%),
+    radial-gradient(320px 210px at 86% 112%, rgba(96,165,250,.07), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,.94), rgba(245,249,255,.88)) !important;
+  box-shadow: var(--modern-light-reference-shadow) !important;
+}
+:root[data-theme='modern-light'] body #page-tetragon .tetragon-hero::after {
+  border-color: rgba(96,165,250,.12) !important;
+}
+:root[data-theme='modern-light'] body #page-tetragon :where(.tetragon-coverage-card, .tetragon-layer, .tetragon-policy-card, .tetragon-scope-card) {
+  border-color: rgba(44,95,170,.09) !important;
+  background: var(--modern-light-reference-card) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.86), 0 6px 16px rgba(52,84,132,.05) !important;
+}
+:root[data-theme='modern-light'] body #page-tetragon :where(.tetragon-mode-panel, .tetragon-event-toolbar) {
+  border-color: var(--modern-light-reference-line) !important;
+  background: var(--modern-light-reference-toolbar) !important;
+  box-shadow: var(--modern-light-reference-control-shadow) !important;
+}
+:root[data-theme='modern-light'] body #page-tetragon .tetragon-mode-buttons {
+  border-color: rgba(47,91,154,.08) !important;
+  background: var(--modern-light-reference-track) !important;
+  box-shadow: inset 0 1px 2px rgba(69,96,132,.045), inset 0 0 0 1px rgba(255,255,255,.60) !important;
+}
+:root[data-theme='modern-light'] body #page-tetragon .tetragon-mode-buttons button.active {
+  border-color: color-mix(in srgb, #60a5fa 13%, transparent) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,.995), rgba(244,248,255,.94)) !important;
+  color: var(--action-text) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 5px rgba(49,93,158,.045) !important;
+}
+:root[data-theme='modern-light'] body #page-tetragon .tetragon-mockup-badge {
+  border-color: rgba(8,145,178,.16) !important;
+  background: linear-gradient(180deg, rgba(247,254,255,.98), rgba(219,247,250,.90)) !important;
+  color: #08718a !important;
+}
+:root[data-theme='modern-light'] body #page-tetragon .tetragon-unavailable-badge {
+  border-color: rgba(71,85,105,.09) !important;
+  background: linear-gradient(180deg, rgba(251,253,255,.98), rgba(239,243,248,.90)) !important;
+  color: var(--state-unavailable-text) !important;
+}
+
+/* Settings: service summary, diagnostics and hover/danger surfaces. */
+:root[data-theme='modern-light'] body #page-system :where(.cfg-actionbar, .cfg-stats) {
+  border-color: var(--modern-light-reference-line-strong) !important;
+  background: var(--modern-light-reference-focal) !important;
+  box-shadow: var(--modern-light-reference-shadow) !important;
+}
+:root[data-theme='modern-light'] body #page-system .cfg-stat {
+  border-color: rgba(44,95,170,.08) !important;
+  background: transparent !important;
+}
+:root[data-theme='modern-light'] body #page-system .cfg-diag-output {
+  border-color: rgba(44,95,170,.10) !important;
+  background: var(--modern-light-reference-code) !important;
+  color: var(--theme-text) !important;
+  box-shadow: inset 0 1px 2px rgba(69,96,132,.08), inset 0 1px 0 rgba(255,255,255,.88) !important;
+}
+:root[data-theme='modern-light'] body #page-system .cfg-diag-output .empty {
+  color: var(--theme-text-faint) !important;
+}
+:root[data-theme='modern-light'] body #page-system :where(.cfg-svc-card, .cfg-maint-card, .cfg-role-card, .cfg-conn-item):hover {
+  border-color: rgba(44,95,170,.14) !important;
+  background: var(--modern-light-reference-panel) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.90), 0 12px 24px rgba(52,84,132,.09) !important;
+}
+:root[data-theme='modern-light'] body #page-system .cfg-maint-card.danger {
+  border-color: rgba(220,38,38,.16) !important;
+  background: radial-gradient(220px 150px at 108% 118%, rgba(254,202,202,.12), transparent 66%), linear-gradient(180deg, rgba(255,250,250,.98), rgba(254,241,241,.92)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.92), 0 7px 16px rgba(220,38,38,.04) !important;
+}
+
+/* Audit keeps the same hierarchy without dark contact shadows in Light. */
+:root[data-theme='modern-light'] body #page-logs .audit-hero {
+  border-color: var(--modern-light-reference-line-strong) !important;
+  background: var(--modern-light-reference-focal) !important;
+  box-shadow: var(--modern-light-reference-shadow) !important;
+}
+:root[data-theme='modern-light'] body #page-logs :where(.audit-stats, .audit-filter-panel, .audit-services-card, .audit-timeline-card) {
+  border-color: rgba(44,95,170,.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.86), 0 8px 18px rgba(52,84,132,.06) !important;
+}
+
+/* Remaining page families that use the same dark toolbar/table recipes. */
+:root[data-theme='modern-light'] body #page-nat .nat-toolbar,
+:root[data-theme='modern-light'] body #page-blocklists .blocklists-toolbar {
+  border-color: var(--modern-light-reference-line) !important;
+  background: var(--modern-light-reference-toolbar) !important;
+  box-shadow: var(--modern-light-reference-control-shadow) !important;
+}
+:root[data-theme='modern-light'] body #page-nat .nat-table thead th {
+  border-bottom-color: var(--modern-light-reference-line) !important;
+  background: var(--modern-light-reference-table-head) !important;
+  color: var(--theme-text-faint) !important;
+}
+
+/* Shared compact controls seen across the captured screens. */
+:root[data-theme='modern-light'] body :where(.proto, .fw-system-badge, .dashboard-service-pill) {
+  text-shadow: none !important;
+}
+:root[data-theme='modern-light'] body :where(.ui-switch, .toggle) {
+  border-color: rgba(44,95,170,.14) !important;
+  background: linear-gradient(180deg, rgba(224,233,245,.96), rgba(210,222,238,.92)) !important;
+  box-shadow: inset 0 1px 2px rgba(69,96,132,.10), 0 1px 2px rgba(42,72,116,.04) !important;
+}
+:root[data-theme='modern-light'] body :where(.ui-switch.is-checked, .toggle.on) {
+  border-color: rgba(19,122,67,.22) !important;
+  background: linear-gradient(180deg, rgba(118,205,158,.92), rgba(75,171,122,.92)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), 0 2px 6px rgba(22,163,74,.10) !important;
+}
+:root[data-theme='modern-light'] body :where(.ui-switch span, .toggle::after) {
+  background: #ffffff !important;
+  box-shadow: 0 1px 4px rgba(52,84,132,.20) !important;
+}
+
+/* MODERN LIGHT R4 POLISH START */
+/*
+ * Final application polish for the real SECENTRAL component classes.
+ * Recipes are correlated directly with the Modern Light variant in
+ * secentral-identidade-visual-fluent-design.html.
+ */
+
+:root[data-theme='modern-light'] {
+  --ml-r4-track-border: rgba(44, 95, 170, .10);
+  --ml-r4-track-fill:
+    linear-gradient(180deg, rgba(255, 255, 255, .86), rgba(221, 232, 247, .84));
+  --ml-r4-track-shadow:
+    inset 0 1px 2px rgba(69, 96, 132, .08),
+    inset 0 1px 0 rgba(255, 255, 255, .84);
+  --ml-r4-segment-fill:
+    linear-gradient(180deg, rgba(229, 237, 248, .92), rgba(237, 243, 251, .90)),
+    rgba(244, 248, 254, .92);
+  --ml-r4-segment-shadow:
+    inset 0 1px 2px rgba(69, 96, 132, .045),
+    inset 0 0 0 1px rgba(255, 255, 255, .60);
+  --ml-r4-label-neutral:
+    linear-gradient(180deg, rgba(251, 253, 255, .98), rgba(239, 243, 248, .90));
+  --ml-r4-label-info:
+    linear-gradient(180deg, rgba(246, 250, 255, .98), rgba(225, 238, 255, .90));
+  --ml-r4-label-success:
+    linear-gradient(180deg, rgba(246, 253, 248, .98), rgba(225, 247, 233, .90));
+  --ml-r4-label-warning:
+    linear-gradient(180deg, rgba(255, 250, 243, .98), rgba(255, 240, 212, .90));
+  --ml-r4-label-danger:
+    linear-gradient(180deg, rgba(255, 247, 247, .98), rgba(254, 227, 227, .90));
+  --ml-r4-label-violet:
+    linear-gradient(180deg, rgba(250, 247, 255, .98), rgba(242, 232, 255, .90));
+  --ml-r4-label-cyan:
+    linear-gradient(180deg, rgba(247, 254, 255, .98), rgba(219, 247, 250, .90));
+}
+
+/* Resource meters: visible light tracks and semantic fills without dark mass. */
+:root[data-theme='modern-light'] body :where(
+  .sys-stat-bar-bg,
+  .iface-bar-wrap,
+  .dashboard-service-bar,
+  .mini-track,
+  .chart-bar-track,
+  .severity-meter,
+  .dl-progress,
+  .bar-track,
+  .network-pool-meter,
+  .conn-block-progress
+) {
+  box-sizing: border-box;
+  min-height: 5px;
+  border: 1px solid var(--ml-r4-track-border) !important;
+  border-radius: 999px !important;
+  background: var(--ml-r4-track-fill) !important;
+  box-shadow: var(--ml-r4-track-shadow) !important;
+}
+
+:root[data-theme='modern-light'] body #page-dashboard :where(
+  .sys-stat-bar-bg,
+  .iface-bar-wrap,
+  .dashboard-service-bar
+) {
+  height: 6px !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .sys-stat-bar,
+  .iface-bar,
+  .dashboard-interface-bar,
+  .dashboard-service-cpu-bar,
+  .dashboard-service-memory-bar,
+  .mini-fill,
+  .chart-bar-fill,
+  .dl-bar,
+  .bar-fill
+) {
+  min-width: 2px;
+  height: 100%;
+  border-radius: inherit !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .34),
+    0 1px 4px rgba(37, 99, 235, .10) !important;
+  filter: saturate(1.08) contrast(1.04);
+}
+
+:root[data-theme='modern-light'] body #page-dashboard .dashboard-service-cpu-bar {
+  background: linear-gradient(90deg, #2563eb, #60a5fa) !important;
+}
+:root[data-theme='modern-light'] body #page-dashboard .dashboard-service-memory-bar {
+  background: linear-gradient(90deg, #0f766e, #37c1c5) !important;
+}
+
+/* Sidebar: localized active light instead of a floating blue tile. */
+:root[data-theme='modern-light'] body .nav-item-slim {
+  background: transparent !important;
+  color: var(--theme-text-faint) !important;
+  transform: none !important;
+}
+
+:root[data-theme='modern-light'] body .nav-item-slim::after {
+  inset: 8px 6px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme='modern-light'] body .nav-item-slim:hover {
+  background: transparent !important;
+  color: var(--theme-text) !important;
+  transform: none !important;
+}
+
+:root[data-theme='modern-light'] body .nav-item-slim:hover::after {
+  border-color: rgba(47, 91, 154, .05) !important;
+  background:
+    radial-gradient(110px 72px at 105% 115%, rgba(96, 165, 250, .065), transparent 70%),
+    rgba(255, 255, 255, .48) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .78) !important;
+}
+
+:root[data-theme='modern-light'] body .nav-item-slim.active {
+  background: transparent !important;
+  color: #1f5fc5 !important;
+  transform: none !important;
+}
+
+:root[data-theme='modern-light'] body .nav-item-slim.active::after {
+  border-color: rgba(59, 130, 246, .07) !important;
+  background:
+    radial-gradient(120px 80px at 105% 115%, rgba(96, 165, 250, .11), transparent 70%),
+    linear-gradient(90deg, rgba(219, 234, 254, .78), rgba(239, 246, 255, .62)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .90),
+    inset 0 0 0 1px rgba(59, 130, 246, .07) !important;
+}
+
+:root[data-theme='modern-light'] body .nav-item-slim.active::before {
+  top: 15px !important;
+  bottom: 15px !important;
+  width: 2px !important;
+  background: linear-gradient(180deg, #60a5fa, #818cf8) !important;
+  box-shadow: 0 0 7px rgba(37, 99, 235, .15) !important;
+}
+
+:root[data-theme='modern-light'] body .nav-item-slim :where(i[data-lucide], .nav-label) {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-theme='modern-light'] body .nav-item-slim.active i[data-lucide] {
+  color: #2563eb !important;
+  filter: none !important;
+}
+
+:root[data-theme='modern-light'] body .logo-badge-slim {
+  border: 1px solid color-mix(in srgb, #3b82f6 13%, transparent) !important;
+  border-radius: var(--ui-radius-compact) !important;
+  background: var(--ml-r4-label-info) !important;
+  color: var(--action-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82) !important;
+  text-shadow: none !important;
+}
+
+/* Every operational sub-navigation uses the approved segmented Mica track. */
+:root[data-theme='modern-light'] body .tabs[role='tablist'] {
+  display: inline-flex !important;
+  align-self: flex-start;
+  box-sizing: border-box;
+  max-width: 100%;
+  gap: 3px !important;
+  padding: 3px !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid rgba(47, 91, 154, .08) !important;
+  border-radius: var(--ui-radius-segment) !important;
+  background: var(--ml-r4-segment-fill) !important;
+  box-shadow: var(--ml-r4-segment-shadow) !important;
+}
+
+:root[data-theme='modern-light'] body .tabs[role='tablist'] > .tab {
+  box-sizing: border-box;
+  min-height: 29px;
+  margin: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--ui-radius-compact) !important;
+  background: transparent !important;
+  color: var(--text2) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition:
+    color var(--motion-duration-fast) var(--ease-fluent),
+    background var(--motion-duration-fast) var(--ease-fluent),
+    border-color var(--motion-duration-fast) var(--ease-fluent),
+    box-shadow var(--motion-duration-fast) var(--ease-fluent) !important;
+}
+
+:root[data-theme='modern-light'] body .tabs[role='tablist'] > .tab:hover:not(:disabled) {
+  border-color: rgba(47, 91, 154, .05) !important;
+  background: rgba(255, 255, 255, .58) !important;
+  color: var(--text1) !important;
+}
+
+:root[data-theme='modern-light'] body .tabs[role='tablist'] > .tab.active {
+  border-color: color-mix(in srgb, #60a5fa 13%, transparent) !important;
+  background:
+    radial-gradient(130px 84px at 106% 120%, rgba(96, 165, 250, .075), transparent 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, .995), rgba(244, 248, 255, .94)) !important;
+  color: var(--action-text) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(147, 197, 253, .018),
+    0 2px 5px rgba(49, 93, 158, .045) !important;
+}
+
+:root[data-theme='modern-light'] body .tabs[role='tablist'] > .tab:disabled {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: rgba(66, 88, 116, .45) !important;
+  opacity: 1 !important;
+  cursor: not-allowed;
+}
+
+/* Buttons: normalize the real application controls to the final reference. */
+:root[data-theme='modern-light'] body :where(
+  .btn,
+  .ui-confirm-button,
+  .ui-datetime-button,
+  .conn-page-button
+) {
+  min-height: 32px;
+  padding: 6px 13px;
+  border-width: 1px !important;
+  border-radius: var(--ui-radius-button) !important;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-shadow: none;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-ghost),
+  .btn-secondary,
+  .ui-datetime-button:not(.is-ghost),
+  .conn-page-button
+) {
+  border-color: rgba(47, 91, 154, .10) !important;
+  background:
+    radial-gradient(145px 92px at 108% 122%, rgba(96, 165, 250, .075), transparent 68%),
+    radial-gradient(170px 108px at 94% 116%, rgba(167, 139, 250, .04), transparent 73%),
+    linear-gradient(180deg, rgba(255, 255, 255, .99), rgba(244, 248, 254, .91) 74%),
+    rgba(255, 255, 255, .85) !important;
+  color: #294665 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .98),
+    inset 0 0 0 1px rgba(255, 255, 255, .30),
+    var(--ui-shadow-neutral-rest) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-ghost),
+  .btn-secondary,
+  .ui-datetime-button:not(.is-ghost),
+  .conn-page-button
+):hover:not(:disabled) {
+  border-color: rgba(47, 91, 154, .14) !important;
+  background:
+    radial-gradient(155px 98px at 108% 122%, rgba(96, 165, 250, .105), transparent 68%),
+    radial-gradient(180px 114px at 94% 116%, rgba(167, 139, 250, .055), transparent 73%),
+    linear-gradient(180deg, #ffffff, rgba(242, 247, 255, .94) 76%),
+    rgba(255, 255, 255, .91) !important;
+  color: #173a62 !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(147, 197, 253, .045),
+    var(--ui-shadow-neutral-hover) !important;
+}
+
+:root[data-theme='modern-light'] body :where(.btn-ghost, .ui-confirm-cancel, .ui-datetime-button.is-ghost):not(:hover) {
+  border-color: rgba(47, 91, 154, .10) !important;
+  background: rgba(255, 255, 255, .46) !important;
+  color: var(--text2) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .68),
+    0 1px 3px rgba(42, 72, 116, .045) !important;
+}
+
+/* Labels: semantic tint, compact radius and no external button-like shadow. */
+:root[data-theme='modern-light'] body :where(
+  .pill,
+  .badge,
+  .status-badge,
+  .conn-state,
+  .proto,
+  .fw-system-badge,
+  .fw-family-badge,
+  .fw-sync-state,
+  .dns-status-badge,
+  .dashboard-apt-pill,
+  .dashboard-conntrack-pill,
+  .dashboard-service-pill,
+  .blocklists-source-badge,
+  .blocklists-status-active,
+  .blocklists-status-disabled,
+  .tetragon-mockup-badge,
+  .tetragon-unavailable-badge,
+  .conn-policy-badge,
+  .conn-confidence,
+  .conn-direction,
+  .conn-filter-pill,
+  .audit-source-chip,
+  .ids-operation-chip
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 18px;
+  padding: 2px 7px;
+  border: 1px solid rgba(47, 91, 154, .09) !important;
+  border-radius: var(--ui-radius-compact) !important;
+  background: var(--ml-r4-label-neutral) !important;
+  color: #526d8a !important;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .025em;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .pill-info,
+  .badge-info,
+  .sev-low,
+  .lease-static,
+  .proto,
+  .dashboard-apt-pill,
+  .dashboard-conntrack-pill,
+  .dashboard-service-pill:not(.dashboard-service-pill-offline),
+  .blocklists-source-badge,
+  .conn-confidence.medium,
+  .conn-direction.outbound,
+  .conn-direction.local-outbound,
+  .conn-filter-pill,
+  .ids-operation-chip
+) {
+  border-color: color-mix(in srgb, #3b82f6 15%, transparent) !important;
+  background: var(--ml-r4-label-info) !important;
+  color: var(--action-text) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .pill-ok,
+  .badge-pass,
+  .status-active,
+  .state-established,
+  .dns-status-active,
+  .blocklists-status-active,
+  .fw-sync-state.is-synced,
+  .audit-source-chip:not(.unavailable),
+  .conn-confidence.high
+) {
+  border-color: color-mix(in srgb, #22c55e 15%, transparent) !important;
+  background: var(--ml-r4-label-success) !important;
+  color: var(--state-normal-text) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .pill-warn,
+  .badge-alert,
+  .badge-reject,
+  .status-inactive,
+  .state-syn_sent,
+  .dns-status-masked,
+  .fw-sync-state:not(.is-synced),
+  .audit-source-chip.unavailable,
+  .conn-confidence.low,
+  .sev-med,
+  .conn-direction.inbound,
+  .conn-direction.local-inbound
+) {
+  border-color: color-mix(in srgb, #f59e0b 15%, transparent) !important;
+  background: var(--ml-r4-label-warning) !important;
+  color: var(--state-warning-text) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .pill-err,
+  .pill-error,
+  .badge-drop,
+  .status-failed,
+  .state-close_wait,
+  .dns-status-failed,
+  .conn-policy-badge,
+  .sev-high
+) {
+  border-color: color-mix(in srgb, #ef4444 14%, transparent) !important;
+  background: var(--ml-r4-label-danger) !important;
+  color: var(--state-critical-text) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .pill-gray,
+  .pill-muted,
+  .status-unknown,
+  .state-time_wait,
+  .dns-status-inactive,
+  .dns-status-unknown,
+  .dashboard-service-pill-offline,
+  .blocklists-status-disabled,
+  .tetragon-unavailable-badge,
+  .conn-direction.transit,
+  .conn-direction.unknown
+) {
+  border-color: rgba(71, 85, 105, .09) !important;
+  background: var(--ml-r4-label-neutral) !important;
+  color: var(--state-unavailable-text) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .badge-sev-info,
+  .pill-admin,
+  .conn-direction.lateral,
+  .sev-info
+) {
+  border-color: color-mix(in srgb, #8b5cf6 14%, transparent) !important;
+  background: var(--ml-r4-label-violet) !important;
+  color: #7854df !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .fw-family-badge,
+  .badge-fwd,
+  .tetragon-mockup-badge,
+  .conn-direction.local
+) {
+  border-color: color-mix(in srgb, #0891b2 15%, transparent) !important;
+  background: var(--ml-r4-label-cyan) !important;
+  color: #087f9c !important;
+}
+
+/* Native and shared switches use brand state, not legacy success green. */
+:root[data-theme='modern-light'] body .ui-switch {
+  width: 34px !important;
+  height: 19px !important;
+  border: 1px solid rgba(47, 91, 154, .14) !important;
+  border-radius: 999px !important;
+  background:
+    linear-gradient(180deg, rgba(229, 237, 248, .98), rgba(211, 224, 241, .94)) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(69, 96, 132, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .76),
+    0 1px 2px rgba(42, 72, 116, .04) !important;
+  transform: none !important;
+}
+
+:root[data-theme='modern-light'] body .ui-switch span {
+  width: 15px !important;
+  height: 15px !important;
+  background: #ffffff !important;
+  box-shadow:
+    0 1px 4px rgba(52, 84, 132, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .95) !important;
+}
+
+:root[data-theme='modern-light'] body .ui-switch.is-checked {
+  border-color: rgba(37, 99, 235, .24) !important;
+  background:
+    radial-gradient(42px 28px at 108% 118%, rgba(191, 219, 254, .30), transparent 68%),
+    linear-gradient(180deg, #4b8cf0, #2f6fd7) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .26),
+    0 2px 6px rgba(37, 99, 235, .12) !important;
+}
+
+:root[data-theme='modern-light'] body .ui-switch.is-checked span {
+  background: #ffffff !important;
+  box-shadow: 0 1px 4px rgba(30, 64, 175, .22) !important;
+}
+
+:root[data-theme='modern-light'] body .toggle {
+  box-sizing: border-box;
+  width: 34px !important;
+  height: 19px !important;
+  border: 1px solid rgba(47, 91, 154, .14) !important;
+  border-radius: 999px !important;
+  background:
+    linear-gradient(180deg, rgba(229, 237, 248, .98), rgba(211, 224, 241, .94)) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(69, 96, 132, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .76),
+    0 1px 2px rgba(42, 72, 116, .04) !important;
+}
+
+:root[data-theme='modern-light'] body .toggle::after {
+  top: 1px !important;
+  left: 1px !important;
+  width: 15px !important;
+  height: 15px !important;
+  background: #ffffff !important;
+  box-shadow:
+    0 1px 4px rgba(52, 84, 132, .22),
+    inset 0 1px 0 rgba(255, 255, 255, .95) !important;
+}
+
+:root[data-theme='modern-light'] body .toggle.on {
+  border-color: rgba(37, 99, 235, .24) !important;
+  background:
+    radial-gradient(42px 28px at 108% 118%, rgba(191, 219, 254, .30), transparent 68%),
+    linear-gradient(180deg, #4b8cf0, #2f6fd7) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .26),
+    0 2px 6px rgba(37, 99, 235, .12) !important;
+}
+
+:root[data-theme='modern-light'] body .toggle.on::after {
+  left: 17px !important;
+}
+
+:root[data-theme='modern-light'] body .toggle:focus-visible,
+:root[data-theme='modern-light'] body .ui-switch:focus-visible,
+:root[data-theme='modern-light'] body .conn-local-toggle:focus-visible {
+  outline: 2px solid transparent !important;
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, .96),
+    0 0 0 4px var(--ui-focus-outer),
+    var(--ui-shadow-neutral-rest) !important;
+}
+
+/* Connections local-only filter follows the neutral/selected control grammar. */
+:root[data-theme='modern-light'] body #page-connections .conn-local-toggle {
+  border-color: rgba(47, 91, 154, .10) !important;
+  background:
+    radial-gradient(145px 92px at 108% 122%, rgba(96, 165, 250, .075), transparent 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, .99), rgba(244, 248, 254, .91)) !important;
+  color: var(--text2) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .98),
+    var(--ui-shadow-neutral-rest) !important;
+}
+
+:root[data-theme='modern-light'] body #page-connections .conn-local-toggle::before {
+  background: var(--theme-text-faint) !important;
+  box-shadow: 0 0 0 3px rgba(82, 109, 138, .10) !important;
+}
+
+:root[data-theme='modern-light'] body #page-connections .conn-local-toggle.is-active {
+  border-color: color-mix(in srgb, #60a5fa 13%, transparent) !important;
+  background:
+    radial-gradient(130px 84px at 106% 120%, rgba(96, 165, 250, .075), transparent 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, .995), rgba(244, 248, 255, .94)) !important;
+  color: var(--action-text) !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(147, 197, 253, .018),
+    0 2px 5px rgba(49, 93, 158, .045) !important;
+}
+
+:root[data-theme='modern-light'] body #page-connections .conn-local-toggle.is-active::before {
+  background: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .10) !important;
+}
+
+@media (max-width: 760px) {
+  :root[data-theme='modern-light'] body .tabs[role='tablist'] {
+    width: 100% !important;
+  }
+
+  :root[data-theme='modern-light'] body .tabs[role='tablist'] > .tab {
+    flex: 1 0 auto;
+  }
+}
+/* MODERN LIGHT R4 POLISH END */
+
+/* MODERN LIGHT R5 COMPONENT CLOSURE START */
+/*
+ * Closure layer for real application components that do not use the generic
+ * .card/.btn/.pill names. Keep this at the end of the theme so lazy feature
+ * chunks cannot restore a dark material after the active theme link.
+ */
+
+/* Teleported shared surfaces: actual component selectors. */
+:root[data-theme='modern-light'] body :where(
+  .ui-select-menu,
+  .ui-datetime-panel,
+  .ui-confirm,
+  .first-login-modal
+) {
+  border-color: rgba(44, 95, 170, .12) !important;
+  background:
+    radial-gradient(260px 180px at 102% -8%, rgba(96, 165, 250, .10), transparent 66%),
+    radial-gradient(300px 210px at 88% -12%, rgba(167, 139, 250, .055), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(246, 250, 255, .92)) !important;
+  color: var(--theme-text) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .94),
+    0 18px 46px rgba(52, 84, 132, .16) !important;
+  backdrop-filter: blur(22px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(125%) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .ui-confirm-actions,
+  .ui-datetime-footer,
+  .ui-datetime-time-row,
+  .first-login-header
+) {
+  border-color: rgba(44, 95, 170, .09) !important;
+}
+
+:root[data-theme='modern-light'] body .ui-confirm-actions {
+  background: linear-gradient(180deg, rgba(247, 250, 255, .42), rgba(237, 244, 253, .72)) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .ui-select-option,
+  .ui-datetime-day,
+  .ui-datetime-close,
+  .ui-datetime-nav,
+  .ui-datetime-today
+) {
+  color: var(--theme-text-muted) !important;
+  text-shadow: none !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .ui-select-option:hover,
+  .ui-select-option.is-active,
+  .ui-datetime-day:hover,
+  .ui-datetime-day:focus-visible,
+  .ui-datetime-close:hover,
+  .ui-datetime-nav:hover,
+  .ui-datetime-today:hover
+) {
+  border-color: rgba(47, 91, 154, .08) !important;
+  background: rgba(224, 237, 255, .68) !important;
+  color: var(--theme-text) !important;
+}
+
+:root[data-theme='modern-light'] body .ui-select-option.is-selected {
+  border-color: rgba(37, 99, 235, .15) !important;
+  background: linear-gradient(180deg, rgba(247, 251, 255, .98), rgba(224, 237, 255, .90)) !important;
+  color: var(--action-text) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .ui-datetime-manual-group input,
+  .ui-datetime-time-row input
+) {
+  border-color: rgba(44, 95, 170, .12) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .99), rgba(241, 246, 255, .90)) !important;
+  color: var(--theme-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .94) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .ui-datetime-subtitle,
+  .ui-datetime-weekdays span,
+  .ui-datetime-footer > span,
+  .ui-select-option-description
+) {
+  color: var(--theme-text-faint) !important;
+}
+
+:root[data-theme='modern-light'] body .ui-datetime-day.is-outside {
+  color: var(--theme-text-disabled) !important;
+  opacity: .72;
+}
+
+:root[data-theme='modern-light'] body .ui-datetime-day.is-today {
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, .24) !important;
+  color: var(--action-text) !important;
+}
+
+:root[data-theme='modern-light'] body .ui-datetime-day.is-selected {
+  background: linear-gradient(145deg, #2f7be7, #2563d6) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20), 0 5px 12px rgba(37, 99, 235, .18) !important;
+}
+
+:root[data-theme='modern-light'] body .ui-confirm-warning .ui-confirm-accept {
+  border-color: rgba(217, 119, 6, .20) !important;
+  background: var(--ml-r4-label-warning) !important;
+  color: var(--state-warning-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 4px 10px rgba(217, 119, 6, .07) !important;
+}
+
+:root[data-theme='modern-light'] body .ui-confirm-danger .ui-confirm-accept {
+  border-color: rgba(220, 38, 38, .18) !important;
+  background: var(--ml-r4-label-danger) !important;
+  color: var(--state-critical-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 4px 10px rgba(220, 38, 38, .06) !important;
+}
+
+/* Compact/icon actions follow the neutral Fluent control recipe. */
+:root[data-theme='modern-light'] body :where(
+  .fw-icon-button,
+  .nat-icon-button,
+  .dns-event-page-button,
+  .dns-small-button,
+  .conn-page-button,
+  .security-evidence-open
+) {
+  border-color: rgba(47, 91, 154, .10) !important;
+  border-radius: var(--ui-radius-compact) !important;
+  background:
+    radial-gradient(90px 60px at 108% 122%, rgba(96, 165, 250, .075), transparent 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, .99), rgba(244, 248, 254, .92)) !important;
+  color: #294665 !important;
+  box-shadow: inset 0 1px 0 #ffffff, var(--ui-shadow-neutral-rest) !important;
+  text-shadow: none !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .fw-icon-button,
+  .nat-icon-button,
+  .dns-event-page-button,
+  .dns-small-button,
+  .conn-page-button,
+  .security-evidence-open
+):hover:not(:disabled) {
+  border-color: rgba(47, 91, 154, .15) !important;
+  background: linear-gradient(180deg, #ffffff, rgba(237, 245, 255, .95)) !important;
+  color: #173a62 !important;
+  box-shadow: inset 0 1px 0 #ffffff, var(--ui-shadow-neutral-hover) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .modal-close,
+  .global-notice-close,
+  .conn-copy-btn,
+  .ui-datetime-close,
+  .ui-datetime-nav
+) {
+  border-color: transparent !important;
+  background: transparent !important;
+  color: var(--theme-text-faint) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .modal-close,
+  .global-notice-close,
+  .conn-copy-btn,
+  .ui-datetime-close,
+  .ui-datetime-nav
+):hover:not(:disabled) {
+  border-color: rgba(47, 91, 154, .10) !important;
+  background: rgba(224, 237, 255, .66) !important;
+  color: var(--theme-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82) !important;
+}
+
+/* Operational labels that use feature-specific names. */
+:root[data-theme='modern-light'] body :where(
+  .conn-event-source-badge,
+  .conn-nflog-action-badge,
+  .conn-nflog-scan-badge,
+  .tetragon-event-kind,
+  .audit-service-state,
+  .logs-level,
+  .security-observation-state
+) {
+  border: 1px solid rgba(47, 91, 154, .09) !important;
+  border-radius: var(--ui-radius-compact) !important;
+  background: var(--ml-r4-label-neutral) !important;
+  color: var(--state-unavailable-text) !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .conn-event-source-badge,
+  .conn-nflog-scan-badge,
+  .logs-level-WARN,
+  .tetragon-event-kind.kind-privilege,
+  .tetragon-event-kind.kind-ebpf,
+  .audit-service.is-inactive .audit-service-state
+) {
+  border-color: rgba(217, 119, 6, .16) !important;
+  background: var(--ml-r4-label-warning) !important;
+  color: var(--state-warning-text) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .conn-nflog-action-badge.action-drop,
+  .conn-nflog-action-badge.action-reject,
+  .logs-level-ERROR,
+  .audit-service.is-failed .audit-service-state
+) {
+  border-color: rgba(220, 38, 38, .15) !important;
+  background: var(--ml-r4-label-danger) !important;
+  color: var(--state-critical-text) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .conn-nflog-action-badge.action-accept,
+  .tetragon-event-kind.kind-network,
+  .audit-service.is-active .audit-service-state
+) {
+  border-color: rgba(22, 163, 74, .15) !important;
+  background: var(--ml-r4-label-success) !important;
+  color: var(--state-normal-text) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .logs-level-INFO,
+  .tetragon-event-kind:not(.kind-file):not(.kind-privilege):not(.kind-ebpf):not(.kind-network):not(.kind-other),
+  .security-observation-state
+) {
+  border-color: rgba(37, 99, 235, .14) !important;
+  background: var(--ml-r4-label-info) !important;
+  color: var(--action-text) !important;
+}
+
+:root[data-theme='modern-light'] body .tetragon-event-kind.kind-file {
+  border-color: rgba(124, 58, 237, .14) !important;
+  background: var(--ml-r4-label-violet) !important;
+  color: #7854df !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .tetragon-event-kind.kind-other,
+  .conn-nflog-action-badge.action-log
+) {
+  border-color: rgba(71, 85, 105, .09) !important;
+  background: var(--ml-r4-label-neutral) !important;
+  color: var(--state-unavailable-text) !important;
+}
+
+/* Inner feature surfaces: cards outside the generic .card vocabulary. */
+:root[data-theme='modern-light'] body :where(
+  .security-actionbar,
+  .security-source-facts > div,
+  .security-recent-row,
+  .security-normalized-finding,
+  .security-entity-row span,
+  .security-evidence-item,
+  .security-rationale,
+  .lynis-score,
+  .lynis-count,
+  .lynis-history-row,
+  .lynis-finding,
+  .chkrootkit-runtime-facts > div,
+  .chkrootkit-run-facts > div,
+  .chkrootkit-count-grid > div,
+  .security-command-surface,
+  .audit-service dl div,
+  .conn-block-option
+) {
+  border-color: rgba(44, 95, 170, .09) !important;
+  background:
+    radial-gradient(180px 120px at 108% 118%, rgba(96, 165, 250, .045), transparent 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, .98), rgba(242, 247, 254, .90)) !important;
+  color: var(--theme-text) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .90) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .security-recent-row,
+  .lynis-history-row,
+  .conn-block-option
+):hover {
+  border-color: rgba(37, 99, 235, .18) !important;
+  background: linear-gradient(180deg, #ffffff, rgba(232, 241, 255, .91)) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .security-primary-tabs,
+  .security-subtabs,
+  .chkrootkit-tabs,
+  .lynis-tabs
+) {
+  border-color: rgba(47, 91, 154, .08) !important;
+  background: var(--ml-r4-segment-fill) !important;
+  box-shadow: var(--ml-r4-segment-shadow) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .security-primary-tabs .tab.active,
+  .security-subtabs .tab.active,
+  .chkrootkit-tabs .tab.active,
+  .lynis-tabs .tab.active
+) {
+  border-color: rgba(37, 99, 235, .13) !important;
+  background: linear-gradient(180deg, #ffffff, rgba(232, 241, 255, .91)) !important;
+  color: var(--action-text) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 5px rgba(49, 93, 158, .05) !important;
+}
+
+/* Empty, loading and notice states remain visibly light and semantic. */
+:root[data-theme='modern-light'] body :where(
+  .security-empty-state,
+  .tetragon-empty-state,
+  .tetragon-empty,
+  .audit-empty-state,
+  .audit-service-empty,
+  .dns-override-empty,
+  .network-empty,
+  .conn-state-empty
+) {
+  border-color: rgba(44, 95, 170, .11) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(239, 245, 253, .86)) !important;
+  color: var(--theme-text-muted) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .88) !important;
+}
+
+:root[data-theme='modern-light'] body :where(
+  .security-alert,
+  .global-notice,
+  .network-alert,
+  .ids-alert,
+  .conn-accounting-warning,
+  .nat-runtime-notice
+) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .78), 0 5px 14px rgba(52, 84, 132, .05) !important;
+}
+
+/* The Tetragon policy control is not UiSwitch, but uses the same grammar. */
+:root[data-theme='modern-light'] body .tetragon-policy-switch {
+  border-color: rgba(47, 91, 154, .14) !important;
+  background: linear-gradient(180deg, rgba(229, 237, 248, .98), rgba(211, 224, 241, .94)) !important;
+  box-shadow: inset 0 1px 2px rgba(69, 96, 132, .10), inset 0 1px 0 rgba(255, 255, 255, .76) !important;
+}
+
+:root[data-theme='modern-light'] body .tetragon-policy-switch span {
+  background: #ffffff !important;
+  box-shadow: 0 1px 4px rgba(52, 84, 132, .22) !important;
+}
+
+:root[data-theme='modern-light'] body .tetragon-policy-switch[aria-checked='true'] {
+  border-color: rgba(37, 99, 235, .24) !important;
+  background: linear-gradient(180deg, #4b8cf0, #2f6fd7) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26), 0 2px 6px rgba(37, 99, 235, .12) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme='modern-light'][data-effects='auto'] body :where(
+    .ui-select-menu,
+    .ui-datetime-panel,
+    .ui-confirm,
+    .first-login-modal
+  ) {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+/* MODERN LIGHT R5 COMPONENT CLOSURE END */
+
+/* MODERN LIGHT R6 DASHBOARD AND SWITCH POLISH START */
+:root[data-theme='modern-light'] body :where(.ui-switch, .tetragon-policy-switch) {
+  box-sizing: border-box;
+  width: 36px !important;
+  height: 20px !important;
+  flex-basis: 36px !important;
+  border-color: rgba(53, 82, 119, .18) !important;
+  background: #dfe7f1 !important;
+  box-shadow: inset 0 1px 2px rgba(49, 72, 103, .10) !important;
+}
+:root[data-theme='modern-light'] body :where(.ui-switch, .tetragon-policy-switch) span {
+  top: 3px !important;
+  left: 3px !important;
+  width: 12px !important;
+  height: 12px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(49, 72, 103, .24) !important;
+}
+:root[data-theme='modern-light'] body .ui-switch.is-checked,
+:root[data-theme='modern-light'] body .tetragon-policy-switch[aria-checked='true'] {
+  border-color: rgba(37, 99, 235, .34) !important;
+  background: #2f73dc !important;
+  box-shadow: inset 0 1px 1px rgba(21, 72, 151, .18) !important;
+}
+:root[data-theme='modern-light'] body .ui-switch.is-checked span {
+  transform: translateX(18px) !important;
+  box-shadow: 0 1px 3px rgba(30, 64, 175, .24) !important;
+}
+:root[data-theme='modern-light'] body .tetragon-policy-switch[aria-checked='true'] span {
+  left: 21px !important;
+  box-shadow: 0 1px 3px rgba(30, 64, 175, .24) !important;
+}
+:root[data-theme='modern-light'] body :where(.ui-switch, .tetragon-policy-switch):hover:not(:disabled) {
+  border-color: rgba(37, 99, 235, .32) !important;
+  transform: none !important;
+}
+:root[data-theme='modern-light'] body :where(.ui-switch, .tetragon-policy-switch):active:not(:disabled) { transform: scale(.98) !important; }
+
+:root[data-theme='modern-light'] body #page-dashboard .mcard .num-hero {
+  color: #173a62 !important;
+  text-shadow: none !important;
+}
+:root[data-theme='modern-light'] body #page-dashboard .mcard.c-blue .num-hero { color: #235fc2 !important; }
+:root[data-theme='modern-light'] body #page-dashboard .mcard.c-teal .num-hero { color: #087f83 !important; }
+:root[data-theme='modern-light'] body #page-dashboard :where(.mlabel, .msub) { text-shadow: none !important; }
+:root[data-theme='modern-light'] body #page-dashboard :where(
+  .sys-stat-bar-bg,
+  .iface-bar-wrap,
+  .dashboard-service-bar
+) {
+  height: 7px !important;
+  border-color: rgba(44, 95, 170, .09) !important;
+  background: #e8eef7 !important;
+  box-shadow: inset 0 1px 2px rgba(69, 96, 132, .08) !important;
+}
+:root[data-theme='modern-light'] body #page-dashboard :where(.sys-stat-bar, .iface-bar) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 2px rgba(37, 99, 235, .08) !important;
+  filter: saturate(.92) !important;
+}
+:root[data-theme='modern-light'] body #page-dashboard .dashboard-services-body {
+  background: transparent !important;
+}
+:root[data-theme='modern-light'] body #page-dashboard .dashboard-services-card {
+  border-color: rgba(44, 95, 170, .09) !important;
+  background: linear-gradient(180deg, #ffffff, #f7faff) !important;
+}
+:root[data-theme='modern-light'] body #page-dashboard .svc-block {
+  padding: 0 0 13px;
+  border-bottom: 1px solid rgba(44, 95, 170, .08);
+  background: transparent !important;
+}
+:root[data-theme='modern-light'] body #page-dashboard .svc-block:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+:root[data-theme='modern-light'] body #page-dashboard :where(
+  .dashboard-legend-toggle,
+  .dashboard-interface-toggle
+) {
+  border: 1px solid rgba(44, 95, 170, .09) !important;
+  background: rgba(255, 255, 255, .72) !important;
+  color: var(--theme-text-muted) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .90) !important;
+}
+:root[data-theme='modern-light'] body #page-dashboard :where(
+  .dashboard-legend-toggle:hover,
+  .dashboard-interface-toggle:hover
+) {
+  border-color: rgba(37, 99, 235, .16) !important;
+  background: rgba(232, 241, 255, .88) !important;
+  color: var(--action-text) !important;
+}
+:root[data-theme='modern-light'] body #page-dashboard .dashboard-legend-toggle.is-hidden {
+  border-color: transparent !important;
+  background: rgba(237, 242, 248, .68) !important;
+  color: var(--theme-text-faint) !important;
+  opacity: .62;
+}
+:root[data-theme='modern-light'] body #page-connections :where(.conn-capture-panel, .conn-capture-signal) {
+  border-color: rgba(44, 95, 170, .09) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .98), rgba(242, 247, 254, .90)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .90) !important;
+}
+/* MODERN LIGHT R6 DASHBOARD AND SWITCH POLISH END */

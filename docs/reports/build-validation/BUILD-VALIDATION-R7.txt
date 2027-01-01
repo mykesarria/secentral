@@ -1,0 +1,21 @@
+SECENTRAL R7 — validation summary
+Date: 2026-08-05
+
+PASS  gofmt on modified Go files
+PASS  go test ./internal/systemd ./internal/model (compatibility copy with go directive lowered for local Go 1.23)
+PASS  go test -race ./internal/systemd
+PASS  go vet ./internal/systemd ./internal/model
+PASS  shell syntax: installer/install.sh and scripts/*.sh
+PASS  systemd unit syntax; only expected warnings for /usr/local/bin binaries absent in build container
+PASS  node tools/legacy/check-parity.mjs
+PASS  node tools/security/check-local-runtime.mjs
+PASS  node tools/design/check-theme-system.mjs
+PASS  node tools/build/check-code-splitting.mjs
+PASS  DNS compiled asset reference and compatibility asset checks
+
+BLOCKED LOCALLY
+- Full `go test ./...`: project requires Go 1.25+, local environment has Go 1.23.2 and external module download is unavailable.
+- `npm ci`, vue-tsc and full Vite rebuild: vue-tsc@3.3.8 is unavailable in the configured package mirror.
+- Headless Chromium visual capture: local Chromium did not complete within the runtime timeout.
+
+The DNS CSS source and embedded compiled CSS were both updated. The VM acceptance gate must run `/usr/local/go/bin/go test ./...` before installing the rebuilt binaries.

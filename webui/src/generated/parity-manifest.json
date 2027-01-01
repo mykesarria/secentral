@@ -1,0 +1,30 @@
+{
+  "source": "webui/legacy/dashboard.html",
+  "source_sha256": "90980612b4cd0bcb66b8fee6cd38810baae58a7456566db4b9fd11326f4706fb",
+  "login_source": "webui/legacy/login.html",
+  "login_sha256": "bb88aa39a9ff796f0cb4175c31b605500fb536101347d374d0688530ead3e059",
+  "head_sha256": "86fa96c4793f39d0c4019eb514ec4fd9bf0fdbca2a5a7fc8c712bdc916960f6e",
+  "normalized_body_sha256": "8de42807e60b87e351fb44ffa6a7c54d7e77d981c832eb2493e4f140456e199a",
+  "css_sha256": "221f8227ae3393defbc7648c949596505fb19333005eee88bd494f48570fafc5",
+  "javascript_sha256": "50c10ded3eac1987d21d6d5692e2c038f53fd8650c83b3f030b483151b8cadc1",
+  "promoted_pages": [
+    "dashboard",
+    "firewall",
+    "nat",
+    "idsips",
+    "blocklists",
+    "interfaces",
+    "routes",
+    "connections",
+    "dns",
+    "dhcp",
+    "system",
+    "logs",
+    "users"
+  ],
+  "native_only_pages": [
+    "tetragon",
+    "network"
+  ],
+  "pages": {}
+}

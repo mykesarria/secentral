@@ -1,0 +1,26 @@
+SECENTRAL classic restoration R3 validation
+===========================================
+
+Scope
+-----
+- Reset native browser button appearance for classic sidebar navigation.
+- Restore the original navy sidebar surface and classic active item state.
+- Apply a 10px vertical rhythm to the classic IDS/IPS page.
+- Normalize classic Firewall section spacing to 10px.
+- Preserve Firewall nftables runtime summary and all functional source files.
+
+Checks
+------
+PASS npm run check:theme-system
+PASS npm run check:parity
+PASS npm run check:local-runtime
+PASS npm run typecheck
+PASS npm run build
+PASS async chunk validation (10 page chunks)
+PASS functional source hash comparison
+PASS webui/src comparison: only app/classic-theme.css changed from R2
+
+Visual verification limitation
+------------------------------
+The container's headless Chromium could not access the local preview server.
+Final browser inspection should be performed in the user's Firefox environment.

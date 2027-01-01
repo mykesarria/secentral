@@ -1,0 +1,1 @@
+var e=/^[\t\r\n ]*[=+\-@]/;function t(t){let n=String(t??``);return`"${(e.test(n)?`'${n}`:n).replaceAll(`"`,`""`)}"`}export{t};

@@ -1,0 +1,29 @@
+{
+  "revision": "Connections restoration phase 1",
+  "purpose": "Approve only the deliberate Connections restoration: BASE table semantics and CSV ordering, source-aware historical/domain handling, bounded PTR enrichment, and a longer process-attribution cache. Existing R12.5 approved frontend changes remain pinned.",
+  "sql": {
+    "count": 163,
+    "sha256": "1de175ac542612245015ab72e9d6d67865ade155ca4d0b088596137677e02dae"
+  },
+  "frontend_files": {
+    "webui/src/features/connections/ConnectionsView.vue": "dd73dfea92fefe7086cb496eb35c66d7a22911e05c00d21f7acf8a2d9bd2975f",
+    "webui/src/features/connections/connections.utils.ts": "4dc2d7fe1c48c49881df38d54bb31fec73c49f2572608f1ab7229ee0763a9ba2",
+    "webui/src/features/connections/types.ts": "51d9b575ffd591253ee3201686fa3280323681004db48fa15a30fce1f0c8757d",
+    "webui/src/features/connections/useConnections.ts": "7bdaf581ae2fb1fae58f7f2ba2557a16a7c4b80cb070a9974db00889ce14ac96",
+    "webui/src/features/settings/useSettings.ts": "c25ee6a616e142987148cf5fddbbab4b297d1192cecbd9b0926099a16bd8049f"
+  },
+  "declaration_replacements": {
+    "internal/store/sqlite": [
+      {
+        "old": "325a52b66cc01eff4494b2f9e4e7d747ecc483666b9270d125d3669efbc8dce7",
+        "new": "2c8e1ff103a7212126398fd7ca970808e4b9ebcebea398ca0c73a1c890b04175",
+        "symbol": "connectionAggregationWhere"
+      },
+      {
+        "old": "10a4dc9e3d40f9e28cdd475f93aeaa74558bf7b106eb01635245a806e858477d",
+        "new": "2e3396249b4ccbc39295c6517d23db4a8a796d9c3600ed34f434b08b8d6d9267",
+        "symbol": "(*DB).AggregateTopConnections"
+      }
+    ]
+  }
+}

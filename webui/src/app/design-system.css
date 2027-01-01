@@ -1,0 +1,979 @@
+/*
+ * SECENTRAL component language
+ *
+ * Layout remains owned by each feature. This layer standardises hierarchy,
+ * interaction, semantic colour and depth for the modern theme. The classic
+ * theme deliberately falls through to the preserved legacy and feature CSS.
+ */
+:root {
+  --space-page-x: 24px;
+  --space-page-y: 20px;
+  --space-section: 14px;
+  --space-card: 12px;
+  --radius-pill: 999px;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-fast: 140ms var(--ease-standard);
+  --motion-normal: 180ms var(--ease-standard);
+  --motion-slow: 240ms var(--ease-emphasized);
+}
+
+:root:not([data-theme="classic-dark"]) {
+  --radius-panel: 12px;
+  --radius-card: 11px;
+  --radius-control: 8px;
+  --radius-sm: 6px;
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-panel);
+}
+
+
+
+:root:not([data-theme="classic-dark"]),
+:root:not([data-theme="classic-dark"]) body{
+  background: var(--theme-page) !important;
+  color: var(--theme-text);
+}
+
+:root:not([data-theme="classic-dark"]) body{
+  background-image:
+    radial-gradient(circle at 86% -24%, color-mix(in srgb, var(--theme-accent) 5%, transparent), transparent 32%),
+    radial-gradient(circle at 12% 116%, color-mix(in srgb, var(--theme-teal) 3%, transparent), transparent 38%) !important;
+}
+
+
+
+/* Noise texture overlay — assinatura Fluent SECENTRAL. */
+
+
+/* Selection — assinatura SECENTRAL. */
+
+
+
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Shell ───────────────────────────────────────────────── */
+:root:not([data-theme="classic-dark"]) .sidebar{
+  border-right-color: var(--theme-line) !important;
+  background: var(--theme-shell) !important;
+  box-shadow: 8px 0 28px rgba(0, 0, 0, 0.2) !important;
+  scrollbar-width: thin;
+}
+
+/* Mica-like: sidebar permanente usa superfície opaca com micro-tint. */
+
+
+:root:not([data-theme="classic-dark"]) .logo-area{
+  min-height: 112px;
+  padding: 12px 0 10px;
+  background: transparent !important;
+}
+
+:root:not([data-theme="classic-dark"]) .logo-icon-box{
+  width: 48px !important;
+  height: 48px !important;
+  overflow: hidden;
+  border: 1px solid var(--theme-accent-line) !important;
+  background:
+    linear-gradient(155deg, color-mix(in srgb, var(--theme-accent) 29%, var(--theme-surface-3)), color-mix(in srgb, var(--theme-accent-deep) 23%, var(--theme-surface-1))) !important;
+  color: var(--theme-accent-soft) !important;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.logo-icon-box img{
+  display: block;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+:root:not([data-theme="classic-dark"]) .app-nav-button,
+:root:not([data-theme="classic-dark"]) .nav-item-slim{
+  appearance: none;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--theme-text-muted);
+}
+
+:root:not([data-theme="classic-dark"]) .nav-item-slim{
+  min-height: 68px;
+  padding: 10px 0;
+  isolation: isolate;
+  transition: color var(--motion-fast), transform var(--motion-fast);
+}
+
+:root:not([data-theme="classic-dark"]) .nav-item-slim::after{
+  position: absolute;
+  inset: 7px 7px;
+  z-index: -1;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  content: "";
+  pointer-events: none;
+  transition: border-color var(--motion-fast), background var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+:root:not([data-theme="classic-dark"]) .nav-item-slim:hover{
+  color: var(--theme-text);
+  transform: translateY(-1px);
+}
+
+:root:not([data-theme="classic-dark"]) .nav-item-slim:hover::after{
+  border-color: var(--theme-line-soft);
+  background: color-mix(in srgb, var(--theme-surface-hover) 72%, transparent);
+}
+
+:root:not([data-theme="classic-dark"]) .nav-item-slim.active{
+  color: var(--theme-accent-soft);
+}
+
+:root:not([data-theme="classic-dark"]) .nav-item-slim.active::after{
+  border-color: color-mix(in srgb, var(--theme-accent) 25%, var(--theme-line));
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--theme-accent) 15%, var(--theme-surface-2)), var(--theme-surface-2));
+  box-shadow:
+    0 7px 18px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+:root:not([data-theme="classic-dark"]) .nav-item-slim.active::before{
+  top: 13px !important;
+  bottom: 13px !important;
+  width: 2px !important;
+  border-radius: 0 3px 3px 0;
+  background: var(--theme-accent-soft) !important;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--theme-accent) 34%, transparent) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .nav-item-slim i[data-lucide]{
+  color: var(--theme-text-faint);
+  filter: none !important;
+  transition: color var(--motion-fast), transform var(--motion-fast);
+}
+
+:root:not([data-theme="classic-dark"]) .nav-item-slim:hover i[data-lucide]{
+  color: var(--theme-text-muted);
+  transform: translateY(-1px);
+}
+
+:root:not([data-theme="classic-dark"]) .nav-item-slim.active i[data-lucide]{
+  color: var(--theme-accent-soft) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .status-indicator{
+  border-color: var(--theme-shell) !important;
+}
+
+/* Sidebar runtime indicators use semantic colors. Chart legends and service
+   dots keep their authored classes or inline colors. */
+:root:not([data-theme="classic-dark"]) .status-indicator.online{
+  background: var(--state-success) !important;
+  box-shadow: 0 0 7px color-mix(in srgb, var(--state-success) 48%, transparent) !important;
+}
+
+
+:root:not([data-theme="classic-dark"]) .status-indicator.warning,
+:root:not([data-theme="classic-dark"]) .nav-dot.amber{
+  background: var(--state-warning) !important;
+  box-shadow: 0 0 7px color-mix(in srgb, var(--state-warning) 46%, transparent) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .status-indicator.offline,
+:root:not([data-theme="classic-dark"]) .nav-dot.red{
+  background: var(--state-danger) !important;
+  box-shadow: 0 0 7px color-mix(in srgb, var(--state-danger) 46%, transparent) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .main{
+  background:
+    radial-gradient(circle at 84% -22%, color-mix(in srgb, var(--theme-accent) 3%, transparent), transparent 31%),
+    var(--theme-page) !important;
+}
+
+
+
+:root:not([data-theme="classic-dark"]) .topbar{
+  min-height: 50px;
+  padding: 10px var(--space-page-x);
+  border-bottom-color: var(--theme-line) !important;
+  background: var(--theme-acrylic) !important;
+  box-shadow: var(--theme-shadow-topbar) !important;
+  backdrop-filter: blur(22px) saturate(1.08);
+  -webkit-backdrop-filter: blur(22px) saturate(1.08);
+}
+
+/* Mica-like topbar: superfície permanente opaca em modern-dark. */
+
+
+:root:not([data-theme="classic-dark"]) .page{
+  padding: var(--space-page-y) var(--space-page-x) 28px;
+  background: transparent !important;
+  scrollbar-gutter: stable;
+}
+
+/* ── Surfaces ────────────────────────────────────────────── */
+:root:not([data-theme="classic-dark"]) :where(
+  .card,
+  .cfg-card,
+  .cfg-svc-card,
+  .cfg-maint-card,
+  .cfg-diag-card,
+  .cfg-session,
+  .cfg-role-card,
+  .cfg-conn-item,
+  .network-interface-card,
+  .network-summary-card,
+  .network-panel,
+  .conn-filter-card,
+  .conn-context-card,
+  .conn-analytics-card,
+  .conn-table-card,
+  .nat-table-card,
+  .fw-table-card,
+  .bl-card,
+  .mcard,
+  .stats-strip,
+  .app-page-state-card,
+  .rset-card
+){
+  border-color: var(--theme-line) !important;
+  background:
+    var(--theme-panel-aurora),
+    linear-gradient(180deg, var(--theme-highlight), transparent 24%),
+    var(--theme-surface-1) !important;
+  box-shadow: var(--theme-shadow-card) !important;
+}
+
+/* Cartões de download/upload preservam a borda azul acento mesmo no modern-dark. */
+:root:not([data-theme="classic-dark"]) .mcard.mcard-primary {
+  --mcard-primary-border: color-mix(in srgb, var(--theme-accent) 38%, transparent);
+  border-color: var(--mcard-primary-border) !important;
+}
+
+:root:not([data-theme="classic-dark"]) :where(
+  .card,
+  .cfg-maint-card,
+  .cfg-diag-card,
+  .cfg-role-card,
+  .cfg-conn-item,
+  .network-interface-card,
+  .network-summary-card,
+  .conn-analytics-card,
+  .mcard
+):hover{
+  border-color: var(--theme-line-strong) !important;
+  background:
+    var(--theme-panel-aurora),
+    linear-gradient(180deg, color-mix(in srgb, var(--theme-highlight) 120%, transparent), transparent 26%),
+    var(--theme-surface-2) !important;
+  box-shadow: var(--theme-shadow-card-hover) !important;
+}
+
+:root:not([data-theme="classic-dark"]) :where(
+  .card-header,
+  .cfg-card-header,
+  .cfg-svc-head,
+  .conn-analytics-card-header,
+  .conn-table-toolbar,
+  .network-card-header,
+  .dashboard-card-heading,
+  .nat-table-card > .nat-toolbar,
+  .fw-table-card > .toolbar
+){
+  border-bottom-color: var(--theme-line-soft) !important;
+  background: var(--theme-surface-2) !important;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.18) !important;
+}
+
+:root:not([data-theme="classic-dark"]) :where(.card-title, .cfg-card-title, .conn-analytics-title, .network-card-header strong){
+  color: var(--theme-text-strong) !important;
+}
+
+/* Receita Fluent SECENTRAL para superfícies permanentes (modern-dark). */
+
+
+
+
+
+
+/* Controles Fluent (modern-dark) — superfícies com reveal localizado. */
+
+
+
+
+/* Tabela Fluent (modern-dark) — zebra sutil e hover com tint azul. */
+
+
+
+
+
+
+/* Barras de progresso e tracks Fluent (modern-dark). */
+
+
+/* Operational action bars remain allowed to carry controlled light. */
+:root:not([data-theme="classic-dark"]) :where(.fw-actionbar, .dns-actionbar, .cfg-actionbar){
+  border-color: color-mix(in srgb, var(--theme-accent) 26%, var(--theme-line)) !important;
+  background:
+    var(--theme-panel-aurora),
+    radial-gradient(circle at 92% -65%, color-mix(in srgb, var(--theme-accent) 10%, transparent), transparent 40%),
+    var(--theme-surface-2) !important;
+  box-shadow:
+    var(--theme-shadow-card),
+    inset 0 1px 0 rgba(255, 255, 255, 0.034) !important;
+}
+
+/* IDS/IPS and Tetragon are intentionally left as authored focal surfaces. */
+
+/* ── Buttons ─────────────────────────────────────────────── */
+:root:not([data-theme="classic-dark"]) :where(.btn, .ui-confirm-button, .ui-datetime-button, .conn-page-button){
+  min-height: 32px;
+  border-radius: 7px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.01em;
+  text-shadow: none;
+  transition:
+    border-color var(--motion-fast),
+    background var(--motion-fast),
+    box-shadow var(--motion-fast),
+    color var(--motion-fast),
+    transform var(--motion-fast),
+    filter var(--motion-fast) !important;
+}
+
+/* Medium emphasis / ordinary action. */
+:root:not([data-theme="classic-dark"]) :where(
+  .btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-ghost),
+  .btn-secondary,
+  .ui-datetime-button:not(.is-ghost)
+){
+  border: 1px solid var(--button-secondary-border) !important;
+  background: var(--theme-button-aurora), linear-gradient(180deg, var(--button-secondary-top), var(--button-secondary-bottom)) !important;
+  box-shadow: var(--button-secondary-shadow) !important;
+  color: var(--button-secondary-text) !important;
+}
+
+:root:not([data-theme="classic-dark"]) :where(
+  .btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-ghost),
+  .btn-secondary,
+  .ui-datetime-button:not(.is-ghost)
+):hover:not(:disabled){
+  border-color: var(--button-secondary-border-hover) !important;
+  background: var(--theme-button-aurora), linear-gradient(180deg, var(--button-secondary-hover-top), var(--button-secondary-hover-bottom)) !important;
+  box-shadow: var(--theme-shadow-card-hover) !important;
+  color: var(--button-secondary-text) !important;
+  transform: translateY(-1px);
+}
+
+:root:not([data-theme="classic-dark"]) :where(
+  .btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-ghost),
+  .btn-secondary,
+  .ui-datetime-button:not(.is-ghost)
+):active:not(:disabled){
+  background: var(--button-secondary-active) !important;
+  box-shadow: var(--theme-shadow-input) !important;
+  transform: translateY(0) scale(0.985);
+}
+
+/* Primary button recipes live in the active modern theme asset. */
+
+/* Ghost Fluent (modern-dark) — reveal sutil. */
+
+
+
+
+/* Botão secundário/genérico Fluent (modern-dark) — reveal ::before igual ao spec. */
+
+
+
+
+
+
+
+
+
+
+/* Low emphasis control. */
+:root:not([data-theme="classic-dark"]) :where(.btn-ghost, .dashboard-update-button-secondary, .ui-confirm-cancel, .ui-datetime-button.is-ghost, .conn-page-button){
+  border: 1px solid var(--button-ghost-border) !important;
+  background: var(--button-ghost-bg) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025) !important;
+  color: var(--button-ghost-text) !important;
+  font-weight: 580 !important;
+  text-shadow: none;
+}
+
+:root:not([data-theme="classic-dark"]) :where(.btn-ghost, .dashboard-update-button-secondary, .ui-confirm-cancel, .ui-datetime-button.is-ghost, .conn-page-button):hover:not(:disabled){
+  border-color: var(--theme-line-strong) !important;
+  background: var(--button-ghost-hover) !important;
+  color: var(--theme-text-strong) !important;
+  transform: translateY(-1px);
+}
+
+/* Semantic button rest-state recipes live in the active modern theme asset. */
+
+:root:not([data-theme="classic-dark"]) :where(.btn-success, .btn-warning, .btn-danger):hover:not(:disabled){
+  filter: brightness(1.08) saturate(1.03);
+  transform: translateY(-1px);
+}
+
+:root:not([data-theme="classic-dark"]) :where(.btn-success, .btn-warning, .btn-danger):active:not(:disabled){
+  filter: brightness(0.92);
+  transform: translateY(0) scale(0.985);
+}
+
+:root:not([data-theme="classic-dark"]) button:disabled,
+:root:not([data-theme="classic-dark"]) .btn:disabled{
+  cursor: not-allowed !important;
+  opacity: 0.45 !important;
+  filter: saturate(0.55) !important;
+  transform: none !important;
+}
+
+:root:not([data-theme="classic-dark"]) button:focus-visible,
+:root:not([data-theme="classic-dark"]) .btn:focus-visible,
+:root:not([data-theme="classic-dark"]) .app-nav-button:focus-visible{
+  outline: none !important;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--theme-accent) 22%, transparent),
+    0 0 0 1px var(--theme-line-focus) !important;
+}
+
+/* Foco operacional Fluent/WinUI (modern-dark) — preserva contraste e teclado. */
+
+
+/* ── Inputs and selectable controls ──────────────────────── */
+:root:not([data-theme="classic-dark"]) :where(
+  input:not([type]),
+  input[type="text"],
+  input[type="number"],
+  input[type="search"],
+  input[type="url"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  select,
+  textarea,
+  .ui-select-trigger,
+  .ui-datetime-trigger
+){
+  border-color: var(--theme-line) !important;
+  background: var(--theme-surface-3) !important;
+  color: var(--theme-text) !important;
+  box-shadow:
+    var(--theme-shadow-input) !important;
+}
+
+:root:not([data-theme="classic-dark"]) :where(input, select, textarea, .ui-select-trigger, .ui-datetime-trigger):hover:not(:disabled){
+  border-color: var(--theme-line-strong) !important;
+  background: var(--theme-surface-hover) !important;
+}
+
+:root:not([data-theme="classic-dark"]) :where(input, select, textarea, .ui-select-trigger, .ui-datetime-trigger):focus,
+:root:not([data-theme="classic-dark"]) :where(.ui-select-trigger, .ui-datetime-trigger).is-open{
+  border-color: var(--theme-line-focus) !important;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--theme-accent) 12%, transparent),
+    inset 0 1px 2px rgba(0, 0, 0, 0.18) !important;
+}
+
+:root:not([data-theme="classic-dark"]) :where(.ui-select-menu, .ui-datetime-popover, .modal, .modal-content, .ui-confirm-dialog, .cfg-modal){
+  border-color: var(--theme-line-strong) !important;
+  background: var(--theme-acrylic) !important;
+  box-shadow: var(--theme-shadow-overlay) !important;
+  backdrop-filter: blur(22px) saturate(1.08);
+  -webkit-backdrop-filter: blur(22px) saturate(1.08);
+}
+
+/* Acrylic Fluent (modern-dark): superfícies transitórias com noise overlay. */
+
+
+
+
+/* ── Tabs and segmented controls ─────────────────────────── */
+:root:not([data-theme="classic-dark"]) .tabs{
+  border-bottom-color: var(--theme-line) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .tab{
+  color: var(--theme-text-muted) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .tab:hover{
+  color: var(--theme-text) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .tab.active{
+  border-bottom-color: var(--theme-accent) !important;
+  color: var(--theme-accent-soft) !important;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--theme-accent) 15%, transparent);
+}
+
+/* Tabs Fluent (modern-dark) — fill de estado, sem brilho permanente. */
+
+
+
+
+
+
+
+
+/* Nav items Fluent (modern-dark) — receita canônica da spec. */
+
+
+
+
+
+
+
+
+
+
+/* ── Tables ──────────────────────────────────────────────── */
+:root:not([data-theme="classic-dark"]) .tbl,
+:root:not([data-theme="classic-dark"]) :where(.fw-table, .nat-table, .conn-table, .cfg-user-table, .network-table){
+  background: var(--theme-table-row) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .tbl th,
+:root:not([data-theme="classic-dark"]) :where(.fw-table, .nat-table, .conn-table, .cfg-user-table, .network-table) thead th{
+  border-bottom-color: var(--theme-line) !important;
+  background: var(--theme-table-head) !important;
+  color: var(--theme-text-muted) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .tbl td,
+:root:not([data-theme="classic-dark"]) :where(.fw-table, .nat-table, .conn-table, .cfg-user-table, .network-table) tbody td{
+  border-bottom-color: var(--theme-line-soft) !important;
+  background: var(--theme-table-row) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .tbl tbody tr:nth-child(even) td,
+:root:not([data-theme="classic-dark"]) :where(.fw-table, .nat-table, .conn-table, .cfg-user-table, .network-table) tbody tr:nth-child(even) td{
+  background: var(--theme-table-row-alt) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .tbl tbody tr:hover td,
+:root:not([data-theme="classic-dark"]) :where(.fw-table, .nat-table, .conn-table, .cfg-user-table, .network-table) tbody tr:hover td{
+  background: var(--theme-table-hover) !important;
+}
+
+/* ── Semantic tags and badges ──────────────────────────── */
+:root:not([data-theme="classic-dark"]) :where(.pill, .badge, .conn-state, .lease-static, .status-badge){
+  border: 1px solid transparent;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Badges Fluent (modern-dark) — micro inner-shadow para profundidade. */
+
+
+:root:not([data-theme="classic-dark"]) :where(.pill-ok, .badge-pass, .status-active, .state-established){
+  border-color: var(--state-success-line) !important;
+  background: var(--state-success-soft) !important;
+  color: var(--state-success) !important;
+}
+
+:root:not([data-theme="classic-dark"]) :where(.pill-warn, .badge-alert, .badge-reject, .status-inactive, .state-syn_sent){
+  border-color: var(--state-warning-line) !important;
+  background: var(--state-warning-soft) !important;
+  color: var(--state-warning) !important;
+}
+
+:root:not([data-theme="classic-dark"]) :where(.pill-err, .badge-drop, .status-failed, .state-close_wait){
+  border-color: var(--state-danger-line) !important;
+  background: var(--state-danger-soft) !important;
+  color: var(--state-danger) !important;
+}
+
+:root:not([data-theme="classic-dark"]) :where(.pill-info, .badge-info, .lease-static, .sev-low){
+  border-color: var(--state-info-line) !important;
+  background: var(--state-info-soft) !important;
+  color: var(--state-info) !important;
+}
+
+:root:not([data-theme="classic-dark"]) :where(.pill-gray, .status-unknown, .state-time_wait){
+  border-color: var(--state-neutral-line) !important;
+  background: var(--state-neutral-soft) !important;
+  color: var(--state-neutral) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .pill-admin{
+  border-color: color-mix(in srgb, var(--theme-violet) 34%, transparent) !important;
+  background: color-mix(in srgb, var(--theme-violet) 13%, transparent) !important;
+  color: var(--theme-violet-text) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .badge-fwd{
+  border-color: color-mix(in srgb, var(--theme-teal) 34%, transparent) !important;
+  background: color-mix(in srgb, var(--theme-teal) 12%, transparent) !important;
+  color: var(--theme-teal-soft) !important;
+}
+
+/* ── Alerts, loading and empty states ────────────────────── */
+:root:not([data-theme="classic-dark"]) :where(.inline-error, .dashboard-inline-error, .conn-inline-error, .cfg-load-banner.is-error){
+  border-color: var(--state-danger-line) !important;
+  background: var(--state-danger-soft) !important;
+  color: var(--state-danger) !important;
+}
+
+:root:not([data-theme="classic-dark"]) :where(.inline-warning, .cfg-load-banner, .fw-warning-banner, .nat-warning-banner){
+  border-color: var(--state-warning-line) !important;
+  background: var(--state-warning-soft) !important;
+  color: var(--state-warning) !important;
+}
+
+:root:not([data-theme="classic-dark"]) :where(.empty-state, .app-page-state-card, .dashboard-chart-empty, .conn-chart-state){
+  color: var(--theme-text-muted) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .app-page-state-card{
+  border-color: var(--theme-line) !important;
+  background:
+    radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--theme-accent) 7%, transparent), transparent 52%),
+    var(--theme-surface-1) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .app-page-spinner,
+:root:not([data-theme="classic-dark"]) .dashboard-chart-loading{
+  border-color: color-mix(in srgb, var(--theme-accent) 19%, transparent) !important;
+  border-top-color: var(--theme-accent-soft) !important;
+}
+
+/* ── Charts ──────────────────────────────────────────────── */
+:root:not([data-theme="classic-dark"]) :where(
+  .dashboard-chart-body,
+  .dashboard-io-body,
+  .dashboard-interface-body,
+  .dashboard-ids-body,
+  .conn-analytics-chart-body,
+  .conn-state-analytics-body,
+  .chart-wrap,
+  .chart-container
+){
+  background: var(--theme-chart) !important;
+}
+
+:root:not([data-theme="classic-dark"]) :where(.dashboard-chart-legend:not(.dashboard-traffic-inline-legend), .conn-chart-legend){
+  border-top-color: var(--theme-line-soft) !important;
+  background: var(--theme-surface-1) !important;
+}
+/* A legenda inline de tráfego fica sobre o card, não sobre a área do gráfico —
+ * deve ser transparente para não criar um bloco de cor desconexo. */
+:root:not([data-theme="classic-dark"]) .dashboard-traffic-inline-legend {
+  border-top-color: var(--theme-line-soft) !important;
+  background: transparent !important;
+}
+
+/* Charts Fluent (modern-dark) — fundo transparente para integração com card. */
+
+
+
+
+/* ── Modal and toast depth ───────────────────────────────── */
+:root:not([data-theme="classic-dark"]) :where(.modal-bg, .modal-overlay, .ui-confirm-backdrop, .cfg-modal-backdrop){
+  background: var(--theme-overlay) !important;
+  backdrop-filter: blur(8px) saturate(0.92);
+  -webkit-backdrop-filter: blur(8px) saturate(0.92);
+}
+
+/* Smoke backdrop Fluent (modern-dark). */
+
+
+:root:not([data-theme="classic-dark"]) .toast{
+  border-color: var(--theme-line-strong) !important;
+  background: var(--theme-surface-2) !important;
+  box-shadow: var(--theme-shadow-overlay) !important;
+}
+
+/* Toast Fluent (modern-dark). */
+
+
+:root:not([data-theme="classic-dark"]) .toast.ok{
+  border-color: var(--state-success-line) !important;
+  color: var(--state-success) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .toast.warn{
+  border-color: var(--state-warning-line) !important;
+  color: var(--state-warning) !important;
+}
+
+/* ── Theme selector preview ──────────────────────────────── */
+.cfg-appearance-effects {
+  margin-top: 10px;
+}
+
+.theme-preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.theme-preview-swatch {
+  min-height: 46px;
+  overflow: hidden;
+  border: 1px solid var(--theme-line);
+  border-radius: 8px;
+  background: var(--theme-page);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.theme-preview-swatch::before,
+.theme-preview-swatch::after {
+  display: block;
+  content: "";
+}
+
+.theme-preview-swatch::before {
+  height: 14px;
+  background: var(--theme-surface-2);
+}
+
+.theme-preview-swatch::after {
+  width: 60%;
+  height: 9px;
+  margin: 10px auto 0;
+  border: 1px solid var(--button-primary-border);
+  border-radius: 5px;
+  background: linear-gradient(180deg, var(--button-primary-top), var(--button-primary-bottom));
+  box-shadow: var(--button-primary-shadow);
+}
+
+.theme-preview-note {
+  margin-top: 9px;
+  color: var(--theme-text-faint);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+:root:not([data-theme="classic-dark"])::-webkit-scrollbar-thumb{
+  background: var(--theme-line-strong) !important;
+}
+
+:root:not([data-theme="classic-dark"])::-webkit-scrollbar-thumb:hover{
+  background: color-mix(in srgb, var(--theme-accent) 32%, var(--theme-line-strong)) !important;
+}
+
+
+
+
+
+:root[data-effects="reduced"] :where(
+  .topbar,
+  .ui-select-menu,
+  .ui-datetime-popover,
+  .modal,
+  .modal-content,
+  .ui-confirm-dialog,
+  .cfg-modal,
+  .modal-bg,
+  .modal-overlay,
+  .ui-confirm-backdrop,
+  .cfg-modal-backdrop
+){
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:root[data-effects="reduced"] :where(
+  button,
+  .btn,
+  .card,
+  .cfg-card,
+  .cfg-svc-card,
+  .network-interface-card,
+  .network-summary-card,
+  .conn-analytics-card,
+  .mcard,
+  .nav-item-slim
+):hover{
+  transform: none !important;
+}
+
+:root[data-effects="reduced"] *,
+:root[data-effects="reduced"] *::before,
+:root[data-effects="reduced"] *::after{
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce){
+  :root[data-effects="auto"] :where(
+    .topbar,
+    .ui-select-menu,
+    .ui-datetime-popover,
+    .modal,
+    .modal-content,
+    .ui-confirm-dialog,
+    .cfg-modal,
+    .modal-bg,
+    .modal-overlay,
+    .ui-confirm-backdrop,
+    .cfg-modal-backdrop
+  ){
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@media (max-width: 780px){
+  :root {
+    --space-page-x: 15px;
+    --space-page-y: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  :where(button, .btn, .card, .cfg-card, .cfg-svc-card, .network-interface-card, .network-summary-card, .conn-analytics-card, .mcard, .nav-item-slim):hover {
+    transform: none !important;
+  }
+}
+
+/* ── Shared switches ─────────────────────────────────────── */
+:root:not([data-theme="classic-dark"]) .ui-switch{
+  border-color: var(--theme-line-strong) !important;
+  background: var(--theme-surface-3) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .ui-switch span{
+  background: var(--theme-text-muted) !important;
+  box-shadow:
+    0 3px 7px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .ui-switch.is-checked{
+  border-color: var(--state-success-line) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--state-success) 38%, var(--theme-surface-3)), color-mix(in srgb, var(--state-success-strong) 34%, var(--theme-surface-1))) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.22),
+    0 0 13px color-mix(in srgb, var(--state-success) 11%, transparent) !important;
+}
+
+:root:not([data-theme="classic-dark"]) .ui-switch.is-checked span{
+  background: #f6fff9 !important;
+  box-shadow:
+    0 3px 7px rgba(0, 0, 0, 0.38),
+    0 0 7px color-mix(in srgb, var(--state-success) 22%, transparent) !important;
+}
+
+/* ── Barras operacionais · assinatura Tetragon adaptada ─────
+ * A prévia do Tetragon é a referência literal: ciano localizado, base
+ * índigo profunda e arco violeta. A receita permanece restrita às barras
+ * operacionais permanentes e não transforma cards comuns em heros. */
+
+
+
+
+
+
+
+
+
+
+
+
+/* O núcleo do indicador permanece absolutamente estável. Somente o anel e o
+ * blur externos respiram, preservando a leitura exata da cor de estado. */
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes secentral-operational-ring {
+  0% {
+    opacity: 0.78;
+    transform: scale(0.66);
+    box-shadow:
+      0 0 4px rgba(var(--operational-pulse-rgb), 0.30),
+      0 0 9px rgba(var(--operational-pulse-rgb), 0.20);
+  }
+  58% {
+    opacity: 0.30;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.48);
+    box-shadow:
+      0 0 8px rgba(var(--operational-pulse-rgb), 0.18),
+      0 0 15px rgba(var(--operational-pulse-rgb), 0.08);
+  }
+}
+
+/* Campos usam o foco desenhado pelo SECENTRAL. Remove o outline externo do
+ * navegador e conserva uma borda funcional leve com luz difusa localizada. */
+
+
+/* Gatilhos de flyout não usam o halo genérico de button:focus-visible. O
+ * próprio controle comunica foco/abertura pela borda e pelo highlight
+ * interno, como os controles do documento de identidade visual. */
+
+
+/* Normalização dos controles que ainda podem expor cromos próprios do
+ * navegador. Mantém toda a receita restrita ao modern-dark. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:root[data-effects="reduced"] body :where(
+  #page-firewall .fw-actionbar .fw-live-dot,
+  #page-dns .dns-actionbar .dns-live-dot,
+  #page-idsips .ids-actionbar .ids-live-dot,
+  #page-system .cfg-actionbar .cfg-dot
+)::after {
+  animation: none !important;
+  opacity: 0.34;
+  transform: scale(0.88);
+}

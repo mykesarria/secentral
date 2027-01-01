@@ -1,0 +1,64 @@
+SET_DOCUMENT {"id": 8, "result": {}}
+READY True
+SMOKE
+{
+  "href": "about:blank#/connections",
+  "rootFound": false,
+  "rowCount": 0,
+  "highCount": 0,
+  "mediumCount": 0,
+  "lowCount": 0,
+  "paginationVisible": false,
+  "paginationText": "",
+  "countText": "",
+  "pageOverflowY": "",
+  "pageClientHeight": 0,
+  "pageScrollHeight": 0,
+  "pageScrollable": false,
+  "tableOverflowX": "",
+  "tableOverflowY": "",
+  "tableMaxHeight": "",
+  "tableClientWidth": 0,
+  "tableScrollWidth": 0,
+  "tableHorizontalScrollable": false,
+  "cardBottom": 0,
+  "viewportHeight": 761,
+  "bodyScrollHeight": 761,
+  "errors": ""
+}
+META
+{
+  "title": "Conexões de rede · SECENTRAL",
+  "href": "about:blank#/connections",
+  "ready": "complete",
+  "body": "{\n  \"href\": \"about:blank#/connections\",\n  \"rootFound\": false,\n  \"rowCount\": 0,\n  \"highCount\": 0,\n  \"mediumCount\": 0,\n  \"lowCount\": 0,\n  \"paginationVisible\": false,\n  \"paginationText\": \"\",\n  \"countText\": \"\",\n  \"pageOverflowY\": \"\",\n  \"pageClientHeight\": 0,\n  \"pageScrollHeight\": 0,\n  \"pageScrollable\": false,\n  \"tableOverflowX\": \"\",\n  \"tableOverflowY\": \"\",\n  \"tableMaxHeight\": \"\",\n  \"tableClientWidth\":",
+  "htmlSmoke": "1"
+}
+REQUESTS
+GET https://secentral.test/app/assets/index-Cl5ORU0E.js?v=r9-connections-baseline
+GET https://secentral.test/app/assets/index-wN71s_w_.css?v=r9-connections-baseline
+GET https://secentral.test/app/vendor/fonts.css
+GET https://secentral.test/app/vendor/chart.umd.js
+GET https://secentral.test/app/vendor/lucide.min.js
+GET https://secentral.test/app/assets/ConnectionsView-r9-9762660ceb.js
+GET https://secentral.test/app/assets/UiSelect-CbcUQ3FN.js
+GET https://secentral.test/app/assets/UiSelect-DOhWTiDC.css
+GET https://secentral.test/app/assets/UiDateTimePicker-DrROc1KP.js
+GET https://secentral.test/app/assets/UiDateTimePicker-Bnd7HeoE.css
+GET https://secentral.test/app/assets/UiSwitch-8NqyTB5X.js
+GET https://secentral.test/app/assets/UiSwitch-E05irpeA.css
+GET https://secentral.test/app/assets/chartTheme-Bpyte9zB.js
+GET https://secentral.test/app/assets/ConnectionsView-r9-edb018e619.css
+OPTIONS https://secentral.test/api/metrics
+OPTIONS https://secentral.test/api/settings/system
+GET https://secentral.test/api/metrics
+GET https://secentral.test/api/settings/system
+GET https://secentral.test/app/generated/legacy-dashboard.js
+GET https://secentral.test/app/vendor/fonts/open-sans-latin-600-normal.woff2
+GET https://secentral.test/app/vendor/fonts/jetbrains-mono-latin-400-normal.woff2
+GET https://secentral.test/app/vendor/fonts/open-sans-latin-400-normal.woff2
+GET https://secentral.test/app/vendor/fonts/open-sans-latin-500-normal.woff2
+GET https://secentral.test/api/ws/metrics
+GET https://secentral.test/app/assets/index-Cl5ORU0E.js
+OPTIONS https://secentral.test/api/metrics
+GET https://secentral.test/api/metrics

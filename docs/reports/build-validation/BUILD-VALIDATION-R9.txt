@@ -1,0 +1,20 @@
+SECENTRAL R9 - Connections functional baseline restoration
+Date: 2026-08-05
+
+PASS  Connections source baseline restoration
+PASS  Full pagination and 50/100/250/500 page sizes
+PASS  Page-owned vertical scrolling
+PASS  Table-local horizontal scrolling without bounded vertical viewport
+PASS  DNS confidence promotion low -> medium -> high without downgrade
+PASS  Browser smoke: 123 rows, 50 visible, page 1/3, high+medium+low present
+PASS  Pagination interaction: page 2 (50 rows), page 3 (23 rows)
+PASS  Responsive smoke: 1440x900, 1024x700, 640x760
+PASS  93 backend routes / 77 frontend calls / 22 Settings RBAC / 33 IPC actions
+PASS  Settings, privilege, installer, parity, local runtime, theme and chunk checks
+PASS  JavaScript, Python and shell syntax
+
+BLOCKED LOCALLY  Clean npm build: vue-tsc-3.3.8 unavailable in offline cache
+BLOCKED LOCALLY  Go tests/build: local Go 1.23.2; project requires Go >= 1.25
+
+The embedded browser fallback was patched and smoke-tested. Run scripts/verify.sh
+on the VM to generate the definitive frontend bundle from restored sources.

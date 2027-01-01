@@ -1,0 +1,22 @@
+{
+  "revision": "Management listener default migration to 1699",
+  "purpose": "Approve only the post-closure default-port migration requested for SECENTRAL: new installs use Manager port 1699, the installer migrates only the legacy 0.0.0.0:8080 listener while preserving explicit custom listeners, and the seeded Web firewall rule migrates only recognized legacy defaults while preserving operator-customized policy such as 443,80.",
+  "sql": {
+    "count": 173,
+    "sha256": "2445a24d58890823eed1cd2be8c407082d7ba2048e434d857b2ceedb5576dffb"
+  },
+  "declaration_replacements": {
+    "internal/store/sqlite": [
+      {
+        "old": "2192978229a5c190ce50544b5eabc2341ce97ed528ddf216db0692a6056e403d",
+        "new": "26d5612b93c7354c29ea1064a56b06128221cfde8370f4a65aa779059dbea3a7",
+        "symbol": "(*DB).SeedDefaultFirewallRules default Web port 1699"
+      },
+      {
+        "old": "f63896103d3ec0b013fba136d0d9814fd473ba7adca8fdca2c9ec8efe80d60ed",
+        "new": "adc123b4653a861a21be738baaacf9cfb3355d89c30fc68149477e66200ab4d0",
+        "symbol": "(*DB).migrate recognized legacy Web defaults to 1699"
+      }
+    ]
+  }
+}

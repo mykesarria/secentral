@@ -1,0 +1,22 @@
+{
+  "normal": {
+    "focus": {
+      "outline": "rgba(96, 165, 250, 0.78) solid 2px",
+      "outlineOffset": "2px"
+    },
+    "motion": {
+      "animationName": "secentral-status-breathe",
+      "animationDuration": "2.4s"
+    }
+  },
+  "reduced": {
+    "focus": {
+      "outline": "rgba(96, 165, 250, 0.78) solid 2px",
+      "outlineOffset": "2px"
+    },
+    "motion": {
+      "animationName": "none",
+      "animationDuration": "0s"
+    }
+  }
+}

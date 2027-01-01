@@ -1,0 +1,61 @@
+/* Shared legacy rule used by the promoted DHCP view. */
+.lease-static { font-size: 10px; padding: 1px 5px; border-radius: 4px; background: rgba(27,27,83,0.5); color: var(--blue4); }
+
+.dhcp-pool,
+.dhcp-gateway {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.dhcp-pool {
+  color: var(--blue4);
+}
+
+.dhcp-gateway {
+  color: var(--teal2);
+}
+
+.dhcp-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.dhcp-table {
+  min-width: 720px;
+}
+
+.dhcp-action-heading {
+  width: 80px;
+}
+
+.dhcp-hostname {
+  color: var(--text1);
+  font-weight: 500;
+}
+
+.dhcp-ip {
+  color: var(--blue4);
+}
+
+.dhcp-mac {
+  color: var(--text3);
+  font-size: 11px;
+}
+
+.dhcp-never-expires {
+  color: var(--green3);
+}
+
+.dhcp-expires {
+  color: var(--text2);
+}
+
+.dhcp-dynamic {
+  color: var(--text3);
+  font-size: 11px;
+}
+
+.dhcp-reserve {
+  padding: 3px 7px;
+  font-size: 10.5px;
+}

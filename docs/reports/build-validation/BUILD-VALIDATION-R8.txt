@@ -1,0 +1,31 @@
+SECENTRAL R8 - Connections screen and DNS confidence fixes
+Validation date: 2026-08-05
+
+PASS - backend/API contract checker: 93 routes, 88 API routes
+PASS - frontend/backend route contract checker: 77 calls
+PASS - Settings integrity checker
+PASS - Connections regression checker
+PASS - Vue Connections TypeScript syntax (useConnections.ts and ConnectionsView.vue)
+PASS - production JavaScript syntax: 24 files
+PASS - production local asset graph
+PASS - legacy/native parity checker
+PASS - local-only browser runtime checker
+PASS - theme system checker
+PASS - async code-splitting checker: 10 page chunks
+PASS - browser layout smoke with Chromium at 1440x900, 1024x700 and 640x760
+       * vertical page flow
+       * page scrolling
+       * bounded horizontal/vertical table scrolling
+       * sticky table header
+       * visible pagination container
+PASS - gofmt for changed Go files
+PASS - internal/dnsobserver Go tests with the locally available Go 1.23 toolchain
+PASS - installer Go discovery/retry tests
+PASS - shell syntax for installer, doctor and verification scripts
+
+LIMITATION - The complete internal/api Go test package was not run in this
+container because its external Go modules were not cached and outbound module
+resolution was unavailable. The source package requires Go 1.25.0; run
+`/usr/local/go/bin/go test ./internal/api ./internal/dnsobserver` and preferably
+`/usr/local/go/bin/go test ./...` in the development VM, which already has a
+suitable Go toolchain and module cache.

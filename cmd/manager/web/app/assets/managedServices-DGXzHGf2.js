@@ -1,0 +1,1 @@
+import{n as e,r as t}from"./_plugin-vue_export-helper-NQ2KVZmH.js";async function n(n,r){let i=await e(`/api/system/services/${encodeURIComponent(n)}/${encodeURIComponent(r)}`,{method:`POST`});if(!i.ok)throw Error(await t(i,`Não foi possível alterar o estado do serviço.`));return await i.json()}export{n as t};

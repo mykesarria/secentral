@@ -1,0 +1,166 @@
+{
+  "revision": "Settings canonicalization and integrity phase 5.2",
+  "purpose": "Approve all prior Phase 4 changes plus deliberate Phase 5 Settings canonicalization: installer-seeded Host/Gateway/interface roles, boot reconciliation after restore/reboot, runtime-truth general settings, canonical Firewall maintenance delegation, primary interface role uniqueness, role-aware Settings loading, and self-account session consistency. Phase 5.2 additionally fixes the embedded Settings chunk syntax and hardens embedded ES-module syntax validation without changing the Settings contract.",
+  "sql": {
+    "count": 171,
+    "sha256": "2b8c2799165f192fd691e7cea5bf2d6ef756f7a8bae313765268c011a98f3829"
+  },
+  "frontend_files": {
+    "webui/src/features/connections/ConnectionsView.vue": "dd73dfea92fefe7086cb496eb35c66d7a22911e05c00d21f7acf8a2d9bd2975f",
+    "webui/src/features/connections/connections.api.ts": "9387f10f17d7ae32c75e214b6388b9a532388a89708c4203f01028e2ac1a563f",
+    "webui/src/features/connections/connections.utils.ts": "4dc2d7fe1c48c49881df38d54bb31fec73c49f2572608f1ab7229ee0763a9ba2",
+    "webui/src/features/connections/types.ts": "51d9b575ffd591253ee3201686fa3280323681004db48fa15a30fce1f0c8757d",
+    "webui/src/features/connections/useConnections.ts": "7bdaf581ae2fb1fae58f7f2ba2557a16a7c4b80cb070a9974db00889ce14ac96",
+    "webui/src/features/firewall/FirewallView.vue": "3dcaa1db2f8ecf1b47f06e836aa92fbe1bf54a5bc51da03fe3fe5ef420a5a030",
+    "webui/src/features/firewall/firewall.api.ts": "a9fa87ffd215bc55b6e82feaee9b8a20e5185b7ddf2b9cd69396b0d36bf1b6e9",
+    "webui/src/features/firewall/firewall.utils.ts": "f8e12cd991fd8dbd2618eeee29096adca022bfc29657598e56226219a765579d",
+    "webui/src/features/firewall/types.ts": "180aead76d3d0e515a91d119c826f3c76fb3c3d14dec2e2b3f633c168b6736ba",
+    "webui/src/features/firewall/useFirewall.ts": "cb23f2d999e22a2e0ab24e90a76f3e85655ad8592c75ebb55a1784b80dcc4efc",
+    "webui/src/features/ids-ips/ids-ips.css": "af50fe12d3865ae98f74b5f246ad00153c6c4c19709989ef813d863f86d7b568",
+    "webui/src/features/nat/NatView.vue": "9b597e994f1b6468439d7255f61c65b383030703e628778b06cf9ab06920f085",
+    "webui/src/features/nat/nat.api.ts": "00e02d441b485d7b7de0014e6a8683eb548bbc8c24dac0697b189cdc658f300f",
+    "webui/src/features/nat/nat.css": "6f85e1e8e715b47f411438ded423321adb261cb4b833dbec660c4f88a5a18226",
+    "webui/src/features/nat/types.ts": "3da5dde8ed12dd31aec592481e7c37e1e521887ec87c5ac23cdede4cf96ab4f6",
+    "webui/src/features/nat/useNat.ts": "ca81cd5224487f428dc589a9247f2ea94a8e9a1a3a34d5eb777a6a71bc112980",
+    "webui/src/features/settings/useSettings.ts": "81cc677c6b09de6a2d9b0b766d0d3fa014bd202611e9ca3af6d304d9c304fb6e",
+    "webui/src/features/settings/SettingsView.vue": "e25d63508c63f04fa59be0e0f6138d2560f5fd050e52806018ddbf91febe9f7c",
+    "webui/src/features/settings/settings.api.ts": "d53f2595c5beb583e196c77aa8142aa930431547a654bbd01368f650a46d828e",
+    "webui/src/features/settings/settings.css": "8d9110ebf2d6d3b0642572fe91b9c379f602df3e0a52981cd8e705448d2feb0b",
+    "webui/src/features/settings/types.ts": "a1deb0088caf99b6cfc3ed89cf5a67ed87b3e7652a4bd8e2d0bef6aa13e0621c"
+  },
+  "declaration_replacements": {
+    "internal/store/sqlite": [
+      {
+        "old": "325a52b66cc01eff4494b2f9e4e7d747ecc483666b9270d125d3669efbc8dce7",
+        "new": "2c8e1ff103a7212126398fd7ca970808e4b9ebcebea398ca0c73a1c890b04175",
+        "symbol": "connectionAggregationWhere"
+      },
+      {
+        "old": "10a4dc9e3d40f9e28cdd475f93aeaa74558bf7b106eb01635245a806e858477d",
+        "new": "2e3396249b4ccbc39295c6517d23db4a8a796d9c3600ed34f434b08b8d6d9267",
+        "symbol": "(*DB).AggregateTopConnections"
+      },
+      {
+        "old": "4628358f3795f50baa7f649536436b76d8b2a347024979a274b410f2c25232f3",
+        "new": "004dffe4abc2a102df69ae7d752fb618aca2f2af01c3497d7a6c43f1a894d7bc",
+        "symbol": "(*DB).InsertConnectionLog"
+      },
+      {
+        "old": "0697846314749216cdaf73551a9efaaf7e275d941adac220ecb793480d4b3d23",
+        "new": "af42e29f69fc734e08699103bc232207ff7f68bdc6b0f58a12fc664309f448a0",
+        "symbol": "(*DB).ListConnectionLogs"
+      },
+      {
+        "old": "2c8e1ff103a7212126398fd7ca970808e4b9ebcebea398ca0c73a1c890b04175",
+        "new": "160cdec351dd41a4ce5f88364c478f115192d50b25409708c9b972b8ca729c15",
+        "symbol": "connectionAggregationWhere"
+      },
+      {
+        "old": "62ed7f310f1ae90dce1fb8c392568cb1dc8ae65716d10603604bc568f314264a",
+        "new": "770558b2bd1cf436c960a9f3024d63b56e45f1eea13692584df0bb35ebd6eede",
+        "symbol": "(*DB).migrate"
+      },
+      {
+        "old": "2a295b858d2326524b474c90c886a7829e6efd70b4e6c538e7791fea4f9c37ec",
+        "new": "85b8c43ae2546b7557ffcb295a65720bc80012cf02c1c587447d53645d96e9ff",
+        "symbol": "(*DB).UpdateUser session-revocation semantics"
+      }
+    ],
+    "cmd/netdaemon": [
+      {
+        "old": "39d5fdaab43eacc61f6c7b8996aea5fb27b69ae3ea77375fcc31bd81cc89b1e4",
+        "new": "98e82a04734f693d2e904d66f0d21f7d70e8bc48cdd976c678fd8eac23c98fe2",
+        "symbol": "(*Dispatcher).Handle"
+      },
+      {
+        "old": "f99820b76d11df6da55cf2053c1a8e9dcae165f70c6906fdaaa6b2bc730427c6",
+        "new": "e2de4c24668c9d32fbb9e553f67e1a04c80860f670d04cee1bd42c6ba80982c8",
+        "symbol": "blocklistUpdatePayload"
+      },
+      {
+        "old": "2b7d7ed77866545b898d8688133a5fe8a13822fc42ce063851f57ce8a0db06b4",
+        "new": "00000eefda70962334fd25fa58b0dd66c6f01419bc96d5d77f992fea4bb574a9",
+        "symbol": "(*Dispatcher).getSuricataRuntime"
+      },
+      {
+        "old": "9c25946f17171ae652084130c400a9e2b6c0d35077af0bbaaed7cb9d7cd81f55",
+        "new": "b6325175e31f34a0c6b4047b6953a099280102ba3cfe726bf90f82b8f121a8b4",
+        "symbol": "Dispatcher"
+      },
+      {
+        "old": "98e82a04734f693d2e904d66f0d21f7d70e8bc48cdd976c678fd8eac23c98fe2",
+        "new": "8426ffec3907c654892129bde8c5ab7e0be76dbab8dbdaca3e9e7f646b37b3a8",
+        "symbol": "(*Dispatcher).Handle"
+      },
+      {
+        "old": "8426ffec3907c654892129bde8c5ab7e0be76dbab8dbdaca3e9e7f646b37b3a8",
+        "new": "c2ba457b7cc6f0d7ca5eaadd689f5afe3bd9a3f908762b05f4c8c0fda541ce0d",
+        "symbol": "(*Dispatcher).Handle (configured interface evidence)"
+      }
+    ],
+    "internal/api/settings": [
+      {
+        "old": "dc50fff341653c985dd2a91f1a0a165a3f63de55bbfbc48288623370ad8c8c94",
+        "new": "322fc32c62553b2655963175126fbdb19e8d4b43887f6282c836f5d9b8c103ff",
+        "symbol": "SettingsFirewallStore -> settingsFirewallController"
+      },
+      {
+        "old": "e353ed119ec12d9823caa8a19b0a42811f8547769b699b3dbb263ac4dc380c5c",
+        "new": "90a4886aa24e72a2b1a4aa3d6202de37bc85dd0ab749a0131f45e953fdf68106",
+        "symbol": "SettingsPrivilegedClient"
+      },
+      {
+        "old": "c5e173aaac3022af54689d5799d6362b815c09e66731c47cedc8bb4bb4c6391d",
+        "new": "ec97b0a9c51eff6e334e127cd76ff7693510b577f77e57c9db4aa8133ce8a9ba",
+        "symbol": "SettingsHandler"
+      },
+      {
+        "old": "c73ecd11fb80ceb00d8d2590e525daa59da84983dcc728505ab5c8a6a90d2015",
+        "new": "9a7afe31854b2fc7f5e611375280f7b62959f5024c8a5e9cf7375ddf38343ede",
+        "symbol": "NewSettingsHandler"
+      },
+      {
+        "old": "1d7828a5cc85e428901e9c5d1d330a259e6dfe921435a1286bfb26bb01cd50e9",
+        "new": "505351565a5b5d6eb45394ec1d3969a06c2eb478d0447fbd8c7bc76bd28797ff",
+        "symbol": "generalSettingsResponse"
+      },
+      {
+        "old": "fe6afdcef3bf528da06b261d344b88a880b8421ac96f7927ab49ccd3490e8515",
+        "new": "a26a7244c576e622b35c8eb4da14e92fd9a7301a3d8c48900cdf38ca2eed3798",
+        "symbol": "(*SettingsHandler).SaveGeneralSettings"
+      },
+      {
+        "old": "cac37b298a643d289598bfa2dfdd22f4a42110ba81fc8843d8343570f24312c8",
+        "new": "6b15ca8bc2c9b250069384e734bd2540f0056651bcac9bd5f22b7405b94b22e0",
+        "symbol": "(*SettingsHandler).loadGeneralSettings"
+      },
+      {
+        "old": "4bd61dc79e57266c7678243d8d48f943642614a3789565b1eb626ff8f68133e7",
+        "new": "3011380a3d83cad0fe12f5c17463a2ee847a6bbdce426e53ad8aa776917a900d",
+        "symbol": "(*SettingsHandler).RunMaintenance"
+      },
+      {
+        "old": "f54d1574a8346ed0d9ab52325bb54b32afdecaa544ad40260104d8ee18578238",
+        "new": "3af231ee81105154ed4e79238408976cef5eb2a48775cb4e3e9fc4f0fd92cd50",
+        "symbol": "(*SettingsHandler).UpdateUser"
+      },
+      {
+        "old": "2cf0c336f0bf4268c2ccf235bea6659e01b0bd962fa13cdefbb67e65f5d766b4",
+        "new": "2733028ac7b8ebee62773a17ed2912cddf94e40aab49c0e15336daf9742c6448",
+        "symbol": "(*SettingsHandler).ResetUserPassword"
+      },
+      {
+        "old": "49b686062c65bf2abb3846c83d86d2477e1c0c7584e9f9c34de4a8b0090fa6d2",
+        "new": "6edb11011f3171352fa6b6d6d7019f82a71f02ba79ef0081a80688d8ccd98584",
+        "symbol": "(*SettingsHandler).Session"
+      }
+    ]
+  },
+  "model_ipc_files": {
+    "internal/ipc/client.go": "8b191397b6e109d05f56da48aa61dc7fed20d015901bee6cacab5e16a7f980bb",
+    "internal/model/firewall_runtime.go": "225f18c8c128a3dab03a18c12ae905c74ff923a9b00643e8347feaa0f56f28fd",
+    "internal/model/mode_test.go": "db87600bc7682fdba19ab5efb96ddad92d5e540a82dd10b7d6353582154fae29",
+    "internal/model/suricata.go": "aa7ef1f832ae74c0022c6e56c1d64c88686c4b917c10616f2578521ed8835058",
+    "internal/model/network.go": "70424db34359daa52741335b8a1d0ca1c9b167d0a1f5940d4299389432747758"
+  }
+}

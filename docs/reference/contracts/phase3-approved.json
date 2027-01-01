@@ -1,0 +1,71 @@
+{
+  "revision": "Connections quick-block + IDS/IPS integrity phase 3",
+  "purpose": "Approve Phase 2 preservation plus the deliberate Phase 3 strict DNS blocklist IPC adapter, cache-only local policy reapply, and Suricata capture/ruleset health extensions.",
+  "sql": {
+    "count": 170,
+    "sha256": "0b239b93f12615ec167d47e654d1a3663f0f720b220dd3c785c12044a8a94d62"
+  },
+  "frontend_files": {
+    "webui/src/features/connections/ConnectionsView.vue": "dd73dfea92fefe7086cb496eb35c66d7a22911e05c00d21f7acf8a2d9bd2975f",
+    "webui/src/features/connections/connections.utils.ts": "4dc2d7fe1c48c49881df38d54bb31fec73c49f2572608f1ab7229ee0763a9ba2",
+    "webui/src/features/connections/types.ts": "51d9b575ffd591253ee3201686fa3280323681004db48fa15a30fce1f0c8757d",
+    "webui/src/features/connections/useConnections.ts": "7bdaf581ae2fb1fae58f7f2ba2557a16a7c4b80cb070a9974db00889ce14ac96",
+    "webui/src/features/settings/useSettings.ts": "c25ee6a616e142987148cf5fddbbab4b297d1192cecbd9b0926099a16bd8049f",
+    "webui/src/features/connections/connections.api.ts": "9387f10f17d7ae32c75e214b6388b9a532388a89708c4203f01028e2ac1a563f"
+  },
+  "declaration_replacements": {
+    "internal/store/sqlite": [
+      {
+        "old": "325a52b66cc01eff4494b2f9e4e7d747ecc483666b9270d125d3669efbc8dce7",
+        "new": "2c8e1ff103a7212126398fd7ca970808e4b9ebcebea398ca0c73a1c890b04175",
+        "symbol": "connectionAggregationWhere"
+      },
+      {
+        "old": "10a4dc9e3d40f9e28cdd475f93aeaa74558bf7b106eb01635245a806e858477d",
+        "new": "2e3396249b4ccbc39295c6517d23db4a8a796d9c3600ed34f434b08b8d6d9267",
+        "symbol": "(*DB).AggregateTopConnections"
+      },
+      {
+        "old": "4628358f3795f50baa7f649536436b76d8b2a347024979a274b410f2c25232f3",
+        "new": "004dffe4abc2a102df69ae7d752fb618aca2f2af01c3497d7a6c43f1a894d7bc",
+        "symbol": "(*DB).InsertConnectionLog"
+      },
+      {
+        "old": "0697846314749216cdaf73551a9efaaf7e275d941adac220ecb793480d4b3d23",
+        "new": "af42e29f69fc734e08699103bc232207ff7f68bdc6b0f58a12fc664309f448a0",
+        "symbol": "(*DB).ListConnectionLogs"
+      },
+      {
+        "old": "2c8e1ff103a7212126398fd7ca970808e4b9ebcebea398ca0c73a1c890b04175",
+        "new": "160cdec351dd41a4ce5f88364c478f115192d50b25409708c9b972b8ca729c15",
+        "symbol": "connectionAggregationWhere"
+      },
+      {
+        "old": "62ed7f310f1ae90dce1fb8c392568cb1dc8ae65716d10603604bc568f314264a",
+        "new": "770558b2bd1cf436c960a9f3024d63b56e45f1eea13692584df0bb35ebd6eede",
+        "symbol": "(*DB).migrate"
+      }
+    ],
+    "cmd/netdaemon": [
+      {
+        "old": "39d5fdaab43eacc61f6c7b8996aea5fb27b69ae3ea77375fcc31bd81cc89b1e4",
+        "new": "98e82a04734f693d2e904d66f0d21f7d70e8bc48cdd976c678fd8eac23c98fe2",
+        "symbol": "(*Dispatcher).Handle"
+      },
+      {
+        "old": "f99820b76d11df6da55cf2053c1a8e9dcae165f70c6906fdaaa6b2bc730427c6",
+        "new": "e2de4c24668c9d32fbb9e553f67e1a04c80860f670d04cee1bd42c6ba80982c8",
+        "symbol": "blocklistUpdatePayload"
+      },
+      {
+        "old": "2b7d7ed77866545b898d8688133a5fe8a13822fc42ce063851f57ce8a0db06b4",
+        "new": "00000eefda70962334fd25fa58b0dd66c6f01419bc96d5d77f992fea4bb574a9",
+        "symbol": "(*Dispatcher).getSuricataRuntime"
+      }
+    ]
+  },
+  "model_ipc_files": {
+    "internal/ipc/client.go": "8b191397b6e109d05f56da48aa61dc7fed20d015901bee6cacab5e16a7f980bb",
+    "internal/model/suricata.go": "aa7ef1f832ae74c0022c6e56c1d64c88686c4b917c10616f2578521ed8835058"
+  }
+}

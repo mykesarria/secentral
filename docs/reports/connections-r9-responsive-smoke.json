@@ -1,0 +1,95 @@
+{
+  "1440x900": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "document": [
+      1440,
+      1440
+    ],
+    "globalHorizontalOverflow": false,
+    "page": {
+      "clientWidth": 1366,
+      "scrollWidth": 1366,
+      "clientHeight": 850,
+      "scrollHeight": 2023,
+      "overflowY": "auto"
+    },
+    "table": {
+      "clientWidth": 1316,
+      "scrollWidth": 1320,
+      "maxHeight": "none",
+      "horizontal": true
+    },
+    "card": {
+      "width": 1318
+    },
+    "filters": {},
+    "analytics": {
+      "columns": "322px 322px 322px 322px"
+    }
+  },
+  "1024x700": {
+    "viewport": [
+      1024,
+      700
+    ],
+    "document": [
+      1024,
+      1024
+    ],
+    "globalHorizontalOverflow": false,
+    "page": {
+      "clientWidth": 950,
+      "scrollWidth": 950,
+      "clientHeight": 650,
+      "scrollHeight": 2358,
+      "overflowY": "auto"
+    },
+    "table": {
+      "clientWidth": 900,
+      "scrollWidth": 1320,
+      "maxHeight": "none",
+      "horizontal": true
+    },
+    "card": {
+      "width": 902
+    },
+    "filters": {},
+    "analytics": {
+      "columns": "446px 446px"
+    }
+  },
+  "640x760": {
+    "viewport": [
+      640,
+      760
+    ],
+    "document": [
+      640,
+      640
+    ],
+    "globalHorizontalOverflow": false,
+    "page": {
+      "clientWidth": 566,
+      "scrollWidth": 566,
+      "clientHeight": 710,
+      "scrollHeight": 3383,
+      "overflowY": "auto"
+    },
+    "table": {
+      "clientWidth": 534,
+      "scrollWidth": 1320,
+      "maxHeight": "none",
+      "horizontal": true
+    },
+    "card": {
+      "width": 536
+    },
+    "filters": {},
+    "analytics": {
+      "columns": "536px"
+    }
+  }
+}

@@ -1,0 +1,281 @@
+.bl-card {
+  background: var(--bg3);
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-md);
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.bl-name { font-size: 12.5px; font-weight: 500; color: var(--text0); }
+.bl-sub  { font-size: 10.5px; color: var(--text3); margin-top: 2px; font-family: var(--font-mono); }
+.bl-right{ display: flex; gap: 8px; align-items: center; }
+
+/* Legacy parity contract: visible switches use UiSwitch, so this selector is inert. */
+.toggle {
+  width: 30px; height: 17px;
+  border-radius: 9px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s;
+  flex-shrink: 0;
+  outline: none;
+}
+.toggle.on  { background: rgba(34,197,94,0.35); }
+.toggle.off { background: rgba(255,255,255,0.08); }
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: white;
+  transition: left 0.2s;
+}
+.toggle.on::after  { left: 15px; }
+.toggle.off::after { left: 2px; }
+
+.blocklists-panel {
+  display: block;
+}
+
+.blocklists-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  border-radius: var(--radius-md);
+  background: rgba(59, 130, 246, 0.045);
+}
+
+.blocklists-intro h2 {
+  margin: 0;
+  color: var(--text0);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.blocklists-intro p {
+  max-width: 760px;
+  margin: 4px 0 0;
+  color: var(--text3);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.blocklists-stats {
+  margin-bottom: 12px;
+}
+
+.blocklists-compact-stat {
+  font-size: 12px;
+}
+
+.blocklists-toolbar {
+  flex-wrap: wrap;
+}
+
+.blocklists-toolbar .toolbar-search {
+  min-width: 220px;
+  margin-left: auto;
+}
+
+.blocklists-copy {
+  min-width: 0;
+}
+
+.blocklists-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.blocklists-source-badge {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--blue4);
+  font-size: 8px;
+}
+
+.blocklists-status-active {
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--green3);
+  font-size: 8px;
+}
+
+.blocklists-status-disabled {
+  background: var(--bg2);
+  color: var(--text3);
+  font-size: 8px;
+}
+
+.blocklists-description {
+  margin-top: 3px;
+  color: var(--text2);
+  font-size: 10.5px;
+}
+
+.blocklists-action {
+  width: 132px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.blocklists-remove {
+  width: 32px;
+  height: 30px;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+/* Keep every switch in the same visual column. The third grid track remains
+   reserved when a predefined list has no remove button. */
+.blocklists-panel .bl-right {
+  display: grid;
+  grid-template-columns: 34px 132px 32px;
+  width: 214px;
+  flex: 0 0 214px;
+  justify-content: end;
+}
+
+.blocklists-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 9px 11px;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  border-radius: var(--radius-md);
+  background: rgba(239, 68, 68, 0.07);
+  color: var(--red3);
+  font-size: 11.5px;
+}
+
+.blocklists-modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(2, 6, 14, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.blocklists-modal {
+  width: min(500px, 100%);
+  padding: 18px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-md);
+  background: var(--bg2);
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(59, 130, 246, 0.05);
+}
+
+.blocklists-modal-title {
+  color: var(--text0);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.blocklists-modal-description {
+  margin: 7px 0 15px;
+  color: var(--text3);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.blocklists-form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.blocklists-form-group {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 11px;
+}
+
+.blocklists-form-group label {
+  color: var(--text3);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.blocklists-form-group input {
+  width: 100%;
+}
+
+.blocklists-form-error {
+  padding: 8px 10px;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: var(--radius-sm);
+  background: rgba(239, 68, 68, 0.07);
+  color: var(--red3);
+  font-size: 11px;
+}
+
+.blocklists-format-note {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 5px 12px;
+  padding: 9px 10px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-sm);
+  background: var(--bg3);
+  font-size: 10.5px;
+}
+
+.blocklists-format-note span {
+  color: var(--text3);
+}
+
+.blocklists-format-note strong {
+  color: var(--text1);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.blocklists-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (max-width: 720px) {
+  .bl-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .blocklists-panel .bl-right {
+    align-self: flex-end;
+  }
+
+  .blocklists-intro {
+    align-items: flex-start;
+  }
+
+  .blocklists-toolbar .toolbar-search {
+    flex: 1 1 100%;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .blocklists-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

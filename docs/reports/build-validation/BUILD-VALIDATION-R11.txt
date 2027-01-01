@@ -1,0 +1,33 @@
+SECENTRAL R11 — canonical managed-service routes and resilient APT updates
+Date: 2026-08-05
+Base: R10 DNS correlation
+
+Implemented:
+- one HTTP action route: POST /api/system/services/{id}/{action}
+- DNS, IDS/IPS and Settings share the same frontend client
+- Manager coordinator delegates Unbound, Suricata and DHCP to specialized controllers
+- generic Net-Daemon service control rejects those specialized services
+- restart-all reconciles optional services before deferred core restart
+- APT refresh failures fall back to existing indexes with warning/stale metadata
+- actionable bounded update errors and longer IPC timeout
+- explicit APT executable allowlist and systemd writable paths
+- installer Go detection uses GOTOOLCHAIN=local to prevent false positives
+
+Local validation passed:
+- settings/system route and RBAC integrity
+- backend/frontend method-path contract parity
+- IPC dispatcher parity
+- Connections invariants
+- frontend legacy/native parity
+- local-only browser runtime
+- theme and async chunk checks
+- shell syntax and installer Go tests
+- JavaScript syntax for all embedded assets
+
+Required on the Debian 13 VM:
+- go test ./... as root with the exact Go 1.25+ binary
+- scripts/verify.sh
+- clean build of Manager and Net-Daemon
+- real systemd/Unbound/Suricata/DHCP tests
+- POST /api/system/updates/check with APT online and unavailable
+- reboot regression

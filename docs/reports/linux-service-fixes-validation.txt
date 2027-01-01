@@ -1,0 +1,59 @@
+SECENTRAL Linux service fixes - validation record
+Generated: 2026-07-24
+
+SOURCE BASIS
+- Ubuntu/Linux Mint failure log supplied by the project owner.
+- Connections CSV supplied by the project owner: 629 rows; all 629 rows had
+  BytesUp=0 and BytesDn=0, confirming that conntrack accounting was unavailable
+  for the captured flows.
+
+FIXES INCLUDED
+PASS  Firewall boot sync sends typed []FirewallRule, not double-encoded JSON.
+PASS  Firewall seeding is transactional and includes detected SSH ports.
+PASS  Unsupported chains and rule compiler errors fail the whole apply request.
+PASS  nftables boot unit is ordered before the Net-Daemon runtime policy.
+PASS  conntrack package and kmod are installed.
+PASS  nf_conntrack_acct is persisted and enabled at daemon startup.
+PASS  API reports accounting_enabled and UI warns when unavailable.
+PASS  Unbound host listener is 127.0.0.1, not 0.0.0.0.
+PASS  systemd-resolved is retained and routed through Unbound on activation.
+PASS  Debian fallback resolver ownership and rollback are implemented.
+PASS  DNSSEC root anchor is created before unbound-checkconf and repaired at
+      runtime when a package cleanup removes it.
+PASS  Empty managed RPZ zone and its top-level Unbound fragment exist before
+      helpers/validation/start and are recreated when missing.
+PASS  Obsolete local-zone blocklist include is removed during installation.
+PASS  Unbound remote-control keys are required during installation and repaired
+      at runtime only when missing.
+PASS  dnstap group, systemd drop-in, socket ownership, and AppArmor local rule
+      are installed.
+PASS  Unbound complete configuration is checked before startup/reload.
+PASS  DNS takeover occurs only after Unbound readiness and is rolled back on
+      failure.
+PASS  Manager health check retries startup instead of testing once too early.
+PASS  Installer fails on package/config/runtime validation errors.
+PASS  Random first-admin password is passed to the database seed.
+PASS  secentral-doctor read-only diagnostic command is installed.
+
+EXECUTED IN THIS ENVIRONMENT
+PASS  bash -n installer/install.sh
+PASS  bash -n scripts/verify.sh
+PASS  bash -n scripts/doctor.sh
+PASS  gofmt check for cmd/ and internal/
+PASS  dashboard inline JavaScript: node --check
+PASS  systemd unit syntax using temporary non-installation ExecStart targets
+PASS  isolated internal/unboundconfig tests with race detector
+PASS  isolated internal/ipc tests with race detector and local UUID stub
+PASS  patch whitespace validation
+PASS  CSV regression analysis
+
+NOT EXECUTED IN THIS ENVIRONMENT
+BLOCKED Full go test -race ./...
+BLOCKED Full go vet ./...
+BLOCKED Full make build
+BLOCKED Real systemd/Unbound/nftables/conntrack integration
+
+Reason: the execution container has Go 1.23.2 and blocks external DNS/module
+fetches. The installer and scripts require Go 1.25+ and run the complete test
+suite before producing binaries. This package must not be described as a fully
+integrated release until scripts/verify.sh and the clean-VM installation pass.

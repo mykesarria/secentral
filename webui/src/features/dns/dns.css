@@ -1,0 +1,1177 @@
+/* Shared legacy rules used by the promoted DNS view. */
+.bl-card {
+  background: var(--bg3);
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-md);
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.bl-name { font-size: 12.5px; font-weight: 500; color: var(--text0); }
+.bl-sub  { font-size: 10.5px; color: var(--text3); margin-top: 2px; font-family: var(--font-mono); }
+.bl-right{ display: flex; gap: 8px; align-items: center; }
+
+.dns-section-tabs {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: min(100%, 620px);
+  max-width: 100%;
+  gap: 3px;
+  margin: 0 0 14px 0 !important;
+  padding: 4px;
+  overflow-x: auto;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-md);
+  background: rgba(8, 12, 21, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.014), var(--shadow-surface);
+}
+
+.dns-section-tabs .tab {
+  flex: 1 0 150px;
+  box-sizing: border-box;
+  min-width: 115px;
+  height: 32px;
+  padding: 0 14px !important;
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--text3) !important;
+  font: 500 11px var(--font-ui) !important;
+  white-space: nowrap;
+  transition:
+    color var(--motion-fast, 110ms) var(--ease-fluent),
+    border-color var(--motion-fast, 110ms) var(--ease-fluent),
+    background var(--motion-fast, 110ms) var(--ease-fluent),
+    box-shadow var(--motion-fast, 110ms) var(--ease-fluent);
+}
+
+.dns-section-tabs .tab:hover {
+  color: var(--text1) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+}
+
+.dns-section-tabs .tab.active {
+  border-color: rgba(147, 197, 253, 0.13) !important;
+  background:
+    radial-gradient(130px 90px at 108% 118%, rgba(96, 165, 250, 0.09), transparent 68%),
+    linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(99, 102, 241, 0.055)),
+    rgba(255, 255, 255, 0.03) !important;
+  color: #93c5fd !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02) !important;
+}
+
+.dns-actionbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 64px;
+  padding: 11px 16px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(260px 170px at 110% 118%, rgba(96, 165, 250, 0.08), transparent 60%),
+    radial-gradient(300px 200px at 94% 114%, rgba(167, 139, 250, 0.06), transparent 66%),
+    linear-gradient(135deg, rgba(59, 130, 246, 0.04), var(--bg2) 38%, rgba(15, 22, 35, 0.96));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.016), var(--shadow-control);
+}
+
+.dns-actionbar::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  content: "";
+  background: var(--blue4);
+  opacity: 0.7;
+}
+
+.dns-service-summary {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 11px;
+}
+
+.dns-service-summary div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dns-service-summary strong {
+  color: var(--text0);
+  font-size: 13px;
+}
+
+.dns-service-summary > div > span {
+  overflow: hidden;
+  color: var(--text2);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dns-version {
+  color: var(--text2);
+  font: 500 10.5px var(--font-mono);
+}
+
+.dns-action-buttons {
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.dns-live-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--text4);
+  box-shadow: 0 0 0 4px rgba(148, 163, 184, 0.08);
+}
+
+.dns-live-dot.active {
+  background: var(--green3);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.12), 0 0 9px rgba(34, 197, 94, 0.28);
+}
+
+.dns-live-dot.failed {
+  background: var(--red3);
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12), 0 0 9px rgba(239, 68, 68, 0.28);
+}
+
+.dns-status-badge {
+  font-size: 11px;
+}
+
+.dns-status-active {
+  background: var(--green3);
+  color: #fff;
+}
+
+.dns-status-inactive {
+  background: var(--bg3);
+  color: var(--text2);
+}
+
+.dns-status-masked {
+  background: var(--amber3);
+  color: var(--bg0);
+}
+
+.dns-status-failed {
+  background: var(--red3);
+  color: #fff;
+}
+
+.dns-status-unknown {
+  background: var(--bg3);
+  color: var(--text3);
+}
+
+.dns-small-button {
+  font-size: 11px;
+}
+
+.dns-service-note {
+  color: var(--text3);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.dns-inline-error,
+.dns-inline-warning,
+.dns-form-error,
+.dns-table-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  border-radius: var(--radius-sm);
+  background: rgba(239, 68, 68, 0.07);
+  color: var(--red3);
+  font-size: 11px;
+}
+
+.dns-inline-warning {
+  border-color: rgba(245, 158, 11, .28);
+  background: rgba(245, 158, 11, .07);
+  color: var(--amber3);
+}
+
+.dns-service-note + .dns-inline-error {
+  margin-top: 9px;
+}
+
+.dns-overview-grid {
+  align-items: start;
+}
+
+.dns-section-title {
+  margin-bottom: 8px;
+  color: var(--text0);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.dns-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.dns-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dns-info-label {
+  flex-shrink: 0;
+  color: var(--text3);
+}
+
+.dns-config-path {
+  overflow-wrap: anywhere;
+  color: var(--text2);
+  font-size: 11px;
+  text-align: right;
+}
+
+.dns-info-value {
+  color: var(--text1);
+}
+
+.dns-cache-hit-value {
+  color: var(--green3);
+}
+
+.dns-divider {
+  height: 1px;
+  background: var(--border1);
+}
+
+.dns-info-note {
+  color: var(--text3);
+  font-size: 11px;
+}
+
+.dns-cache-note {
+  padding: 9px 12px;
+  border-top: 1px solid var(--border0);
+  color: var(--text3);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.dns-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.dns-cache-table {
+  min-width: 360px;
+}
+
+.dns-event-table {
+  min-width: 860px;
+}
+
+.dns-event-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border0);
+}
+
+.dns-event-search {
+  width: min(260px, 100%);
+  min-width: 150px;
+}
+
+.dns-event-filters {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dns-event-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text3);
+  font: inherit;
+  font-size: 9.5px;
+  cursor: pointer;
+}
+
+.dns-event-filter:hover {
+  color: var(--text1);
+  background: rgba(59, 130, 246, 0.06);
+}
+
+.dns-event-filter.active {
+  border-color: rgba(59, 130, 246, 0.22);
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--blue4);
+}
+
+.dns-event-filter strong {
+  min-width: 2ch;
+  color: inherit;
+  font-size: 9px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.dns-event-time,
+.dns-event-client {
+  color: var(--text2);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.dns-domain-cell {
+  color: var(--text1);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.dns-cache-type {
+  background: var(--bg3);
+  color: var(--text2);
+}
+
+.dns-event-decision {
+  white-space: nowrap;
+}
+
+.dns-event-actions {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dns-event-action {
+  padding: 5px 8px;
+  font-size: 9.5px;
+}
+
+.dns-event-no-action {
+  color: var(--text3);
+}
+
+.dns-event-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border0);
+}
+
+.dns-event-page-summary {
+  color: var(--text3);
+  font-size: 9.5px;
+  white-space: nowrap;
+}
+
+.dns-event-page-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dns-event-page-size {
+  width: 116px;
+  margin-right: 3px;
+}
+
+.dns-event-page-button {
+  width: 27px;
+  min-width: 27px;
+  height: 27px;
+  padding: 0;
+  font-size: 13px;
+}
+
+.dns-event-page-number {
+  min-width: 45px;
+  color: var(--text2);
+  font-size: 9.5px;
+  text-align: center;
+}
+
+.dns-event-blocked {
+  border: 1px solid color-mix(in srgb, var(--red3) 30%, transparent);
+  background: color-mix(in srgb, var(--red3) 12%, transparent);
+  color: var(--red3);
+}
+
+.dns-event-allowed {
+  border: 1px solid color-mix(in srgb, var(--green3) 28%, transparent);
+  background: color-mix(in srgb, var(--green3) 10%, transparent);
+  color: var(--green3);
+}
+
+.dns-telemetry-warning {
+  margin: 10px;
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--amber3) 28%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--amber3) 8%, transparent);
+  color: var(--amber3);
+  font-size: 11px;
+}
+
+.dns-empty-cell {
+  padding: 16px !important;
+  color: var(--text3);
+  text-align: center;
+}
+
+.dns-table-error {
+  margin: 10px;
+}
+
+.dns-config-card {
+  margin-bottom: 20px;
+}
+
+.dns-config-description {
+  margin-bottom: 16px;
+  color: var(--text2);
+  font-size: 12px;
+}
+
+.dns-config-group {
+  margin-bottom: 16px;
+}
+
+.dns-config-control {
+  width: 100%;
+  max-width: 400px;
+}
+
+.dns-custom-upstream {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  resize: vertical;
+}
+
+.dns-field-hint {
+  margin-top: 4px;
+  color: var(--text3);
+  font-size: 11px;
+}
+
+.dns-form-error {
+  max-width: 600px;
+  margin-bottom: 12px;
+}
+
+.dns-filter-grid {
+  align-items: start;
+}
+
+.dns-filter-description {
+  margin-bottom: 12px;
+  color: var(--text3);
+  font-size: 11px;
+}
+
+.dns-list-toolbar {
+  display: grid;
+  grid-template-columns: minmax(150px, .38fr) minmax(250px, 1fr) minmax(190px, .45fr) auto;
+  margin-bottom: 16px;
+}
+
+.dns-list-name,
+.dns-list-url,
+.dns-list-format {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+.dns-update-error {
+  margin-bottom: 10px;
+}
+
+.dns-update-error > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dns-list-state {
+  color: var(--text3);
+  font-size: 12px;
+}
+
+.dns-list-state-padded {
+  padding: 8px;
+}
+
+.dns-blocklist-copy {
+  min-width: 0;
+}
+
+.dns-override-card {
+  margin-bottom: 16px;
+}
+
+.dns-override-description {
+  margin-bottom: 8px;
+  color: var(--text3);
+  font-size: 11px;
+}
+
+.dns-override-toolbar {
+  flex-wrap: nowrap;
+}
+
+.dns-override-toolbar .toolbar-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+}
+
+.dns-add-override {
+  min-width: 32px;
+}
+
+.dns-override-items {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.dns-override-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border1);
+}
+
+.dns-override-item span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dns-remove-override {
+  flex-shrink: 0;
+  padding: 0;
+  color: var(--text3);
+}
+
+.dns-override-empty {
+  padding: 4px 0;
+  color: var(--text3);
+}
+
+.dns-overrides-error {
+  margin-top: 8px;
+  font-family: var(--font-ui);
+}
+
+.btn:disabled,
+.toggle:disabled,
+select:disabled,
+textarea:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.dns-settings-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dns-setting-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-sm, 6px);
+}
+
+.dns-setting-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dns-setting-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text1);
+  margin-bottom: 4px;
+}
+
+.dns-setting-desc {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text3);
+}
+
+.dns-setting-desc code {
+  background: var(--bg3);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.dns-setting-toggle {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.dns-ttl-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.dns-config-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.dns-config-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dns-config-card {
+  margin-bottom: 0;
+}
+
+.dns-config-action-card {
+  margin-top: 16px;
+}
+
+.dns-config-action-body {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.dns-config-submit-wrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 1024px) {
+  .dns-config-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dns-config-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.dns-toast.info {
+  border-color: rgba(59, 130, 246, 0.4);
+  color: var(--blue4);
+}
+
+@media (max-width: 900px){
+  .dns-stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dns-stats-strip .stat-cell:nth-child(3n) {
+    border-right: 0;
+  }
+
+  .dns-stats-strip .stat-cell:nth-child(-n + 3) {
+    border-bottom: 1px solid var(--border0);
+  }
+}
+
+@media (max-width: 760px){
+  .dns-list-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .dns-list-toolbar .btn {
+    justify-self: start;
+  }
+
+  .dns-service-header,
+  .dns-filter-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dns-service-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .dns-event-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dns-event-search {
+    width: 100%;
+  }
+
+  .dns-event-filters {
+    overflow-x: auto;
+  }
+
+  .dns-event-pagination {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dns-event-page-controls {
+    justify-content: space-between;
+  }
+
+  .dns-info-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .dns-config-path {
+    text-align: left;
+  }
+
+  .bl-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bl-right {
+    justify-content: flex-end;
+    width: 100%;
+  }
+}
+
+@media (max-width: 620px){
+  .dns-stats-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dns-stats-strip .stat-cell:nth-child(3n) {
+    border-right: 1px solid var(--border0);
+  }
+
+  .dns-stats-strip .stat-cell:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .dns-stats-strip .stat-cell:nth-child(-n + 4) {
+    border-bottom: 1px solid var(--border0);
+  }
+
+  .dns-tabs {
+    overflow-x: auto;
+  }
+
+  .dns-tabs .tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .dns-service-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* ── Visual polish phase 2 ─────────────────────────────────── */
+#page-dns {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.dns-tab-pane,
+.dns-filter-grid,
+.dns-filter-grid > *,
+.dns-list-toolbar,
+.dns-override-toolbar {
+  min-width: 0;
+}
+
+.dns-list-toolbar {
+  grid-template-columns: minmax(0, .38fr) minmax(0, 1fr) minmax(190px, .45fr) auto;
+}
+
+#page-dns .dns-section-tabs,
+#page-dns .dns-actionbar,
+#page-dns .dns-stats-strip,
+#page-dns .toolbar,
+#page-dns .bl-card {
+  margin-bottom: 0 !important;
+}
+
+.dns-section-tabs,
+.dns-actionbar,
+.dns-stats-strip {
+  box-shadow: var(--shadow-surface);
+}
+
+.dns-service-summary strong {
+  letter-spacing: .002em;
+}
+
+.dns-version {
+  padding-left: 4px;
+  color: #7dd3fc;
+}
+
+.dns-live-dot {
+  border: 1px solid rgba(255,255,255,.08);
+  transition: background var(--motion-normal), box-shadow var(--motion-normal);
+}
+
+.dns-status-active,
+.dns-status-inactive,
+.dns-status-masked,
+.dns-status-failed,
+.dns-status-unknown {
+  border: 1px solid currentColor;
+  background: transparent;
+  opacity: .92;
+}
+
+.dns-status-active { color: #4ade80; }
+.dns-status-inactive,
+.dns-status-unknown { color: var(--text2); }
+.dns-status-masked { color: var(--amber4); }
+.dns-status-failed { color: #fb7185; }
+
+.dns-tab-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dns-overview-grid,
+.dns-filter-grid {
+  gap: 12px;
+}
+
+.dns-config-card,
+.dns-override-card,
+#page-dns > .card,
+.dns-tab-pane > .card {
+  overflow: hidden;
+  border-color: var(--theme-line-soft);
+  box-shadow: var(--shadow-surface);
+}
+
+.dns-config-card:hover,
+.dns-override-card:hover,
+.bl-card:hover {
+  border-color: rgba(96,165,250,.23);
+}
+
+.bl-card {
+  min-height: 58px;
+  padding: 11px 13px;
+  border-color: var(--theme-line-soft);
+  background:
+    linear-gradient(145deg, rgba(15,22,35,.9), rgba(10,15,26,.93));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.016);
+  transition: border-color var(--motion-fast), background var(--motion-fast), transform var(--motion-fast);
+}
+
+.bl-card:hover {
+  background: linear-gradient(145deg,rgba(18,27,43,.94),rgba(10,15,26,.95));
+  transform: translateY(-1px);
+}
+
+.bl-name {
+  font-weight: 600;
+}
+
+.dns-override-item,
+.dns-info-row {
+  border-color: var(--theme-line-soft);
+  transition: background var(--motion-fast);
+}
+
+.dns-override-item:hover,
+.dns-info-row:hover {
+  background: rgba(59,130,246,.025);
+}
+
+.dns-list-toolbar,
+.dns-override-toolbar,
+.dns-event-toolbar {
+  padding: 9px 11px;
+  border: 1px solid var(--theme-line-soft);
+  border-radius: var(--radius-md);
+  background: rgba(10,15,26,.76);
+}
+
+.dns-event-table thead th {
+  background: rgba(10,15,26,.96);
+}
+
+.dns-event-table tbody tr:hover td {
+  background: rgba(34,211,238,.025);
+}
+
+#page-dns :where(input[type="text"], input[type="search"], select, textarea, .ui-select-trigger, .ui-datetime-trigger) {
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-sm);
+  background:
+    radial-gradient(150px 110px at var(--light-x, 108%) var(--light-y, 118%), rgba(96, 165, 250, 0.035), transparent 68%),
+    var(--bg3-deep);
+  color: var(--text1);
+  font-size: 11px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.016);
+  transition:
+    background var(--motion-duration-fast, 110ms) var(--ease-fluent),
+    border-color var(--motion-duration-fast, 110ms) var(--ease-fluent),
+    box-shadow var(--motion-duration-fast, 110ms) var(--ease-fluent);
+}
+
+#page-dns :where(input[type="text"], input[type="search"], select, textarea, .ui-select-trigger, .ui-datetime-trigger):hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.105);
+  background:
+    radial-gradient(150px 110px at 108% 118%, rgba(96, 165, 250, 0.038), transparent 68%),
+    #131c2b;
+}
+
+#page-dns :where(input[type="text"]:focus, input[type="search"]:focus, select:focus, textarea:focus, .ui-select-trigger:focus-visible, .ui-select-trigger.is-open, .ui-datetime-trigger:focus-visible, .ui-datetime-trigger.is-open) {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  border-color: var(--border3);
+  box-shadow:
+    0 0 0 2px #0a0f1a,
+    0 0 0 4px rgba(96, 165, 250, 0.82),
+    0 0 0 7px rgba(96, 165, 250, 0.2);
+}
+
+.dns-inline-error,
+.dns-inline-warning,
+.dns-telemetry-warning,
+.dns-list-state,
+.dns-override-empty,
+.dns-empty-cell {
+  border-radius: var(--radius-md);
+}
+
+.dns-list-state,
+.dns-override-empty {
+  border: 1px dashed var(--theme-line-soft);
+  background: rgba(10,15,26,.55);
+}
+
+@media (max-width: 760px){
+  .dns-actionbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dns-action-buttons {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .dns-section-tabs {
+    width: 100%;
+  }
+
+  .dns-list-toolbar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Identidade visual canônica · DNS modern-dark ────────── */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

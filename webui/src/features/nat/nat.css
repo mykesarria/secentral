@@ -1,0 +1,511 @@
+/* Shared legacy rules used by the promoted NAT view. */
+.proto {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(27,27,83,0.6);
+  color: var(--blue5);
+  border: 1px solid rgba(59,130,246,0.2);
+}
+
+.toggle {
+  width: 30px; height: 17px;
+  border-radius: 9px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s;
+  flex-shrink: 0;
+  outline: none;
+}
+.toggle.on  { background: rgba(34,197,94,0.35); }
+.toggle.off { background: rgba(255,255,255,0.08); }
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: white;
+  transition: left 0.2s;
+}
+.toggle.on::after  { left: 15px; }
+.toggle.off::after { left: 2px; }
+
+/* Native NAT layout and interaction states. */
+.nat-stats-strip {
+  margin-bottom: 14px;
+}
+
+.nat-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.nat-load-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 9px 11px;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  border-radius: var(--radius-md);
+  background: rgba(239, 68, 68, 0.07);
+  color: var(--red3);
+  font-size: 11.5px;
+}
+
+.nat-loading {
+  padding: 28px 12px;
+  color: var(--text3);
+  font-size: 12px;
+  text-align: center;
+}
+
+.nat-empty {
+  padding: 60px 20px;
+  color: var(--text3);
+  text-align: center;
+}
+
+.nat-empty-icon {
+  display: block;
+  margin: 0 auto 16px;
+  opacity: 0.3;
+}
+
+.nat-empty-title {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.nat-empty-description {
+  font-size: 12px;
+}
+
+.nat-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.nat-table {
+  min-width: 760px;
+}
+
+.nat-active-heading {
+  width: 48px;
+}
+
+.nat-arrow-heading,
+.nat-arrow {
+  color: var(--text3);
+  text-align: center;
+}
+
+.nat-actions-heading,
+.nat-actions-cell {
+  text-align: right;
+}
+
+.nat-row-alt td {
+  background: rgba(255,255,255,0.02);
+}
+
+.nat-row-muted {
+  opacity: 0.5;
+}
+
+.nat-toggle-cell {
+  text-align: center;
+}
+
+.nat-rule-name {
+  color: var(--text0);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.nat-rule-interface {
+  color: var(--text3);
+  font-size: 10px;
+}
+
+.nat-port {
+  font-size: 12px;
+}
+
+.nat-address {
+  font-size: 11px;
+}
+
+.nat-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  min-width: 28px;
+  height: 28px;
+}
+.nat-icon-button svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+  display: block;
+}
+
+
+.nat-runtime-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-md);
+  background: var(--bg2);
+  color: var(--text2);
+  font-size: 11px;
+}
+
+.nat-runtime-notice strong {
+  color: var(--text0);
+  white-space: nowrap;
+}
+
+.nat-modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.nat-modal-bg.show {
+  display: flex;
+}
+
+.nat-modal {
+  width: 480px;
+  max-width: 95vw;
+  padding: 24px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-lg);
+  background: var(--bg2);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+}
+
+.nat-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: var(--text0);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.nat-modal-title svg {
+  color: var(--blue4);
+}
+
+.nat-form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.nat-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.nat-form-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text3);
+  font-size: 11px;
+}
+
+.nat-form-grid input,
+.nat-form-grid select {
+  width: 100%;
+}
+
+.nat-mono-input {
+  font-family: var(--font-mono);
+}
+
+.nat-form-hint {
+  margin-top: 4px;
+  color: var(--text3);
+  font-size: 10px;
+}
+
+.nat-form-error {
+  padding: 8px 12px;
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: 6px;
+  background: rgba(239,68,68,0.1);
+  color: var(--red3);
+  font-size: 11px;
+}
+
+.nat-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.btn:disabled,
+.toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+@media (max-width: 620px) {
+  .stats-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .stat-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--border0);
+  }
+
+  .stat-cell:last-child {
+    border-bottom: 0;
+  }
+
+  .nat-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .nat-modal {
+    padding: 20px;
+  }
+}
+
+/* ── Porte Fluent v0.4 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+/* Dom\u00ednio de cor: cyan (#22d3ee) como acento funcional NAT.         */
+#page-nat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#page-nat .nat-stats-strip,
+#page-nat .nat-toolbar,
+#page-nat .nat-load-error {
+  margin-bottom: 0;
+}
+
+/* Barra de ferramentas \u2014 superf\u00edcie permanente com acento cyan. */
+.nat-toolbar {
+  min-height: 52px;
+  padding: 9px 14px;
+  border: 1px solid var(--theme-line-soft);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(220px 140px at 88% -60%, rgba(34, 211, 238, 0.06), transparent 58%),
+    radial-gradient(300px 190px at var(--light-x, 108%) var(--light-y, 116%), var(--secentral-reveal-blue), transparent 68%),
+    linear-gradient(180deg, rgba(255,255,255,0.010), transparent 28%),
+    var(--theme-surface-1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.018);
+}
+
+/* Dot de status NAT — identidade cyan. */
+.nat-toolbar::before {
+  width: 7px;
+  height: 7px;
+  margin-right: 2px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.42);
+  content: '';
+}
+
+/* Card da tabela \u2014 superf\u00edcie permanente com borda neutra. */
+.nat-table-card {
+  overflow: hidden;
+  border-color: var(--secentral-surface-stroke);
+  box-shadow: var(--secentral-card-shadow);
+}
+
+.nat-table thead th {
+  background: rgba(9, 13, 20, 0.96);
+}
+
+.nat-table tbody tr {
+  transition: opacity var(--motion-duration-fast, 110ms) var(--ease-fluent);
+}
+
+.nat-table tbody td {
+  height: 47px;
+}
+
+/* Hover da linha: tint cyan sutil, alinhado ao dom\u00ednio da tela. */
+.nat-table tbody tr:hover td {
+  background: rgba(34, 211, 238, 0.022);
+}
+
+.nat-row-alt td {
+  background: rgba(255,255,255,0.007);
+}
+
+.nat-row-muted {
+  opacity: 0.55;
+}
+
+.nat-rule-name {
+  font-weight: 600;
+  letter-spacing: 0.002em;
+}
+
+.nat-rule-interface {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+}
+
+/* Badge de protocolo \u2014 Fluent control-fill. */
+.proto {
+  border-color: rgba(96, 165, 250, 0.20);
+  background: rgba(59, 130, 246, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.018);
+}
+
+/* Seta de redirecionamento \u2014 acento cyan. */
+.nat-arrow {
+  color: #22d3ee;
+  opacity: 0.70;
+}
+
+/* Estados de carregamento, vazio e erro. */
+.nat-load-error,
+.nat-loading,
+.nat-empty {
+  border: 1px solid var(--theme-line-soft);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(260px 190px at var(--light-x, 108%) var(--light-y, 116%), var(--secentral-reveal-blue), transparent 68%),
+    linear-gradient(180deg, rgba(255,255,255,0.010), transparent 30%),
+    var(--theme-surface-1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.018);
+}
+
+.nat-load-error {
+  border-color: rgba(239, 68, 68, 0.22);
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.nat-loading {
+  min-height: 120px;
+  display: grid;
+  place-items: center;
+}
+
+.nat-empty {
+  min-height: 250px;
+  display: grid;
+  place-content: center;
+  padding: 34px 20px;
+}
+
+.nat-empty-icon {
+  color: var(--theme-accent-soft);
+  filter: drop-shadow(0 0 10px rgba(79, 127, 255, 0.14));
+  opacity: 0.52;
+}
+
+.nat-empty-title {
+  color: var(--theme-text);
+  font-weight: 600;
+}
+
+/* Modal \u2014 superf\u00edcie Acrylic (transitória), com noise overlay. */
+.nat-modal-bg {
+  background: var(--theme-overlay);
+  backdrop-filter: blur(6px) saturate(110%);
+  -webkit-backdrop-filter: blur(6px) saturate(110%);
+}
+
+.nat-modal-bg.show {
+  animation: nat-backdrop-in var(--motion-duration-normal, 170ms) var(--ease-fluent) both;
+}
+
+.nat-modal {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.075);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.022), transparent 34%),
+    var(--acrylic-fill, rgba(12,17,29,0.72));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.026),
+    var(--elevation-8, 0 8px 20px rgba(0,0,0,0.24)),
+    0 0 34px rgba(59,130,246,0.045);
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  animation: nat-modal-in var(--motion-duration-slow, 240ms) var(--ease-fluent) both;
+}
+
+/* Noise overlay do Acrylic. */
+.nat-modal::after {
+  position: absolute;
+  inset: 0;
+  background-image: var(--noise-texture);
+  background-size: 130px 130px;
+  content: "";
+  opacity: 0.018;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.nat-modal-title {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--theme-line-soft);
+  color: var(--theme-text-strong);
+}
+
+/* Acento do \u00edcone de t\u00edtulo: cyan funcional NAT. */
+.nat-modal-title svg {
+  color: #22d3ee;
+  filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.24));
+}
+
+.nat-modal-footer {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--theme-line-soft);
+}
+
+/* Not\u00edcia de runtime \u2014 superf\u00edcie neutra Fluent. */
+.nat-runtime-notice {
+  border-color: var(--theme-line-soft);
+  background: var(--theme-surface-2);
+  color: var(--theme-text-muted);
+}
+
+.nat-runtime-notice strong {
+  color: var(--theme-text-strong);
+}
+
+@keyframes nat-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nat-modal-in { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nat-modal-bg.show,
+  .nat-modal { animation: none; }
+}
+

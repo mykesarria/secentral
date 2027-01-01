@@ -1,0 +1,1268 @@
+/* ── Settings Module — Premium Visual System ─────────────────── */
+
+.cfg-page {
+  --cfg-accent: #60a5fa;
+  --cfg-accent-soft: rgba(59,130,246,0.13);
+  --cfg-glow: 0 0 20px rgba(59,130,246,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────── */
+
+.cfg-tabs {
+  display: inline-flex !important;
+  align-self: flex-start;
+  width: max-content;
+  max-width: 100%;
+  gap: 3px;
+  margin: 0 !important;
+  padding: 4px;
+  overflow-x: auto;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-md);
+  background: var(--bg1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.015);
+}
+
+.cfg-tabs .tab {
+  min-width: 105px;
+  height: 32px;
+  padding: 0 13px !important;
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  color: var(--text3) !important;
+  font: 500 11px var(--font-ui) !important;
+  transition: color .18s, border-color .18s, background .18s, box-shadow .18s;
+}
+
+.cfg-tabs .tab:hover {
+  color: var(--text1) !important;
+  background: rgba(255,255,255,0.025) !important;
+}
+
+.cfg-tabs .tab.active {
+  border-color: rgba(59,130,246,0.28) !important;
+  background: var(--cfg-accent-soft) !important;
+  color: var(--cfg-accent) !important;
+  box-shadow: inset 0 0 0 1px rgba(59,130,246,0.035), 0 0 12px rgba(59,130,246,0.06);
+}
+
+.cfg-tab-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: cfg-fade-in .25s ease-out;
+}
+
+@keyframes cfg-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Action Bar ──────────────────────────────────────────────── */
+
+.cfg-actionbar {
+  position: relative;
+  min-height: 62px;
+  padding: 11px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(59,130,246,0.22);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 78% -80%, rgba(59,130,246,0.13), transparent 42%),
+    linear-gradient(135deg, var(--bg2), rgba(15,22,35,0.94));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.cfg-actionbar::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  content: "";
+  background: var(--cfg-accent);
+  opacity: .7;
+}
+
+.cfg-bar-info {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 11px;
+}
+
+.cfg-bar-info > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cfg-bar-info strong {
+  color: var(--text0);
+  font-size: 13px;
+}
+
+.cfg-bar-info > div > span {
+  color: var(--text2);
+  font-size: 10.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cfg-bar-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+}
+
+.cfg-version {
+  color: var(--text2);
+  font: 500 10.5px var(--font-mono);
+}
+
+/* ── Live Dot ────────────────────────────────────────────────── */
+
+.cfg-dot {
+  width: 9px; height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--text4);
+  box-shadow: 0 0 0 4px rgba(148,163,184,0.08);
+  transition: background .3s, box-shadow .3s;
+}
+
+.cfg-dot.active,
+.cfg-dot.operational {
+  background: var(--green3);
+  box-shadow: 0 0 0 4px rgba(34,197,94,0.12), 0 0 9px rgba(34,197,94,0.28);
+  animation: cfg-pulse 2s ease-in-out infinite;
+}
+
+.cfg-dot.failed,
+.cfg-dot.critical {
+  background: var(--red3);
+  box-shadow: 0 0 0 4px rgba(239,68,68,0.12), 0 0 9px rgba(239,68,68,0.22);
+}
+
+
+.cfg-dot.degraded {
+  background: var(--amber3);
+  box-shadow: 0 0 0 4px rgba(245,158,11,0.12), 0 0 9px rgba(245,158,11,0.24);
+}
+
+.cfg-dot.checking {
+  background: var(--blue4);
+  box-shadow: 0 0 0 4px rgba(96,165,250,0.12), 0 0 9px rgba(96,165,250,0.24);
+  animation: cfg-pulse-blue 1.5s ease-in-out infinite;
+}
+
+.cfg-health-label {
+  margin-left: 7px;
+  font: 600 9px var(--font-ui);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.cfg-health-label.operational { color: var(--green3); }
+.cfg-health-label.degraded { color: var(--amber3); }
+.cfg-health-label.critical { color: var(--red3); }
+.cfg-health-label.checking { color: var(--blue4); }
+.cfg-health-label.unknown { color: var(--text3); }
+
+.cfg-load-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid rgba(245,158,11,.24);
+  border-radius: var(--radius-md);
+  background: rgba(245,158,11,.07);
+  color: var(--amber3);
+  font-size: 10.5px;
+}
+.cfg-load-banner span { color: var(--text2); }
+
+@keyframes cfg-pulse-blue {
+  0%, 100% { opacity: .65; }
+  50% { opacity: 1; }
+}
+
+@keyframes cfg-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(34,197,94,0.12), 0 0 9px rgba(34,197,94,0.28); }
+  50%      { box-shadow: 0 0 0 6px rgba(34,197,94,0.18), 0 0 14px rgba(34,197,94,0.35); }
+}
+
+/* ── Stats Strip ─────────────────────────────────────────────── */
+
+.cfg-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-md);
+  background: var(--bg1);
+  overflow: hidden;
+}
+
+.cfg-stat {
+  padding: 14px 16px;
+  border-right: 1px solid var(--border0);
+  text-align: center;
+}
+
+.cfg-stat:last-child { border-right: 0; }
+
+.cfg-stat-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text3);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.cfg-stat-val {
+  color: var(--text0);
+  font: 700 18px var(--font-mono);
+}
+
+.cfg-stat-val.ok   { color: var(--green3); }
+.cfg-stat-val.warn { color: var(--amber3); }
+.cfg-stat-val.err  { color: var(--red3); }
+
+.cfg-stat-sub {
+  display: block;
+  margin-top: 4px;
+  color: var(--text3);
+  font-size: 9.5px;
+}
+
+/* ── Cards ───────────────────────────────────────────────────── */
+
+.cfg-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-md);
+  background: var(--bg1);
+  transition: border-color .2s, box-shadow .25s, transform .2s;
+}
+
+.cfg-card:hover {
+  border-color: rgba(59,130,246,0.18);
+  box-shadow: var(--cfg-glow);
+  transform: translateY(-1px);
+}
+
+.cfg-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border0);
+}
+
+.cfg-card-title {
+  color: var(--text0);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.cfg-card-body { padding: 14px; }
+
+.cfg-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border0);
+}
+
+/* ── Grid Layouts ────────────────────────────────────────────── */
+
+.cfg-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+}
+
+.cfg-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 10px;
+}
+
+.cfg-wide { grid-column: 1 / -1; }
+
+/* ── Form Fields ─────────────────────────────────────────────── */
+
+.cfg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cfg-field > label,
+.cfg-field > span:first-child {
+  color: var(--text1);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cfg-field small {
+  color: var(--text3);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.cfg-field input,
+.cfg-field textarea,
+.cfg-field select {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  outline: 0;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-sm);
+  background: var(--bg3);
+  color: var(--text1);
+  font-size: 12px;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.cfg-field textarea {
+  min-height: 100px;
+  padding: 9px 10px;
+  resize: vertical;
+  font: 11.5px/1.55 var(--font-mono);
+}
+
+.cfg-field input:focus,
+.cfg-field textarea:focus {
+  border-color: var(--blue3);
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.1);
+}
+
+.cfg-field-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.cfg-field-inline input { width: 100px; text-align: center; }
+
+/* ── Description Text ────────────────────────────────────────── */
+
+.cfg-desc {
+  margin-bottom: 12px;
+  color: var(--text2);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.cfg-desc b { color: var(--text1); }
+
+/* ── Service Cards ───────────────────────────────────────────── */
+
+.cfg-svc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 10px;
+}
+
+.cfg-svc-card {
+  position: relative;
+  padding: 13px 14px;
+  overflow: hidden;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-md);
+  background: var(--bg1);
+  opacity: .75;
+  transition: border-color .16s, background .16s, opacity .16s, box-shadow .2s, transform .2s;
+}
+
+.cfg-svc-card::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  content: "";
+  background: var(--text4);
+  opacity: .25;
+}
+
+.cfg-svc-card.active {
+  border-color: rgba(34,197,94,0.3);
+  background: linear-gradient(125deg, rgba(34,197,94,0.04), var(--bg1) 42%);
+  opacity: 1;
+}
+
+.cfg-svc-card.active::before { background: var(--green3); opacity: .85; }
+
+.cfg-svc-card.failed {
+  border-color: rgba(239,68,68,0.3);
+  background: linear-gradient(125deg, rgba(239,68,68,0.04), var(--bg1) 42%);
+  opacity: 1;
+}
+
+.cfg-svc-card.failed::before { background: var(--red3); opacity: .85; }
+
+.cfg-svc-card.activating::before {
+  background: var(--amber3);
+  opacity: .85;
+  animation: cfg-pulse-bar 1s ease-in-out infinite;
+}
+
+@keyframes cfg-pulse-bar {
+  0%, 100% { opacity: .4; }
+  50% { opacity: 1; }
+}
+
+.cfg-svc-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.cfg-svc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.cfg-svc-head strong {
+  color: var(--text0);
+  font-size: 12px;
+}
+
+.cfg-svc-head code {
+  color: var(--text3);
+  font-size: 9px;
+}
+
+.cfg-svc-desc {
+  color: var(--text2);
+  font-size: 10px;
+  line-height: 1.45;
+  margin-bottom: 10px;
+  min-height: 28px;
+}
+
+.cfg-svc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 9.5px;
+  color: var(--text3);
+}
+
+.cfg-svc-meta span { white-space: nowrap; }
+.cfg-svc-meta strong { color: var(--text1); font-weight: 500; }
+
+.cfg-svc-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border0);
+}
+
+.cfg-svc-actions .btn { font-size: 10px; padding: 4px 10px; }
+
+/* ── Users Table ─────────────────────────────────────────────── */
+
+.cfg-users-card { overflow: hidden; }
+
+.cfg-users-scroll { overflow-x: auto; }
+
+.cfg-users-table { min-width: 700px; }
+
+.cfg-users-table .users-name { color: var(--text0); font-weight: 500; }
+
+.cfg-users-table td .btn { padding: 3px 8px; font-size: 10px; }
+
+/* ── Role Cards ──────────────────────────────────────────────── */
+
+.cfg-role-card {
+  padding: 12px 14px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-sm);
+  background: var(--bg2);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.cfg-role-card:hover {
+  border-color: rgba(59,130,246,0.2);
+  box-shadow: 0 0 10px rgba(59,130,246,0.05);
+}
+
+.cfg-role-name {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.cfg-role-desc {
+  color: var(--text2);
+  font-size: 10px;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+.cfg-role-perms {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cfg-role-perms span {
+  color: var(--text3);
+  font-size: 9.5px;
+}
+
+.cfg-role-perms span::before {
+  content: "✓ ";
+  color: var(--green3);
+}
+
+/* ── Session Info ────────────────────────────────────────────── */
+
+.cfg-session {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 9px;
+}
+
+.cfg-session > div {
+  padding: 10px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-sm);
+  background: var(--bg2);
+}
+
+.cfg-session span { display: block; margin-bottom: 4px; color: var(--text3); font-size: 9px; letter-spacing: .065em; text-transform: uppercase; }
+.cfg-session strong { display: block; color: var(--text1); font-size: 11.5px; overflow-wrap: anywhere; }
+
+/* ── Maintenance ─────────────────────────────────────────────── */
+
+.cfg-maint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 10px;
+}
+
+.cfg-maint-card {
+  padding: 14px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-md);
+  background: var(--bg1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+
+.cfg-maint-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.cfg-maint-card.danger { border-color: rgba(239,68,68,0.2); }
+.cfg-maint-card.danger:hover { border-color: rgba(239,68,68,0.35); box-shadow: 0 0 12px rgba(239,68,68,0.08); }
+
+.cfg-maint-label { color: var(--text0); font-size: 12px; font-weight: 600; }
+.cfg-maint-desc { color: var(--text2); font-size: 10px; line-height: 1.45; min-height: 28px; }
+.cfg-maint-detail { color: var(--text3); font: 10px var(--font-mono); }
+
+.cfg-maint-card .btn { margin-top: auto; align-self: flex-start; }
+
+/* ── Diagnostic Terminal ─────────────────────────────────────── */
+
+.cfg-diag-card {
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-md);
+  background: var(--bg1);
+  overflow: hidden;
+}
+
+.cfg-diag-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border0);
+}
+
+.cfg-diag-header strong { color: var(--text0); font-size: 12px; flex-shrink: 0; }
+
+.cfg-diag-header input {
+  flex: 1;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-sm);
+  background: var(--bg3);
+  color: var(--text1);
+  font: 11px var(--font-mono);
+  outline: 0;
+}
+
+.cfg-diag-header input:focus {
+  border-color: var(--blue3);
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.1);
+}
+
+.cfg-diag-output {
+  min-height: 80px;
+  max-height: 200px;
+  padding: 10px 14px;
+  overflow-y: auto;
+  background: rgba(0,0,0,0.25);
+  font: 10.5px/1.6 var(--font-mono);
+  color: var(--green3);
+}
+
+.cfg-diag-output .line { white-space: pre-wrap; word-break: break-all; }
+.cfg-diag-output .empty { color: var(--text3); font-style: italic; }
+
+.cfg-diag-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border0);
+  font-size: 9.5px;
+  color: var(--text3);
+}
+
+/* ── Connectivity Checks ─────────────────────────────────────── */
+
+.cfg-conn-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 8px;
+}
+
+.cfg-conn-item {
+  padding: 12px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-sm);
+  background: var(--bg2);
+  text-align: center;
+  transition: border-color .2s;
+}
+
+.cfg-conn-item.ok { border-color: rgba(34,197,94,0.3); }
+.cfg-conn-item.fail { border-color: rgba(239,68,68,0.3); }
+
+.cfg-conn-label { display: block; color: var(--text2); font-size: 10px; margin-bottom: 6px; }
+.cfg-conn-status { font-size: 16px; font-weight: 700; }
+.cfg-conn-status.ok { color: var(--green3); }
+.cfg-conn-status.fail { color: var(--red3); }
+.cfg-conn-status.pending { color: var(--text3); }
+.cfg-conn-status.running { color: var(--amber3); animation: cfg-pulse-bar 1s ease-in-out infinite; }
+.cfg-conn-latency { display: block; margin-top: 4px; color: var(--text3); font: 9.5px var(--font-mono); }
+
+/* ── Component/Kernel List ───────────────────────────────────── */
+
+.cfg-info-list { display: flex; flex-direction: column; gap: 3px; }
+
+.cfg-info-list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border0);
+}
+
+.cfg-info-list > div:last-child { border-bottom: 0; }
+
+.cfg-info-list > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cfg-info-list strong { color: var(--text1); font-size: 11.5px; }
+.cfg-info-list span { color: var(--text2); font-size: 10.5px; }
+
+.cfg-check {
+  display: grid;
+  width: 24px; height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.cfg-check.ok { background: rgba(34,197,94,0.12); color: var(--green3); }
+.cfg-check.warn { background: rgba(245,158,11,0.12); color: var(--amber3); }
+.cfg-check.err { background: rgba(239,68,68,0.12); color: var(--red3); }
+
+.cfg-kv { display: flex; justify-content: space-between; gap: 8px; }
+.cfg-kv code { color: var(--text1); font: 10.5px var(--font-mono); text-align: right; }
+
+/* ── Backup section ──────────────────────────────────────────── */
+
+.cfg-backup-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ── About / License ─────────────────────────────────────────── */
+
+.cfg-about {
+  padding: 16px;
+  text-align: center;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(59,130,246,0.04), var(--bg1) 50%);
+}
+
+.cfg-about-logo {
+  font: 700 24px var(--font-ui);
+  color: var(--text0);
+  margin-bottom: 4px;
+  letter-spacing: .05em;
+}
+
+.cfg-about-ver { color: var(--text2); font: 11px var(--font-mono); margin-bottom: 12px; }
+.cfg-about-license { color: var(--text3); font-size: 10px; }
+
+/* ── User Modal ──────────────────────────────────────────────── */
+
+.cfg-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  animation: cfg-fade-in .15s;
+}
+
+.cfg-modal {
+  width: 440px;
+  max-width: 92vw;
+  border: 1px solid rgba(59,130,246,0.2);
+  border-radius: var(--radius-md);
+  background: var(--bg1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 20px rgba(59,130,246,0.06);
+  animation: cfg-modal-in .2s ease-out;
+}
+
+@keyframes cfg-modal-in {
+  from { opacity: 0; transform: scale(.96) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.cfg-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border0);
+}
+
+.cfg-modal-header h3 { color: var(--text0); font-size: 14px; margin: 0; }
+
+.cfg-modal-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cfg-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border0);
+}
+
+/* ── Spinner ─────────────────────────────────────────────────── */
+
+.cfg-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--blue4);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.cfg-spinner i {
+  width: 7px; height: 7px;
+  border: 1px solid rgba(96,165,250,0.35);
+  border-top-color: var(--cfg-accent);
+  border-radius: 50%;
+  animation: cfg-spin .75s linear infinite;
+}
+
+@keyframes cfg-spin { to { transform: rotate(360deg); } }
+
+/* ── Responsive ──────────────────────────────────────────────── */
+
+@media (max-width: 1100px){
+  .cfg-svc-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .cfg-maint-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .cfg-conn-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+@media (max-width: 760px){
+  .cfg-tabs { width: 100%; }
+  .cfg-tabs .tab { min-width: 90px; }
+  .cfg-actionbar { flex-direction: column; align-items: flex-start; }
+  .cfg-bar-actions { width: 100%; }
+  .cfg-bar-actions .btn { flex: 1; }
+  .cfg-grid-2, .cfg-grid-3,
+  .cfg-svc-grid, .cfg-maint-grid,
+  .cfg-conn-grid, .cfg-session { grid-template-columns: 1fr; }
+  .cfg-wide { grid-column: auto; }
+}
+
+/* ── Porte Fluent v0.4 ───────────────────────────────── */
+/* Domínio: azul brand — mesmos tokens canônicos do dashboard.    */
+#page-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cfg-tabs,
+.cfg-actionbar,
+.cfg-stats,
+.cfg-card,
+.cfg-svc-card,
+.cfg-maint-card,
+.cfg-diag-card,
+.cfg-session {
+  box-shadow: var(--secentral-card-shadow);
+}
+
+.cfg-tabs .tab,
+.cfg-tab-pane {
+  animation-duration: var(--motion-slow);
+  animation-timing-function: var(--ease-standard);
+}
+
+.cfg-actionbar {
+  min-height: 64px;
+  border-color: rgba(34,211,238,.18);
+}
+
+.cfg-actionbar::before {
+  background: linear-gradient(180deg,#22d3ee,#3b82f6);
+}
+
+.cfg-version {
+  padding-left: 4px;
+  color: #7dd3fc;
+}
+
+.cfg-dot {
+  border: 1px solid rgba(255,255,255,.08);
+  transition: background var(--motion-normal), box-shadow var(--motion-normal);
+}
+
+.cfg-dot.active,
+.cfg-dot.ok {
+  animation: none !important;
+}
+
+.cfg-stats {
+  overflow: hidden;
+  border-color: var(--theme-line-soft);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg,rgba(13,20,33,.94),rgba(9,14,24,.96));
+}
+
+.cfg-stat {
+  min-height: 70px;
+  border-color: var(--theme-line-soft);
+  background: transparent;
+}
+
+.cfg-stat-val {
+  letter-spacing: -.01em;
+}
+
+.cfg-card,
+.cfg-svc-card,
+.cfg-maint-card,
+.cfg-diag-card,
+.cfg-session {
+  --light-x: 108%;
+  --light-y: 116%;
+  border-color: var(--secentral-surface-stroke);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(260px 190px at var(--light-x) var(--light-y), var(--secentral-reveal-blue), transparent 68%),
+    radial-gradient(300px 220px at calc(var(--light-x) - 10%) calc(var(--light-y) - 9%), var(--secentral-reveal-violet), transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,0.010), transparent 30%),
+    var(--theme-surface-1);
+}
+
+.cfg-card-header,
+.cfg-svc-head,
+.cfg-diag-header {
+  border-color: var(--theme-line-soft);
+  background: linear-gradient(180deg,rgba(255,255,255,.012),transparent);
+}
+
+.cfg-card-title,
+.cfg-svc-head strong,
+.cfg-maint-label,
+.cfg-diag-header strong {
+  color: var(--text0);
+  font-weight: 600;
+}
+
+.cfg-svc-card,
+.cfg-maint-card,
+.cfg-role-card,
+.cfg-conn-item {
+  transition: border-color var(--motion-fast), background var(--motion-fast), box-shadow var(--motion-fast), transform var(--motion-fast);
+}
+
+.cfg-svc-card:hover,
+.cfg-maint-card:hover,
+.cfg-role-card:hover,
+.cfg-conn-item:hover {
+  border-color: rgba(96,165,250,.23);
+  background: linear-gradient(145deg,rgba(18,27,43,.95),rgba(10,15,26,.96));
+  transform: translateY(-1px);
+}
+
+.cfg-svc-card.active {
+  border-color: rgba(62, 196, 135, 0.22);
+  box-shadow: var(--secentral-card-shadow), inset 2px 0 0 rgba(62, 196, 135, 0.52);
+}
+
+.cfg-svc-card.failed {
+  border-color: rgba(237, 107, 125, 0.22);
+  box-shadow: var(--secentral-card-shadow), inset 2px 0 0 rgba(237, 107, 125, 0.52);
+}
+
+.cfg-maint-card.danger {
+  border-color: rgba(239,68,68,.18);
+  background: linear-gradient(145deg,rgba(35,17,25,.72),rgba(10,15,26,.95));
+}
+
+.cfg-field input,
+.cfg-field textarea {
+  width: 100%;
+}
+
+.cfg-kv,
+.cfg-info-list > div,
+.cfg-session > div {
+  border-color: var(--theme-line-soft);
+}
+
+.cfg-diag-output {
+  border-color: var(--theme-line-soft);
+  border-radius: var(--radius-md);
+  background: rgba(3,7,14,.72);
+  box-shadow: inset 0 2px 8px rgba(0,0,0,.22);
+}
+
+.cfg-load-banner,
+.cfg-password-required {
+  border-radius: var(--radius-md);
+}
+
+/* Modal Acrylic — padrão unificado com NAT, FW e Network. */
+.cfg-modal-backdrop {
+  background: var(--theme-overlay);
+  backdrop-filter: blur(6px) saturate(110%);
+  -webkit-backdrop-filter: blur(6px) saturate(110%);
+  animation: cfg-backdrop-in var(--motion-duration-normal, 170ms) var(--ease-fluent) both;
+}
+
+.cfg-modal {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.075);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.022), transparent 34%),
+    var(--acrylic-fill, rgba(12,17,29,0.72));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.026),
+    var(--elevation-8, 0 8px 20px rgba(0,0,0,0.24));
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  animation: cfg-modal-in var(--motion-duration-slow, 240ms) var(--ease-fluent) both;
+}
+
+.cfg-modal::after {
+  position: absolute;
+  inset: 0;
+  background-image: var(--noise-texture);
+  background-size: 130px 130px;
+  content: "";
+  opacity: 0.018;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.cfg-modal-header,
+.cfg-modal-footer {
+  border-color: var(--theme-line-soft);
+}
+
+@keyframes cfg-backdrop-in { from { opacity:0; } to { opacity:1; } }
+@keyframes cfg-modal-in { from { opacity:0; transform:translateY(8px) scale(.99); } to { opacity:1; transform:none; } }
+
+@media (prefers-reduced-motion: reduce){
+  .cfg-tab-pane,
+  .cfg-modal-backdrop,
+  .cfg-modal { animation: none; }
+}
+
+/* Phase 5: canonical Host/WAN/LAN assignment summary. Keep this compact and
+   read-only; role mutation remains owned by the dedicated Rede controller. */
+.cfg-interface-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface2);
+}
+.cfg-interface-summary span { display: inline-flex; align-items: center; gap: 7px; }
+.cfg-interface-summary code { color: var(--text); }
+.cfg-interface-summary small { color: var(--muted); }
+.cfg-interface-summary.is-warn { border-color: var(--amber3); }
+.cfg-inline-warning { margin: 8px 0 0; color: var(--amber3); font-size: 12px; line-height: 1.45; }
+.cfg-network-link { margin-top: 8px; }
+.cfg-interface-summary .cfg-sync-ok { color: var(--green3); }
+
+/* ── Identidade visual canônica · Config modern-dark ─────────
+ * O HTML de identidade é a fonte desta camada. O escopo real da view é
+ * #page-system; nenhuma estrutura, dado ou comportamento é alterado aqui. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Ritmo operacional: separa barra, aviso, métricas e conteúdo com a mesma
+ * cadência aplicada à tela IDS/IPS, sem alterar a estrutura da view. */
+
+
+
+
+
+
+/* Temporary credential helper for new accounts. */
+.cfg-password-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cfg-password-actions .btn {
+  min-height: 28px;
+  padding: 4px 9px;
+  font-size: 10px;
+}

@@ -1,0 +1,15 @@
+{
+  "page2": {
+    "rows": 50,
+    "summary": "Página 2 de 3",
+    "count": "página 2 de 3 · mostrando 51–100 de 123 conexões",
+    "firstDomain": "host-51.example.test"
+  },
+  "lastPage": {
+    "rows": 23,
+    "summary": "Página 3 de 3",
+    "count": "página 3 de 3 · mostrando 101–123 de 123 conexões",
+    "firstDomain": "host-101.example.test",
+    "lastDomain": "host-123.example.test"
+  }
+}

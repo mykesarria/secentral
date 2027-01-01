@@ -1,0 +1,11 @@
+{
+  "revision": "R12.5",
+  "purpose": "Approved R12.3 host-identity frontend changes plus the R12.5 Config save concurrency guard; all other active frontend files remain pinned to the R11 preservation snapshot.",
+  "files": {
+    "webui/src/features/connections/ConnectionsView.vue": "9662c3e11e7401c95bd8aa5b0aef10830bdc64782a6f5364f2fbe76398de9d3d",
+    "webui/src/features/connections/connections.utils.ts": "4dc2d7fe1c48c49881df38d54bb31fec73c49f2572608f1ab7229ee0763a9ba2",
+    "webui/src/features/connections/types.ts": "51d9b575ffd591253ee3201686fa3280323681004db48fa15a30fce1f0c8757d",
+    "webui/src/features/connections/useConnections.ts": "bc25de877e4f1d2fde02d172436d0e6e206c07476144b554e5616c9ea51af66f",
+    "webui/src/features/settings/useSettings.ts": "c25ee6a616e142987148cf5fddbbab4b297d1192cecbd9b0926099a16bd8049f"
+  }
+}

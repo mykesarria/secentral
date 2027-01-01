@@ -1,0 +1,50 @@
+SECENTRAL DNSTAP / CONNECTIONS VALIDATION REPORT
+Date: 2026-07-23
+
+AVAILABLE ENVIRONMENT
+- Go: 1.23.2
+- Required by project: 1.25.0 or newer
+- Node.js: 22.16.0
+- Unbound: unavailable
+- nft: unavailable
+- conntrack CLI: unavailable
+
+EXECUTED
+PASS - Go syntax and gofmt for cmd/ and internal/
+PASS - DNS wire parser tests with race detector
+PASS - dnstap protobuf parser tests with race detector
+PASS - bidirectional Frame Streams handshake tests with race detector
+PASS - Unix socket observer integration test with synthetic dnstap event
+PASS - client-specific shared-IP DNS correlation test
+PASS - TTL and connection-time correlation tests
+PASS - host loopback isolation test
+PASS - concurrent dnstap stream limit test
+PASS - operating mode tests
+PASS - host process resolver parser tests with race detector
+PASS - API DNS-enrichment tests with race detector
+PASS - go vet on isolated stdlib test harnesses
+PASS - Bash syntax for installer/install.sh
+PASS - Bash syntax for scripts/verify.sh
+PASS - JavaScript syntax for all dashboard script blocks
+PASS - GitHub Actions YAML parse
+PASS - git diff whitespace checks
+PASS - SQLite legacy-schema migration and 30-field insert/read simulation
+
+NOT RUN IN THIS ENVIRONMENT
+NOT RUN - full go test -race ./...
+  Reason: project requires Go 1.25; environment has Go 1.23.2 and cannot download a toolchain.
+NOT RUN - full go vet ./...
+  Same reason.
+NOT RUN - real Unbound CLIENT_RESPONSE dnstap integration
+  Reason: Unbound is not installed.
+NOT RUN - nftables/conntrack/network-namespace integration
+  Reason: required Linux integration tools are unavailable.
+NOT RUN - clean systemd installation/restart test
+  Reason: no disposable systemd VM is attached to this environment.
+
+DELIVERY CLASSIFICATION
+- Source candidate with automated unit/race/static validation for the new isolated components.
+- Not yet classified as production-validated until the CI workflow and Linux integration job pass.
+PASS - incremental patch applied with git apply --check to a clean copy of the previous Connections delivery
+PASS - patched tree matched the source candidate and passed static checks
+PASS - source archive inspected; stale prebuilt manager/netdaemon binaries are not included

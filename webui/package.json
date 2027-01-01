@@ -1,0 +1,46 @@
+{
+  "name": "secentral-webui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run sync:vendor && npm run sync:legacy && npm run check:parity && vite --host 127.0.0.1",
+    "sync:vendor": "node tools/vendor/sync.mjs",
+    "sync:legacy": "node tools/legacy/sync.mjs",
+    "check:parity": "node tools/legacy/check-parity.mjs",
+    "check:local-runtime": "node tools/security/check-local-runtime.mjs",
+    "clean:build": "node tools/build/clean-output.mjs",
+    "build": "npm run sync:vendor && npm run sync:legacy && npm run check:parity && npm run clean:build && npm run check:local-runtime && npm run check:theme-system && vue-tsc --noEmit && vite build && npm run check:chunks && npm run check:asset-graph && npm run check:local-runtime",
+    "typecheck": "npm run sync:vendor && npm run sync:legacy && npm run check:parity && npm run check:local-runtime && npm run check:theme-system && vue-tsc --noEmit",
+    "preview": "vite preview --host 127.0.0.1",
+    "check:chunks": "node tools/build/check-code-splitting.mjs",
+    "check:visual-hierarchy": "npm run check:theme-system",
+    "check:theme-system": "node tools/design/check-theme-system.mjs",
+    "check:asset-graph": "node tools/build/check-asset-graph.mjs",
+    "check:connections-identity": "node tools/behavior/check-connections-identity.mjs",
+    "check:functional-contracts": "node tools/behavior/check-functional-contracts.mjs",
+    "test:behavior:browser": "node tools/behavior/run-browser-tests.mjs",
+    "test:behavior:browser:required": "node tools/behavior/run-browser-tests.mjs --require-browser",
+    "test:behavior": "node tools/behavior/run-suite.mjs --require-browser",
+    "test:behavior:optional": "node tools/behavior/run-suite.mjs"
+  },
+  "overrides": {
+    "nanoid": "3.3.18"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.1.1",
+    "@fontsource/jetbrains-mono": "5.1.1",
+    "@fontsource/open-sans": "5.1.1",
+    "chart.js": "4.4.0",
+    "lucide": "1.28.0",
+    "motion-v": "^2.3.0",
+    "vue": "3.5.40"
+  },
+  "devDependencies": {
+    "@types/node": "26.1.2",
+    "@vitejs/plugin-vue": "6.0.8",
+    "typescript": "6.0.3",
+    "vite": "8.1.5",
+    "vue-tsc": "3.3.8"
+  }
+}

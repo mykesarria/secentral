@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="secentral-version" content="__SECENTRAL_VERSION__">
+  <title>Entrar · SECENTRAL</title>
+  <meta name="description" content="Acesso seguro ao plano de controle local do SECENTRAL">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/vendor/fonts.css">
+  <script src="/login-theme.js"></script>
+  <link rel="stylesheet" href="/login.css">
+  <script src="/login.js" defer></script>
+</head>
+<body>
+  <main class="login-layout">
+    <section class="login-access" aria-labelledby="login-title">
+      <div class="login-panel">
+        <header class="login-header">
+          <div class="login-brand" aria-label="SECENTRAL">
+            <span class="login-logo" aria-hidden="true">
+              <img src="/secentral-logo.png" alt="">
+            </span>
+            <span>SECENTRAL</span>
+          </div>
+          <h1 id="login-title">Entrar no sistema</h1>
+          <p>Use sua conta para continuar.</p>
+        </header>
+
+        <div id="session-message" class="session-message" role="status" aria-live="polite" hidden></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-field">
+            <label for="login-username">Usuário</label>
+            <div class="input-shell">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 19c.7-3.3 3-5 6.5-5s5.8 1.7 6.5 5"/></svg>
+              <input id="login-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="text" placeholder="Digite seu usuário" maxlength="64" required autofocus>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div class="label-row">
+              <label for="login-password">Senha</label>
+              <span id="caps-lock" class="caps-lock" hidden>Caps Lock ativo</span>
+            </div>
+            <div class="input-shell">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+              <button id="toggle-password" class="password-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false">
+                <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.3-5 9-5 9 5 9 5-3.3 5-9 5-9-5-9-5Z"/><circle cx="12" cy="12" r="2.4"/></svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M10.3 7.2A9.9 9.9 0 0 1 12 7c5.7 0 9 5 9 5a15 15 0 0 1-2.1 2.5M6.6 6.7C4.3 8.2 3 12 3 12s3.3 5 9 5c1 0 1.9-.2 2.7-.4"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="login-error" class="login-error" role="alert" aria-live="assertive" hidden></div>
+
+          <button class="login-button" type="submit" id="login-btn">
+            <span class="button-label">Entrar</span>
+            <span class="button-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="login-visual" aria-label="SECENTRAL">
+      <div class="login-orb" aria-hidden="true"></div>
+      <footer class="visual-footer" id="visual-version">Console administrativo local · SECENTRAL</footer>
+    </section>
+  </main>
+</body>
+</html>

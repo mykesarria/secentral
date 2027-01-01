@@ -1,0 +1,11 @@
+; SECENTRAL managed RPZ — empty initial policy
+$TTL 60
+$ORIGIN secentral.rpz.
+@ IN SOA localhost. root.localhost. (
+    1 ; serial
+    3600 ; refresh
+    600 ; retry
+    86400 ; expire
+    60 ; minimum
+)
+@ IN NS localhost.

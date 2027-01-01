@@ -1,0 +1,978 @@
+/*
+ * SECENTRAL visual refinement — matte atmospheric edition
+ *
+ * Direction:
+ * - depth comes from light, shadow and contrast, not metallic texture;
+ * - borders only separate adjacent surfaces;
+ * - status and operational focal points may keep restrained light/glow;
+ * - common controls remain calm, tactile and readable.
+ *
+ * This file is loaded after feature styles so the same language is applied
+ * consistently without changing the information architecture of each page.
+ */
+:root {
+  --surface-page: #0e1522;
+  --surface-shell: #080d17;
+  --surface-card: #111a29;
+  --surface-card-soft: #0f1725;
+  --surface-card-raised: #152033;
+  --surface-control: #172235;
+  --surface-control-hover: #1a2840;
+  --surface-control-pressed: #121c2c;
+  --surface-overlay: #0b111d;
+
+  --line-subtle: rgba(151, 174, 207, 0.075);
+  --line-default: rgba(151, 174, 207, 0.12);
+  --line-strong: rgba(151, 174, 207, 0.2);
+  --line-accent: rgba(96, 165, 250, 0.23);
+  --line-cyan: rgba(34, 211, 238, 0.2);
+
+  --shadow-surface:
+    0 1px 0 rgba(255, 255, 255, 0.012),
+    0 9px 28px rgba(0, 0, 0, 0.17);
+  --shadow-surface-raised:
+    0 1px 0 rgba(255, 255, 255, 0.018),
+    0 18px 52px rgba(0, 0, 0, 0.34);
+  --shadow-control:
+    0 1px 0 rgba(255, 255, 255, 0.018),
+    0 3px 9px rgba(0, 0, 0, 0.16);
+  --shadow-control-hover:
+    0 1px 0 rgba(255, 255, 255, 0.026),
+    0 6px 15px rgba(0, 0, 0, 0.21);
+
+  --ambient-blue: rgba(72, 128, 211, 0.055);
+  --ambient-cyan: rgba(38, 174, 196, 0.045);
+  --ambient-violet: rgba(111, 91, 190, 0.034);
+
+  --glow-blue: 0 0 16px rgba(59, 130, 246, 0.1);
+  --glow-cyan: 0 0 16px rgba(34, 211, 238, 0.095);
+  --glow-green: 0 0 12px rgba(34, 197, 94, 0.18);
+  --glow-amber: 0 0 12px rgba(245, 158, 11, 0.16);
+  --glow-red: 0 0 12px rgba(239, 68, 68, 0.15);
+
+  --border0: var(--line-subtle);
+  --border1: var(--line-default);
+  --border2: var(--line-strong);
+  --border3: rgba(96, 165, 250, 0.32);
+
+  --surface-base: var(--surface-card-soft);
+  --surface-raised: var(--surface-card-raised);
+  --border-soft: var(--line-default);
+  --border-emphasis: var(--line-strong);
+  --shadow-card: var(--shadow-surface);
+  --shadow-card-hover: 0 12px 34px rgba(0, 0, 0, 0.23);
+  --glow-primary: var(--glow-blue);
+  --glow-success: var(--glow-green);
+  --glow-danger: var(--glow-red);
+}
+
+/* ── Atmospheric shell: soft colour, no glossy texture ────── */
+html,
+body {
+  background: #070b13;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 84% -18%, var(--ambient-blue), transparent 34%),
+    radial-gradient(circle at 23% 110%, var(--ambient-violet), transparent 35%);
+  background-attachment: fixed;
+}
+
+.main {
+  background-color: var(--surface-page);
+  background-image:
+    radial-gradient(circle at 82% -22%, var(--ambient-cyan), transparent 30%),
+    radial-gradient(circle at 14% 112%, rgba(58, 91, 151, 0.025), transparent 37%);
+}
+
+.topbar {
+  border-bottom-color: var(--line-default);
+  background: rgba(8, 13, 23, 0.975);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar {
+  border-right-color: var(--line-default);
+  background: #080d17;
+  box-shadow: 6px 0 22px rgba(0, 0, 0, 0.12);
+}
+
+.logo-area {
+  background: transparent;
+}
+
+.logo-icon-box {
+  border-color: rgba(96, 165, 250, 0.16);
+  background: #1a2452;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.025),
+    0 7px 17px rgba(0, 0, 0, 0.2);
+}
+
+/* Sidebar: active state is a quiet pool of light, never a metal plate. */
+.sidebar .app-nav-button,
+.sidebar .nav-item-slim {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none;
+}
+
+.sidebar .app-nav-button::after,
+.sidebar .nav-item-slim::after {
+  inset: 6px 8px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sidebar .app-nav-button:hover::after,
+.sidebar .nav-item-slim:hover::after {
+  border-color: rgba(151, 174, 207, 0.07);
+  background: rgba(126, 156, 200, 0.045);
+  box-shadow: none;
+}
+
+.sidebar .app-nav-button.active::after,
+.sidebar .nav-item-slim.active::after {
+  border-color: rgba(96, 165, 250, 0.105);
+  background: rgba(61, 103, 173, 0.12);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.11);
+}
+
+.nav-item-slim.active::before {
+  top: 13px;
+  bottom: 13px;
+  width: 2px;
+  background: #60a5fa;
+  box-shadow: 0 0 7px rgba(96, 165, 250, 0.28);
+}
+
+.nav-item-slim:hover,
+.nav-item-slim:hover i[data-lucide] {
+  transform: none;
+}
+
+.nav-item-slim.active i[data-lucide] {
+  color: #79b5ff;
+  filter: none;
+}
+
+.nav-item-slim:not(.active) i[data-lucide] {
+  color: #7186a6;
+}
+
+/* ── Matte common surfaces ────────────────────────────────── */
+:where(
+  .card,
+  .cfg-card,
+  .network-interface-card,
+  .network-summary-card,
+  .network-panel,
+  .conn-filter-card,
+  .conn-analytics-card,
+  .conn-table-card,
+  .nat-table-card,
+  .fw-table-card,
+  .bl-card,
+  .mcard,
+  .stats-strip,
+  .app-page-state-card
+) {
+  border-color: var(--line-default);
+  background-color: var(--surface-card);
+  background-image: none;
+  box-shadow: var(--shadow-surface);
+}
+
+:where(
+  .card,
+  .cfg-card,
+  .network-interface-card,
+  .network-summary-card,
+  .conn-filter-card,
+  .conn-analytics-card,
+  .conn-table-card,
+  .nat-table-card,
+  .fw-table-card,
+  .bl-card,
+  .mcard
+):hover {
+  border-color: rgba(151, 174, 207, 0.155);
+  background-color: #131d2d;
+  background-image: none;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.014),
+    0 11px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Never raise dense table/form containers on hover. */
+:where(
+  .conn-table-card,
+  .nat-table-card,
+  .fw-table-card,
+  .cfg-card,
+  .network-panel,
+  .bl-card
+):hover {
+  transform: none;
+}
+
+.card-header,
+.conn-analytics-card-header,
+.conn-table-toolbar,
+.dashboard-chart-body,
+.dashboard-interface-body,
+.dashboard-ids-body,
+.dashboard-io-body,
+.dashboard-updates-body,
+.network-card-header {
+  background-color: rgba(255, 255, 255, 0.008);
+  background-image: none;
+}
+
+.stats-strip {
+  background-color: #0f1826;
+}
+
+.stat-cell {
+  background: transparent;
+}
+
+.mcard::after {
+  opacity: 0.34;
+}
+
+.mcard-primary,
+.mcard-primary:hover {
+  border-color: rgba(96, 165, 250, 0.16);
+  box-shadow: var(--shadow-surface);
+}
+
+/* ── Buttons: solid, tactile, softly lit ──────────────────── */
+.btn,
+.dashboard-update-button,
+.ui-confirm-button,
+.conn-page-button,
+button[class*='-button']:not(.app-nav-button):not(.ui-switch):not(.toggle):not(.tab) {
+  background-color: #1a2a43;
+  background-image: none;
+  border-color: rgba(129, 161, 207, 0.2);
+  box-shadow: var(--shadow-control);
+  text-shadow: none;
+  filter: none;
+}
+
+.btn:hover:not(:disabled),
+.dashboard-update-button:hover:not(:disabled),
+.ui-confirm-button:hover:not(:disabled),
+.conn-page-button:hover:not(:disabled),
+button[class*='-button']:not(.app-nav-button):not(.ui-switch):not(.toggle):not(.tab):hover:not(:disabled) {
+  border-color: rgba(145, 181, 230, 0.29);
+  background-color: #203451;
+  background-image: none;
+  box-shadow: var(--shadow-control-hover);
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled),
+.dashboard-update-button:active:not(:disabled),
+.ui-confirm-button:active:not(:disabled),
+.conn-page-button:active:not(:disabled),
+button[class*='-button']:not(.app-nav-button):not(.ui-switch):not(.toggle):not(.tab):active:not(:disabled) {
+  background-color: var(--surface-control-pressed);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.24),
+    0 1px 0 rgba(255, 255, 255, 0.012);
+  transform: translateY(0) scale(0.988);
+}
+
+.btn-ghost,
+.btn-secondary,
+.conn-page-button {
+  border-color: var(--line-default);
+  background-color: rgba(255, 255, 255, 0.018);
+  color: var(--text2);
+}
+
+.btn-ghost:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled),
+.conn-page-button:hover:not(:disabled) {
+  border-color: rgba(151, 174, 207, 0.18);
+  background-color: rgba(125, 155, 196, 0.07);
+  color: var(--text1);
+}
+
+.btn-danger,
+.btn-danger:hover:not(:disabled) {
+  border-color: rgba(239, 113, 113, 0.24);
+  background-color: rgba(123, 37, 47, 0.25);
+  background-image: none;
+  box-shadow: var(--shadow-control);
+}
+
+.btn-danger:hover:not(:disabled) {
+  border-color: rgba(248, 113, 113, 0.34);
+  background-color: rgba(139, 42, 53, 0.31);
+}
+
+.btn-success,
+.btn-success:hover:not(:disabled) {
+  border-color: rgba(74, 222, 128, 0.22);
+  background-color: rgba(29, 94, 57, 0.27);
+  background-image: none;
+  box-shadow: var(--shadow-control);
+}
+
+.btn svg,
+.btn i,
+button svg,
+button i {
+  filter: none;
+}
+
+/* ── Fields, selects and date controls ───────────────────── */
+input:not([type]),
+input[type='text'],
+input[type='number'],
+input[type='search'],
+input[type='url'],
+input[type='email'],
+input[type='password'],
+input[type='tel'],
+input[type='date'],
+input[type='time'],
+input[type='datetime-local'],
+select,
+textarea,
+.ui-select-trigger,
+.ui-datetime-trigger {
+  border-color: var(--line-default);
+  background-color: var(--surface-control);
+  background-image: none;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.008);
+}
+
+input:hover:not(:disabled),
+select:hover:not(:disabled),
+textarea:hover:not(:disabled),
+.ui-select-trigger:hover,
+.ui-datetime-trigger:hover {
+  border-color: rgba(151, 174, 207, 0.18);
+  background-color: #19263a;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.ui-select.is-open .ui-select-trigger,
+.ui-datetime.is-open .ui-datetime-trigger {
+  border-color: rgba(96, 165, 250, 0.38);
+  background-color: #19263a;
+  box-shadow:
+    0 0 0 3px rgba(59, 130, 246, 0.07),
+    inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+.ui-select-menu,
+.ui-datetime-panel {
+  border-color: rgba(151, 174, 207, 0.17);
+  background-color: #0d1522;
+  background-image: none;
+  box-shadow: var(--shadow-surface-raised);
+}
+
+/* ── Tables: quiet hierarchy, no illuminated rows ────────── */
+.tbl thead th,
+.nat-table thead th,
+.conn-table-card .tbl thead th {
+  border-bottom-color: var(--line-default);
+  background-color: #101927;
+  background-image: none;
+}
+
+.tbl tbody td {
+  border-bottom-color: var(--line-subtle);
+}
+
+.tbl tbody tr:hover td,
+.nat-table tbody tr:hover td,
+.conn-table-card .tbl tbody tr:hover td {
+  background-color: rgba(113, 144, 188, 0.035);
+  background-image: none;
+}
+
+.fw-row-alt td,
+.nat-row-alt td,
+.conn-row-alt td {
+  background-color: rgba(255, 255, 255, 0.006);
+}
+
+/* ── Tags and badges: compact colour, no texture ─────────── */
+.pill,
+.badge,
+.proto,
+.conn-state,
+.lease-static,
+[class*='-badge'],
+[class*='-tag'] {
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.pill-ok {
+  border-color: rgba(74, 222, 128, 0.19);
+  background-color: rgba(34, 197, 94, 0.075);
+}
+
+.pill-warn {
+  border-color: rgba(251, 191, 36, 0.2);
+  background-color: rgba(245, 158, 11, 0.075);
+}
+
+.pill-err {
+  border-color: rgba(248, 113, 113, 0.2);
+  background-color: rgba(239, 68, 68, 0.07);
+}
+
+.pill-info,
+.proto {
+  border-color: rgba(96, 165, 250, 0.19);
+  background-color: rgba(59, 130, 246, 0.07);
+}
+
+/* ── Tabs: line and contrast, not illuminated capsules ───── */
+.tabs,
+.fw-section-tabs,
+.dns-section-tabs,
+.cfg-tabs,
+.network-tabs {
+  background-image: none;
+  box-shadow: none;
+}
+
+.tab,
+.fw-section-tabs .tab,
+.dns-section-tabs .tab,
+.cfg-tabs .tab {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+.tab.active,
+.fw-section-tabs .tab.active,
+.dns-section-tabs .tab.active,
+.cfg-tabs .tab.active {
+  border-color: transparent !important;
+  border-bottom-color: rgba(96, 165, 250, 0.7) !important;
+  background-color: rgba(96, 165, 250, 0.045) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* ── Graph containers and gauges ─────────────────────────── */
+.dashboard-chart-controls,
+.conn-analytics-card,
+.dashboard-chart-body,
+.dashboard-interface-body,
+.dashboard-ids-body,
+.dashboard-io-body,
+.dashboard-updates-body,
+.dashboard-chart-loading,
+.dashboard-chart-empty,
+.conn-chart-state,
+.conn-top-empty,
+.conn-empty-cell {
+  background-image: none;
+}
+
+.dashboard-chart-controls {
+  border-color: var(--line-default);
+  background-color: #101a29;
+  box-shadow: var(--shadow-surface);
+}
+
+.dashboard-chart-controls::before,
+.nat-toolbar::before {
+  width: 6px;
+  height: 6px;
+  background: #42b8cd;
+  box-shadow: 0 0 7px rgba(66, 184, 205, 0.28);
+}
+
+.dashboard-conntrack-gauge,
+.dashboard-updates-gauge,
+.nat-empty-icon {
+  filter: none;
+}
+
+.sys-stat-bar-bg,
+.iface-bar-wrap,
+.network-pool-meter {
+  background-color: rgba(255, 255, 255, 0.045);
+  background-image: none;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* ── Modals and floating panels ───────────────────────────── */
+.modal,
+.nat-modal,
+.modal-content,
+.conn-block-modal,
+.conn-details-modal,
+.cfg-modal,
+.network-modal {
+  border-color: rgba(151, 174, 207, 0.18);
+  background-color: var(--surface-overlay);
+  background-image: none;
+  box-shadow: var(--shadow-surface-raised);
+}
+
+.modal-title svg,
+.nat-modal-title svg,
+.modal-header svg {
+  filter: none;
+}
+
+.toast {
+  border-color: rgba(151, 174, 207, 0.18);
+  background-color: rgba(9, 15, 25, 0.985);
+  background-image: none;
+  box-shadow: var(--shadow-surface-raised);
+}
+
+/* ── Operational focal points: restrained atmospheric light ─
+ * IDS/IPS keeps its existing action bar untouched. Related pages receive the
+ * same concept at lower intensity: one light wash, one accent line, no metal.
+ */
+:where(
+  .fw-actionbar,
+  .dns-actionbar,
+  .cfg-actionbar,
+  .conn-context-card,
+  .network-heading
+) {
+  border-color: rgba(63, 145, 169, 0.18);
+  background-color: #0e1926;
+  background-image:
+    radial-gradient(circle at 83% -75%, rgba(34, 211, 238, 0.055), transparent 43%),
+    radial-gradient(circle at 8% 130%, rgba(59, 130, 246, 0.035), transparent 38%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.012),
+    0 10px 29px rgba(0, 0, 0, 0.17);
+}
+
+:where(
+  .fw-actionbar,
+  .dns-actionbar,
+  .cfg-actionbar,
+  .conn-context-card,
+  .network-heading
+)::before {
+  width: 2px;
+  background: #3db4c9;
+  opacity: 0.68;
+  box-shadow: 0 0 8px rgba(61, 180, 201, 0.18);
+}
+
+/* Preserve the IDS/IPS operational strip exactly as its dedicated stylesheet
+ * defines it. It is a deliberate focal point and the reference for hierarchy.
+ */
+.ids-actionbar,
+.ids-actionbar::before,
+.ids-actionbar .btn,
+.ids-actionbar .pill {
+  /* intentionally no global visual override */
+}
+
+/* ── Status lights: functional charm, restrained breathing ─ */
+.status-indicator.online,
+.cfg-dot.active,
+.cfg-dot.operational,
+.dns-live-dot.active,
+.fw-live-dot.active,
+.ids-live-dot.active {
+  animation: secentral-status-breathe 2.4s ease-in-out infinite !important;
+}
+
+.status-indicator.online,
+.cfg-dot.active,
+.cfg-dot.operational,
+.dns-live-dot.active,
+.fw-live-dot.active,
+.ids-live-dot.active {
+  box-shadow:
+    0 0 0 3px rgba(34, 197, 94, 0.075),
+    0 0 7px rgba(34, 197, 94, 0.25);
+}
+
+.status-indicator.warning,
+.cfg-dot.degraded,
+.fw-live-dot.inactive,
+.fw-live-dot.safe_mode {
+  box-shadow:
+    0 0 0 3px rgba(245, 158, 11, 0.07),
+    0 0 7px rgba(245, 158, 11, 0.22);
+}
+
+.status-indicator.offline,
+.cfg-dot.failed,
+.cfg-dot.critical,
+.dns-live-dot.failed,
+.fw-live-dot.unknown,
+.ids-live-dot.failed {
+  box-shadow:
+    0 0 0 3px rgba(239, 68, 68, 0.065),
+    0 0 7px rgba(239, 68, 68, 0.2);
+}
+
+@keyframes secentral-status-breathe {
+  0%, 100% {
+    opacity: 0.86;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* ── Empty/loading/error states ───────────────────────────── */
+.nat-load-error,
+.nat-loading,
+.nat-empty,
+.dashboard-chart-loading,
+.dashboard-chart-empty,
+.dashboard-ids-empty,
+.conn-chart-state,
+.conn-top-empty,
+.conn-empty-cell {
+  background-color: rgba(11, 18, 29, 0.72);
+  background-image: none;
+  box-shadow: none;
+}
+
+.secentral-skeleton {
+  background: rgba(126, 156, 200, 0.045);
+}
+
+.secentral-skeleton::after {
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(164, 190, 225, 0.055) 46%,
+    transparent 72%
+  );
+}
+
+/* ── Feature-specific phase-2 metallic cleanup ───────────── */
+.nat-toolbar,
+.conn-filter-card,
+.conn-analytics-card,
+.conn-table-card,
+.mcard,
+.network-interface-card,
+.network-summary-card,
+.cfg-card,
+.dns-card,
+.bl-card {
+  background-color: var(--surface-card);
+  background-image: none;
+}
+
+.nat-modal,
+.conn-block-modal,
+.conn-details-modal,
+.modal-overlay.active .modal-content,
+.network-modal,
+.cfg-modal {
+  background-color: var(--surface-overlay);
+  background-image: none;
+}
+
+.conn-context-card::before,
+.dns-actionbar::before,
+.fw-actionbar::before,
+.cfg-actionbar::before,
+.network-heading::before {
+  background-image: none;
+}
+
+.conn-top-rank,
+.nat-arrow,
+.dns-version {
+  color: #79b7c7;
+}
+
+.network-pool-meter span {
+  background: #4f83c2;
+}
+
+/* Avoid strong inner colour bars on routine cards; keep semantic indication
+ * through a slim line only when a state needs it. */
+.network-interface-card.is-online,
+.network-interface-card.is-warning,
+.network-interface-card.is-offline {
+  box-shadow: var(--shadow-surface);
+}
+
+/* ── Responsive and accessibility ─────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .status-indicator.online,
+  .cfg-dot.active,
+  .cfg-dot.operational,
+  .dns-live-dot.active,
+  .fw-live-dot.active,
+  .ids-live-dot.active {
+    animation: none !important;
+    transform: none;
+  }
+}
+
+/* Final sidebar restraint: navigation is identified by tone and the slim
+ * accent rail, not by a framed window around every active item. */
+.sidebar .app-nav-button:hover::after,
+.sidebar .nav-item-slim:hover::after {
+  border-color: transparent;
+}
+
+.sidebar .app-nav-button.active::after,
+.sidebar .nav-item-slim.active::after {
+  border-color: transparent;
+  background: rgba(61, 103, 173, 0.095);
+  box-shadow:
+    inset 0 0 0 1px rgba(96, 165, 250, 0.035),
+    0 4px 13px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Async feature CSS precedence guard ─────────────────────
+ * Page styles are code-split and arrive after the shell stylesheet. These
+ * declarations intentionally use !important only for the visual primitives
+ * that must remain consistent across every asynchronously loaded screen.
+ */
+:where(
+  .card,
+  .cfg-card,
+  .network-interface-card,
+  .network-summary-card,
+  .network-panel,
+  .conn-filter-card,
+  .conn-analytics-card,
+  .conn-table-card,
+  .nat-table-card,
+  .fw-table-card,
+  .bl-card,
+  .mcard,
+  .stats-strip,
+  .app-page-state-card
+) {
+  border-color: var(--line-default) !important;
+  background-color: var(--surface-card) !important;
+  background-image: none !important;
+  box-shadow: var(--shadow-surface) !important;
+}
+
+:where(
+  .card,
+  .cfg-card,
+  .network-interface-card,
+  .network-summary-card,
+  .conn-filter-card,
+  .conn-analytics-card,
+  .conn-table-card,
+  .nat-table-card,
+  .fw-table-card,
+  .bl-card,
+  .mcard
+):hover {
+  border-color: rgba(151, 174, 207, 0.155) !important;
+  background-color: #131d2d !important;
+  background-image: none !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.014),
+    0 11px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+:where(
+  .card-header,
+  .conn-analytics-card-header,
+  .conn-table-toolbar,
+  .dashboard-chart-body,
+  .dashboard-interface-body,
+  .dashboard-ids-body,
+  .dashboard-io-body,
+  .dashboard-updates-body,
+  .network-card-header
+) {
+  background-color: rgba(255, 255, 255, 0.008) !important;
+  background-image: none !important;
+}
+
+:where(
+  .btn,
+  .dashboard-update-button,
+  .ui-confirm-button,
+  .conn-page-button
+) {
+  background-color: #1a2a43 !important;
+  background-image: none !important;
+  border-color: rgba(129, 161, 207, 0.2) !important;
+  box-shadow: var(--shadow-control) !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+:where(
+  .btn,
+  .dashboard-update-button,
+  .ui-confirm-button,
+  .conn-page-button
+):hover:not(:disabled) {
+  background-color: #203451 !important;
+  background-image: none !important;
+  border-color: rgba(145, 181, 230, 0.29) !important;
+  box-shadow: var(--shadow-control-hover) !important;
+}
+
+.btn-ghost,
+.btn-secondary,
+.conn-page-button {
+  border-color: var(--line-default) !important;
+  background-color: rgba(255, 255, 255, 0.018) !important;
+  background-image: none !important;
+  color: var(--text2) !important;
+}
+
+.btn-danger {
+  border-color: rgba(239, 113, 113, 0.24) !important;
+  background-color: rgba(123, 37, 47, 0.25) !important;
+  background-image: none !important;
+}
+
+.btn-success {
+  border-color: rgba(74, 222, 128, 0.22) !important;
+  background-color: rgba(29, 94, 57, 0.27) !important;
+  background-image: none !important;
+}
+
+:where(
+  input:not([type]),
+  input[type='text'],
+  input[type='number'],
+  input[type='search'],
+  input[type='url'],
+  input[type='email'],
+  input[type='password'],
+  input[type='tel'],
+  input[type='date'],
+  input[type='time'],
+  input[type='datetime-local'],
+  select,
+  textarea,
+  .ui-select-trigger,
+  .ui-datetime-trigger
+) {
+  border-color: var(--line-default) !important;
+  background-color: var(--surface-control) !important;
+  background-image: none !important;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.008) !important;
+}
+
+:where(.ui-select-menu, .ui-datetime-panel) {
+  border-color: rgba(151, 174, 207, 0.17) !important;
+  background-color: #0d1522 !important;
+  background-image: none !important;
+  box-shadow: var(--shadow-surface-raised) !important;
+}
+
+:where(.tbl thead th, .nat-table thead th, .conn-table-card .tbl thead th) {
+  border-bottom-color: var(--line-default) !important;
+  background-color: #101927 !important;
+  background-image: none !important;
+}
+
+:where(.tbl tbody tr:hover td, .nat-table tbody tr:hover td, .conn-table-card .tbl tbody tr:hover td) {
+  background-color: rgba(113, 144, 188, 0.035) !important;
+  background-image: none !important;
+}
+
+:where(.pill, .badge, .proto, .conn-state, .lease-static) {
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+:where(.dashboard-chart-controls, .nat-toolbar, .conn-filter-card, .ids-periodbar) {
+  border-color: var(--line-default) !important;
+  background-color: #101a29 !important;
+  background-image: none !important;
+  box-shadow: var(--shadow-surface) !important;
+}
+
+:where(
+  .modal,
+  .nat-modal,
+  .modal-content,
+  .conn-block-modal,
+  .conn-details-modal,
+  .cfg-modal,
+  .network-modal,
+  .modal-overlay.active .modal-content
+) {
+  border-color: rgba(151, 174, 207, 0.18) !important;
+  background-color: var(--surface-overlay) !important;
+  background-image: none !important;
+  box-shadow: var(--shadow-surface-raised) !important;
+}
+
+/* Operational focal points: a controlled colour wash is intentional here. */
+:where(
+  .fw-actionbar,
+  .dns-actionbar,
+  .cfg-actionbar,
+  .conn-context-card,
+  .network-heading
+) {
+  border-color: rgba(63, 145, 169, 0.18) !important;
+  background-color: #0e1926 !important;
+  background-image:
+    radial-gradient(circle at 83% -75%, rgba(34, 211, 238, 0.055), transparent 43%),
+    radial-gradient(circle at 8% 130%, rgba(59, 130, 246, 0.035), transparent 38%) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.012),
+    0 10px 29px rgba(0, 0, 0, 0.17) !important;
+}
+
+:where(
+  .fw-actionbar,
+  .dns-actionbar,
+  .cfg-actionbar,
+  .conn-context-card,
+  .network-heading
+)::before {
+  background: #3db4c9 !important;
+  background-image: none !important;
+  box-shadow: 0 0 8px rgba(61, 180, 201, 0.18) !important;
+}
+
+/* The IDS/IPS action bar is the approved richer focal element. Restore its
+ * dedicated design even though the shared primitives above are strict. */
+.ids-actionbar {
+  border-color: rgba(59, 130, 246, 0.22) !important;
+  background:
+    radial-gradient(circle at 78% -80%, rgba(59, 130, 246, 0.13), transparent 42%),
+    linear-gradient(135deg, var(--bg2), rgba(15, 22, 35, 0.94)) !important;
+  box-shadow: none !important;
+}
+
+.ids-actionbar::before {
+  background: var(--ids-accent) !important;
+  box-shadow: none !important;
+  opacity: 0.7 !important;
+}

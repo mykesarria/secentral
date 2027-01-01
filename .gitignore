@@ -1,0 +1,59 @@
+# Go build and test output
+dist/
+coverage.out
+
+# Vue development dependencies and local Vite state
+webui/node_modules/
+webui/.vite/
+
+# Local editor and operating-system files
+.DS_Store
+*.swp
+*.tmp
+
+# Python validation cache
+**/__pycache__/
+*.py[cod]
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Binaries built at the repository root
+/netdaemon
+/manager
+*.test
+
+# Duplicates of the vendor directory left by older builds
+vendor.nobody-backup/
+
+# Diagnostics captured on real machines: hostnames, users, addresses, logs
+/docs/debug/
+*.log
+*.pcap
+*.pcapng
+*.har
+
+# Keys, credentials and databases
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+/.private-terms
+
+# Local assistant state
+/.agents/
+/.codex/
+/.claude/

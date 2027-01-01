@@ -1,0 +1,71 @@
+SECENTRAL R12.4 - VERIFICADOR FUNCIONAL DO FRONTEND
+Data: 2026-08-06
+Escopo: testes e ferramentas; runtime R12.3 preservado
+
+=== R12.4 test-only boundary ===
+R12.4 test-only boundary preserved: 346 R12.3 production files unchanged
+
+=== Node syntax ===
+Node syntax: PASS
+
+=== Functional static contracts ===
+[PASS] Registro assíncrono das dez telas com loading, erro e retry
+[PASS] Shell monta somente a tela ativa e desmonta na navegação
+[PASS] Navegação registra e remove listener de hash
+[PASS] Conexões encerra polling, observer, gráficos e timers
+[PASS] Dashboard encerra stream, polling, observer, gráficos e timers
+[PASS] DNS e Config encerram seus pollings ao desmontar
+[PASS] Serviços usam rota canônica e preservam detalhe de erro
+[PASS] Dashboard modela resposta APT stale/warning no código-fonte
+[PASS] Conexões preserva paginação, filtros, hostname, processo e CSV
+[PASS] Unbound bloqueia ação concorrente e trata sucesso/erro
+[FAIL] Config salva hostname por PUT e bloqueia salvamento concorrente: salvamento Config: ausente "if (saving.value)"
+[PASS] Assets compilados carregam entrypoint e dez chunks de página
+[FAIL] Assets implantados preservam campos stale/warning do Dashboard: bundle de atualizações: ausente "checked_at"
+Frontend functional contracts: 11/13 checks passed
+
+[FAIL] Dashboard carrega módulos dinâmicos e trata atualização stale: {"requests":[{"method":"GET","path":"/api/system/updates","search":"","body":"","at":1786053045854},{"method":"POST","path":"/api/system/updates/check","search":"","body":"","at":1786053045884}],"button":"<button id=\"btn-check-updates\" type=\"button\" class=\"dashboard-update-button dashboard-update-button-primary\"><!----> Verificar agora</button>","updateWarning":"Índices locais utilizados; resultado pode estar desatualizado.","lastUpdateResponse":{"total":3,"security":1,"kernel":"linux-image-test","packages":[{"name":"curl","version":"1.2.3","arch":"amd64"}],"checked_at":"2026-08-06T20:01:00Z","refreshed":false,"stale":true,"warning":"Índices locais utilizados; resultado pode estar desatualizado."}}
+[PASS] Navegação desmonta Conexões e encerra polling
+[PASS] Conexões filtra, pagina e exporta hostname/processo
+[PASS] Iniciar Unbound usa rota canônica e bloqueia clique duplo
+[PASS] Erro do Unbound preserva detalhe e restaura botão
+[PASS] Config salva hostname com rota, método e payload corretos
+[FAIL] Config bloqueia clique duplo durante o salvamento: Expected values to be strictly equal:
+
+2 !== 1
+
+Frontend browser behavior: 5/7 scenarios passed
+Error: 2 frontend behavior check(s) failed
+Dashboard carrega módulos dinâmicos e trata atualização stale: AssertionError [ERR_ASSERTION]: {"requests":[{"method":"GET","path":"/api/system/updates","search":"","body":"","at":1786053045854},{"method":"POST","path":"/api/system/updates/check","search":"","body":"","at":1786053045884}],"button":"<button id=\"btn-check-updates\" type=\"button\" class=\"dashboard-update-button dashboard-update-button-primary\"><!----> Verificar agora</button>","updateWarning":"Índices locais utilizados; resultado pode estar desatualizado.","lastUpdateResponse":{"total":3,"security":1,"kernel":"linux-image-test","packages":[{"name":"curl","version":"1.2.3","arch":"amd64"}],"checked_at":"2026-08-06T20:01:00Z","refreshed":false,"stale":true,"warning":"Índices locais utilizados; resultado pode estar desatualizado."}}
+    at Object.fn (file:///mnt/data/secentral-r12.4-tests-work/secentral-0.1.0-dev-source/webui/tools/behavior/run-browser-tests.mjs:412:12)
+    at async main (file:///mnt/data/secentral-r12.4-tests-work/secentral-0.1.0-dev-source/webui/tools/behavior/run-browser-tests.mjs:501:9)
+
+Config bloqueia clique duplo durante o salvamento: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+2 !== 1
+
+    at Object.fn (file:///mnt/data/secentral-r12.4-tests-work/secentral-0.1.0-dev-source/webui/tools/behavior/run-browser-tests.mjs:493:12)
+    at async main (file:///mnt/data/secentral-r12.4-tests-work/secentral-0.1.0-dev-source/webui/tools/behavior/run-browser-tests.mjs:501:9)
+    at main (file:///mnt/data/secentral-r12.4-tests-work/secentral-0.1.0-dev-source/webui/tools/behavior/run-browser-tests.mjs:514:13)
+
+=== Existing project checks ===
+PASS: 88 backend routes (83 API)
+PASS: 71 frontend API calls match backend methods and paths
+PASS: 19 Settings routes satisfy the RBAC matrix
+PASS: 35 Manager IPC actions have Net-Daemon dispatcher cases
+PASS: 21 Settings/system routes authenticated with expected RBAC
+PASS: 14 frontend Settings API contracts present
+PASS: Settings runtime values default to unknown and derive health from real services
+PASS: Manager privileged-command boundary and strict Net-Daemon IPC invariants
+PASS: Unbound, Suricata and DHCP service actions converge on managed controllers
+PASS: restart-all uses specialized dependent-service flows and deferred core restart
+PASS: APT checks use bounded IPC, lock timeout, stale fallback and actionable errors
+PASS: Config concurrency, interface assignment, backup and kernel-status invariants
+PASS: installer permissions, bootstrap secret cleanup and Manager systemd hardening
+PASS: Connections flow, pagination, DNS and host-identity invariants
+PASS: R11 API, IPC, SQL, active frontend and moved Go declarations preserved
+PASS: source layout, archive and documentation boundaries
+PASS: generated architecture inventory is current
+Frontend asset graph is complete.
+Connections identity behavior verified: synthetic PTR rejection, hostname/domain separation and legacy compatibility
+Existing project checks: PASS

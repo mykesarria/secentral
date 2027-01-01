@@ -1,0 +1,624 @@
+/* SECENTRAL Classic Dark — visual source of truth: preserved stable legacy frontend. */
+:root[data-theme='classic-dark'] {
+  color-scheme: dark;
+  --theme-page: #05070d;
+  --theme-shell: #0a0f1a;
+  --theme-topbar: #080d17;
+  --theme-surface-1: #0a0f1a;
+  --theme-surface-2: #0f1623;
+  --theme-surface-3: #161f30;
+  --theme-surface-4: #1c2840;
+  --theme-surface-hover: #18243a;
+  --theme-surface-active: #1b2944;
+  --theme-chart: #080d16;
+  --theme-table-head: #0b111d;
+  --theme-table-row: #0f1623;
+  --theme-table-row-alt: #111a29;
+  --theme-table-hover: rgba(59, 130, 246, 0.06);
+  --theme-overlay: rgba(5, 7, 13, 0.78);
+  --theme-text-strong: #f4f8ff;
+  --theme-text: #c5d5ee;
+  --theme-text-muted: #8095b5;
+  --theme-text-faint: #4d6080;
+  --theme-text-disabled: #2d3d55;
+  --theme-line-soft: rgba(59, 130, 246, 0.08);
+  --theme-line: rgba(59, 130, 246, 0.15);
+  --theme-line-strong: rgba(59, 130, 246, 0.28);
+  --theme-line-focus: rgba(59, 130, 246, 0.52);
+  --theme-line-functional: #526073;
+  --theme-highlight: rgba(255, 255, 255, 0.035);
+  --theme-shadow-card: 0 12px 30px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.024);
+  --theme-shadow-card-hover: 0 17px 38px rgba(0, 0, 0, 0.33), inset 0 1px 0 rgba(255, 255, 255, 0.038);
+  --theme-shadow-overlay: 0 24px 64px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --theme-shadow-input: inset 0 1px 2px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.018);
+  --theme-shadow-topbar: 0 10px 26px rgba(0, 0, 0, 0.16);
+  --theme-acrylic: rgba(14, 20, 28, 0.88);
+  --theme-acrylic-solid: #0e141c;
+  --theme-panel-aurora: radial-gradient(180px 140px at var(--light-x, 108%) var(--light-y, 118%), rgba(126, 171, 255, 0.055), transparent 62%),
+    radial-gradient(220px 170px at calc(var(--light-x, 108%) - 10%) calc(var(--light-y, 118%) - 8%), rgba(155, 133, 245, 0.060), transparent 68%);
+  --theme-button-aurora: radial-gradient(140px 110px at 110% 120%, rgba(126, 171, 255, 0.075), transparent 64%),
+    radial-gradient(130px 100px at 94% 118%, rgba(155, 133, 245, 0.055), transparent 68%),
+    linear-gradient(135deg, rgba(79, 127, 255, 0.055), rgba(17, 24, 39, 0.02));
+  --mica-base: #090d15;
+  --mica-alt: #0e141f;
+  --mica-tint-blue: rgba(37, 99, 235, 0.034);
+  --mica-tint-violet: rgba(139, 92, 246, 0.034);
+  --acrylic-fill: rgba(12, 17, 29, 0.72);
+  --acrylic-fill-strong: rgba(12, 17, 29, 0.82);
+  --noise-texture: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAAAAABWESUoAAADPUlEQVR42gXBy3KkNhQAUElXgIR49cP9tj2exdRsUllNJZssU5Vdfidfm9hu2+OmaZpGgAAhKefgf9osxw9vs+L+0sLK5aJ76D+fjkH71OaieXondlY9Aokj9rEO52eO7mxOH1Wc7uQYmfj1QHGwkndl3WzHD1FvlX3+giuMhf2Jo/SjzxD82SD0ufSnOr3ioLIzgd9sjIKbvYtvGaMV/NKbgQ/lrtf8hubJGMlp/Z6C407fEnemRLMZHgL42S7VV2P+u5worhajLkufbtBIDCWsWRZREe4lQjqc18Cd9JXY23awEHJL9qF/VNU9nN2iWb1pbE0rVPbv1FVDZDyTwm/nKAurwZhaJ9c10hu4yUE9nKKJXsPOD+mYqrmBYRHQARyVG/Oyv7aQY9CHjs4Qoenn/XNEeUF3BIbXjYweC39GyUSYjdNTVsAfiiau8RaNdoU3q0jFR8UgH2VKsApvERmtfcePCTaC7DjXyj+psD9isKhCDVsmVKAyK7vslJ2obifE1froJVyp0W9KKCWDXyFIte9nUogylmY4eDozMmrWWHipJoRyNfn80vXU87iEFauN/7qfSoFfsqDNbppcAs+0Jt7gpFvxkD1LLINJpZVa2DL6oB657zypvvgMIKWte8emnxu3C0mZ4t1VeRXF2+PhaNsmKi0+kLDYNeew8KIYyPDyIEkM34dVvZJRHNy2jSuyCkS7CZ03mMIFiUUN/K2vok6x/vDzLfDexVr0V54nXtzTPJwEfEvZJUFNmQ4I1xYl/tAF0WkbB1ett34NZJ8LKoHPcRzbDBEAT8srNGZa8a1Gi45QXhiseEWmAAlTTi3eQRKzIypXWlLfg2/cJcyboERy7sJKCTYFbYdxu3xL5ex5gN/J6s2/uSzsSEPYlPXdud672Abtkk6hGeEv9+nIHXwimLGBXRiDBJ04L/CsNFqlDn7g6dANgpU4OHtnJk6dSTJzQRhP08p/F5S51Lj+xUsas758ze3CsNzueyFGxbvABfDDP/PbtnM+kT5v/ILCyNp2IGXM0EBnBc0Kq4M6Q3wcRBHf4jC3h8zV3d2njVozLCmaIe0E1Eke157o/S6abDFRr4xG6iJo/wcDxN10HJrVZgAAAABJRU5ErkJggg==");
+  --secentral-reveal-blue: rgba(126, 171, 255, 0.075);
+  --secentral-reveal-violet: rgba(155, 133, 245, 0.055);
+  --secentral-reveal-border: rgba(147, 197, 253, 0.16);
+  --secentral-surface-stroke: rgba(255, 255, 255, 0.055);
+  --secentral-surface-stroke-strong: rgba(147, 197, 253, 0.13);
+  --secentral-card-stroke: rgba(147, 197, 253, 0.08);
+  --secentral-card-background: linear-gradient(180deg, rgba(255, 255, 255, 0.014), rgba(255, 255, 255, 0) 42%),
+    radial-gradient(180px 130px at var(--light-x, 110%) var(--light-y, 116%), rgba(96, 165, 250, 0.04), transparent 62%),
+    radial-gradient(210px 155px at calc(var(--light-x, 110%) - 12%) calc(var(--light-y, 116%) - 8%), rgba(167, 139, 250, 0.035), transparent 66%),
+    rgba(10, 15, 26, 0.94);
+  --secentral-panel-background: radial-gradient(260px 190px at var(--light-x, 108%) var(--light-y, 116%), var(--secentral-reveal-blue), transparent 68%),
+    radial-gradient(300px 220px at calc(var(--light-x, 108%) - 10%) calc(var(--light-y, 116%) - 9%), var(--secentral-reveal-violet), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.010), transparent 30%),
+    var(--theme-surface-1);
+  --secentral-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.018),
+    0 8px 18px rgba(0, 0, 0, 0.12);
+  --secentral-card-header-background: linear-gradient(180deg, rgba(255, 255, 255, 0.014), rgba(255, 255, 255, 0) 78%);
+  --secentral-period-background: radial-gradient(220px 150px at var(--light-x, 108%) var(--light-y, 116%), rgba(96, 165, 250, 0.06), transparent 60%),
+    radial-gradient(250px 170px at calc(var(--light-x, 108%) - 12%) calc(var(--light-y, 116%) - 8%), rgba(167, 139, 250, 0.05), transparent 64%),
+    var(--theme-surface-1);
+  --primary-fill: rgba(12, 25, 47, 0.56);
+  --primary-fill-hover: rgba(13, 29, 55, 0.60);
+  --primary-fill-pressed: rgba(10, 22, 42, 0.66);
+  --primary-stroke: rgba(125, 168, 235, 0.16);
+  --primary-stroke-hover: rgba(147, 197, 253, 0.23);
+  --primary-stroke-pressed: rgba(125, 168, 235, 0.16);
+  --primary-text: #f7fbff;
+  --primary-reveal-blue: rgba(126, 171, 255, 0.105);
+  --primary-reveal-violet: rgba(155, 133, 245, 0.060);
+  --primary-shadow: 0 4px 10px rgba(3, 12, 31, 0.14), 0 1px 2px rgba(0, 0, 0, 0.14);
+  --button-outline-soft: rgba(255, 255, 255, 0.022);
+  --button-outline-hover: rgba(147, 197, 253, 0.08);
+  --button-halo-dark: rgba(9, 44, 98, 0.18);
+  --button-halo-dark-strong: rgba(12, 56, 124, 0.24);
+  --elevation-2: 0 2px 5px rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0, 0, 0, 0.14);
+  --elevation-8: 0 8px 20px rgba(0, 0, 0, 0.24), 0 2px 6px rgba(0, 0, 0, 0.18);
+  --elevation-16: 0 18px 48px rgba(0, 0, 0, 0.34), 0 6px 16px rgba(0, 0, 0, 0.22);
+  --motion-duration-fast: 110ms;
+  --motion-duration-normal: 170ms;
+  --motion-duration-slow: 240ms;
+  --ease-fluent: cubic-bezier(.16, 1, .3, 1);
+  --control-fill: rgba(255, 255, 255, 0.036);
+  --control-fill-hover: rgba(255, 255, 255, 0.058);
+  --control-fill-pressed: rgba(255, 255, 255, 0.026);
+  --control-stroke: rgba(255, 255, 255, 0.060);
+  --control-stroke-hover: rgba(147, 197, 253, 0.18);
+  --focus-ring: rgba(96, 165, 250, 0.88);
+  --focus-ring-soft: rgba(96, 165, 250, 0.20);
+  --theme-accent: #3b82f6;
+  --theme-accent-soft: #60a5fa;
+  --theme-accent-deep: #2563eb;
+  --theme-accent-muted: rgba(27, 27, 83, 0.5);
+  --theme-accent-line: rgba(59, 130, 246, 0.3);
+  --theme-teal: #14b8a6;
+  --theme-teal-soft: #5eead4;
+  --theme-violet: #a78bfa;
+  --theme-violet-text: #c4b5fd;
+  --button-primary-top: #4b88f8;
+  --button-primary-bottom: #2563eb;
+  --button-primary-hover-top: #60a5fa;
+  --button-primary-hover-bottom: #2f6ef1;
+  --button-primary-active: #1e4ec5;
+  --button-primary-border: rgba(96, 165, 250, 0.55);
+  --button-primary-text: #ffffff;
+  --button-primary-shadow: 0 7px 17px rgba(30, 64, 175, 0.34), 0 2px 5px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.21), inset 0 -1px 0 rgba(18, 41, 115, 0.36);
+  --button-primary-shadow-hover: 0 10px 23px rgba(37, 99, 235, 0.42), 0 2px 6px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(18, 41, 115, 0.3);
+  --button-secondary-top: #1c2840;
+  --button-secondary-bottom: #121c2d;
+  --button-secondary-hover-top: #243653;
+  --button-secondary-hover-bottom: #18253b;
+  --button-secondary-active: #0e1726;
+  --button-secondary-border: rgba(96, 165, 250, 0.24);
+  --button-secondary-border-hover: rgba(96, 165, 250, 0.4);
+  --button-secondary-text: #d3e2f7;
+  --button-secondary-shadow: 0 5px 13px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.065), inset 0 -1px 0 rgba(0, 0, 0, 0.36);
+  --button-ghost-bg: rgba(27, 27, 83, 0.16);
+  --button-ghost-hover: rgba(59, 130, 246, 0.09);
+  --button-ghost-border: rgba(59, 130, 246, 0.17);
+  --button-ghost-text: #aabbd3;
+  --state-success: #22c55e;
+  --state-success-strong: #16a34a;
+  --state-success-soft: rgba(22, 163, 74, 0.15);
+  --state-success-line: rgba(34, 197, 94, 0.3);
+  --state-warning: #f59e0b;
+  --state-warning-strong: #d97706;
+  --state-warning-soft: rgba(217, 119, 6, 0.15);
+  --state-warning-line: rgba(245, 158, 11, 0.3);
+  --state-danger: #ef4444;
+  --state-danger-strong: #dc2626;
+  --state-danger-soft: rgba(220, 38, 38, 0.15);
+  --state-danger-line: rgba(239, 68, 68, 0.3);
+  --state-info: #60a5fa;
+  --state-info-soft: rgba(27, 27, 83, 0.5);
+  --state-info-line: rgba(59, 130, 246, 0.3);
+  --state-neutral: #8095b5;
+  --state-neutral-soft: rgba(77, 96, 128, 0.15);
+  --state-neutral-line: rgba(77, 96, 128, 0.3);
+  --button-success-top: #2fbd69;
+  --button-success-bottom: #168847;
+  --button-success-border: rgba(78, 220, 126, 0.44);
+  --button-warning-top: #e6a92e;
+  --button-warning-bottom: #a9680e;
+  --button-warning-border: rgba(251, 191, 36, 0.46);
+  --button-danger-top: #e85b5b;
+  --button-danger-bottom: #b92c2c;
+  --button-danger-border: rgba(248, 113, 113, 0.46);
+  --chart-primary: #3b82f6;
+  --chart-primary-fill: rgba(59, 130, 246, 0.12);
+  --chart-secondary: #14b8a6;
+  --chart-secondary-fill: rgba(20, 184, 166, 0.1);
+  --chart-tertiary: #a78bfa;
+  --chart-tertiary-fill: rgba(167, 139, 250, 0.09);
+  --chart-success: #22c55e;
+  --chart-success-fill: rgba(34, 197, 94, 0.09);
+  --chart-warning: #f59e0b;
+  --chart-warning-fill: rgba(245, 158, 11, 0.09);
+  --chart-danger: #ef4444;
+  --chart-danger-fill: rgba(239, 68, 68, 0.1);
+  --chart-pink: #ec4899;
+  --chart-neutral: #64748b;
+  --chart-grid: rgba(255, 255, 255, 0.045);
+  --chart-tick: #64748b;
+  --chart-tooltip: rgba(10, 15, 26, 0.97);
+  --chart-tooltip-line: rgba(59, 130, 246, 0.22);
+  --chart-tooltip-title: #dce8fb;
+  --chart-tooltip-body: #91a4c2;
+  --bg0: #05070d;
+  --bg1: #0a0f1a;
+  --bg2: #0f1623;
+  --bg3: #161f30;
+  --bg3-deep: #101720;
+  --bg4: #1c2840;
+  --accent: #1b1b53;
+  --accent-l: #2a2a7a;
+  --accent-ll: #3b3ba8;
+  --blue1: #1e40af;
+  --blue2: #2563eb;
+  --blue3: #3b82f6;
+  --blue4: #60a5fa;
+  --blue5: #93c5fd;
+  --teal1: #0d9488;
+  --teal2: #14b8a6;
+  --teal3: #5eead4;
+  --cyan: #37c1c5;
+  --indigo-soft: #7c77e8;
+  --sky-soft: #75bff5;
+  --green1: #166534;
+  --green2: #16a34a;
+  --green3: #22c55e;
+  --amber1: #92400e;
+  --amber2: #d97706;
+  --amber3: #f59e0b;
+  --amber4: #fbbf24;
+  --red1: #991b1b;
+  --red2: #dc2626;
+  --red3: #ef4444;
+  --purple2: #a78bfa;
+  --purple3: #c4b5fd;
+  --text0: #f4f8ff;
+  --text1: #c5d5ee;
+  --text2: #8095b5;
+  --text3: #4d6080;
+  --text4: #2d3d55;
+  --num-bg: #1b1b53;
+  --num-text: #d0d8ff;
+  --border0: rgba(59, 130, 246, 0.08);
+  --border1: rgba(59, 130, 246, 0.15);
+  --border2: rgba(59, 130, 246, 0.28);
+  --border3: rgba(59, 130, 246, 0.45);
+}
+
+/*
+ * SECENTRAL classic visual layer
+ *
+ * The legacy stylesheet remains the source of truth for the original visual
+ * identity. This file only neutralizes later polish layers on native/new
+ * components so the classic theme keeps the flat, compact SECENTRAL grammar.
+ * It intentionally contains no layout, content, route or runtime behavior.
+ */
+
+:root[data-theme='classic-dark'] {
+  --theme-highlight: transparent;
+  --theme-shadow-card: none;
+  --theme-shadow-card-hover: none;
+  --button-primary-shadow: none;
+  --button-primary-shadow-hover: none;
+  --button-secondary-shadow: none;
+}
+
+:root[data-theme='classic-dark'] body,
+:root[data-theme='classic-dark'] .main {
+  background-image: none !important;
+}
+
+:root[data-theme='classic-dark'] .sidebar,
+:root[data-theme='classic-dark'] .topbar,
+:root[data-theme='classic-dark'] .logo-icon-box {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+:root[data-theme='classic-dark'] .logo-icon-box {
+  border: 0 !important;
+  background: var(--accent) !important;
+  color: var(--blue4) !important;
+}
+
+:root[data-theme='classic-dark'] .nav-item-slim {
+  transform: none !important;
+}
+
+:root[data-theme='classic-dark'] .nav-item-slim::after {
+  display: none !important;
+}
+
+:root[data-theme='classic-dark'] .nav-item-slim.active::before {
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 3px !important;
+  border-radius: 0 !important;
+  background: var(--blue3) !important;
+  box-shadow: 0 0 8px var(--blue3) !important;
+}
+
+/* Flat surfaces from the original SECENTRAL stylesheet. */
+:root[data-theme='classic-dark'] :where(
+  .card,
+  .cfg-card,
+  .cfg-svc-card,
+  .cfg-maint-card,
+  .cfg-diag-card,
+  .cfg-session,
+  .network-interface-card,
+  .network-summary-card,
+  .network-panel,
+  .network-topology-card,
+  .conn-filter-card,
+  .conn-context-card,
+  .conn-analytics-card,
+  .conn-table-card,
+  .nat-table-card,
+  .fw-table-card,
+  .bl-card,
+  .mcard,
+  .stats-strip,
+  .app-page-state-card,
+  .rset-card
+) {
+  border-color: var(--border1) !important;
+  background: var(--bg1) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme='classic-dark'] :where(
+  .card,
+  .cfg-card,
+  .cfg-svc-card,
+  .cfg-maint-card,
+  .cfg-diag-card,
+  .network-interface-card,
+  .network-summary-card,
+  .network-panel,
+  .network-topology-card,
+  .conn-analytics-card,
+  .mcard,
+  .rset-card
+):hover {
+  border-color: var(--border2) !important;
+  background: var(--bg1) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+:root[data-theme='classic-dark'] :where(
+  .card-header,
+  .cfg-card-header,
+  .cfg-svc-head,
+  .conn-analytics-card-header,
+  .conn-table-toolbar,
+  .network-card-header,
+  .dashboard-card-heading,
+  .nat-table-card > .nat-toolbar,
+  .fw-table-card > .toolbar
+) {
+  border-bottom-color: var(--border0) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* New operational summaries remain present, but use the classic palette. */
+:root[data-theme='classic-dark'] :where(.fw-actionbar, .dns-actionbar, .cfg-actionbar) {
+  border-color: var(--border2) !important;
+  background: var(--bg2) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme='classic-dark'] :where(.fw-actionbar, .dns-actionbar, .cfg-actionbar)::before {
+  background: var(--blue3) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme='classic-dark'] :where(.fw-section-tabs, .cfg-tabs) {
+  border-color: var(--border1) !important;
+  background: var(--bg1) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme='classic-dark'] :where(.fw-toolbar, .dns-toolbar, .conn-table-toolbar) {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Original compact, flat button language. */
+:root[data-theme='classic-dark'] :where(
+  .btn,
+  .ui-confirm-button,
+  .ui-datetime-button,
+  .conn-page-button,
+  .dashboard-update-button-primary,
+  .dashboard-update-button-secondary
+) {
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transform: none !important;
+}
+
+:root[data-theme='classic-dark'] :where(
+  .btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-ghost),
+  .btn-secondary,
+  .ui-datetime-button:not(.is-ghost)
+) {
+  border: 1px solid var(--border1) !important;
+  background: rgba(27, 27, 83, 0.4) !important;
+  color: var(--blue4) !important;
+}
+
+:root[data-theme='classic-dark'] :where(
+  .btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-warning):not(.btn-ghost),
+  .btn-secondary,
+  .ui-datetime-button:not(.is-ghost)
+):hover:not(:disabled) {
+  border-color: var(--border2) !important;
+  background: rgba(27, 27, 83, 0.7) !important;
+  color: var(--blue4) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+:root[data-theme='classic-dark'] :where(.btn-primary, .dashboard-update-button-primary, .ui-confirm-accept) {
+  border: 1px solid var(--border2) !important;
+  background: rgba(37, 99, 235, 0.38) !important;
+  color: var(--blue5) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme='classic-dark'] :where(.btn-primary, .dashboard-update-button-primary, .ui-confirm-accept):hover:not(:disabled) {
+  background: rgba(37, 99, 235, 0.56) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+:root[data-theme='classic-dark'] :where(
+  .btn-ghost,
+  .dashboard-update-button-secondary,
+  .ui-confirm-cancel,
+  .ui-datetime-button.is-ghost,
+  .conn-page-button
+) {
+  border: 1px solid var(--border1) !important;
+  background: transparent !important;
+  color: var(--text2) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme='classic-dark'] :where(
+  .btn-ghost,
+  .dashboard-update-button-secondary,
+  .ui-confirm-cancel,
+  .ui-datetime-button.is-ghost,
+  .conn-page-button
+):hover:not(:disabled) {
+  border-color: var(--border2) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: var(--text1) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+:root[data-theme='classic-dark'] .btn-success {
+  border-color: rgba(34, 197, 94, 0.3) !important;
+  background: rgba(22, 163, 74, 0.15) !important;
+  color: var(--green3) !important;
+}
+
+:root[data-theme='classic-dark'] .btn-warning {
+  border-color: rgba(245, 158, 11, 0.3) !important;
+  background: rgba(217, 119, 6, 0.15) !important;
+  color: var(--amber3) !important;
+}
+
+:root[data-theme='classic-dark'] .btn-danger {
+  border-color: rgba(239, 68, 68, 0.3) !important;
+  background: rgba(220, 38, 38, 0.15) !important;
+  color: var(--red3) !important;
+}
+
+:root[data-theme='classic-dark'] :where(.btn-success, .btn-warning, .btn-danger):hover:not(:disabled) {
+  filter: brightness(1.14);
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Controls and tables return to the original flat planes. */
+:root[data-theme='classic-dark'] :where(
+  input:not([type]),
+  input[type='text'],
+  input[type='number'],
+  input[type='search'],
+  input[type='url'],
+  input[type='email'],
+  input[type='password'],
+  input[type='tel'],
+  input[type='date'],
+  input[type='time'],
+  input[type='datetime-local'],
+  select,
+  textarea,
+  .ui-select-trigger,
+  .ui-datetime-trigger
+) {
+  border-color: var(--border1) !important;
+  background: var(--bg3) !important;
+  color: var(--text1) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme='classic-dark'] :where(.ui-select-menu, .ui-datetime-popover, .modal, .modal-content, .ui-confirm-dialog) {
+  border-color: var(--border1) !important;
+  background: var(--bg2) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+:root[data-theme='classic-dark'] :where(.modal-bg, .modal-overlay, .ui-confirm-backdrop) {
+  background: rgba(5, 7, 13, 0.75) !important;
+  backdrop-filter: none !important;
+}
+
+:root[data-theme='classic-dark'] .tbl th,
+:root[data-theme='classic-dark'] :where(.fw-table, .nat-table, .conn-table, .cfg-user-table, .network-table) thead th {
+  border-bottom-color: var(--border1) !important;
+  background: var(--bg0) !important;
+  color: var(--text3) !important;
+}
+
+:root[data-theme='classic-dark'] .tbl td,
+:root[data-theme='classic-dark'] :where(.fw-table, .nat-table, .conn-table, .cfg-user-table, .network-table) tbody td {
+  border-bottom-color: var(--border0) !important;
+  background: transparent !important;
+}
+
+:root[data-theme='classic-dark'] .tbl tbody tr:hover td,
+:root[data-theme='classic-dark'] :where(.fw-table, .nat-table, .conn-table, .cfg-user-table, .network-table) tbody tr:hover td {
+  background: rgba(59, 130, 246, 0.04) !important;
+}
+
+:root[data-theme='classic-dark'] :where(
+  .dashboard-chart-body,
+  .dashboard-io-body,
+  .dashboard-interface-body,
+  .dashboard-ids-body,
+  .conn-analytics-chart-body,
+  .conn-state-analytics-body,
+  .chart-wrap,
+  .chart-container
+) {
+  background: transparent !important;
+}
+
+:root[data-theme='classic-dark'] :where(.dashboard-chart-legend, .conn-chart-legend) {
+  background: var(--bg1) !important;
+}
+
+/* The shared switch keeps its behavior, with the original flat track. */
+:root[data-theme='classic-dark'] .ui-switch {
+  border-color: var(--border2) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+:root[data-theme='classic-dark'] .ui-switch span {
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme='classic-dark'] .ui-switch.is-checked {
+  border-color: rgba(34, 197, 94, 0.3) !important;
+  background: rgba(34, 197, 94, 0.35) !important;
+  box-shadow: none !important;
+}
+
+/* Scoped shell correction: Vue navigation uses real buttons. Without this
+   reset Firefox paints each classic nav item with its native grey button
+   surface, hiding the original navy sidebar. */
+:root[data-theme='classic-dark'] .app-nav-button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text2);
+  font: inherit;
+  text-align: center;
+}
+
+:root[data-theme='classic-dark'] .app-nav-button:hover {
+  background: rgba(59, 130, 246, 0.05);
+  color: var(--text1);
+}
+
+:root[data-theme='classic-dark'] .app-nav-button.active {
+  background: rgba(27, 27, 83, 0.5);
+  color: var(--blue4);
+}
+
+/* Balanced vertical rhythm for the dense security modules. The IDS page was
+   being forced back to display:block by .page.active, so its authored gap was
+   never applied. Firewall used several independent 12px margins. Both now use
+   one compact middle-ground rhythm while preserving component geometry. */
+:root[data-theme='classic-dark'] {
+  --classic-module-rhythm: 10px;
+}
+
+:root[data-theme='classic-dark'] .page.ids-page.active {
+  display: flex;
+  flex-direction: column;
+  gap: var(--classic-module-rhythm);
+}
+
+:root[data-theme='classic-dark'] .ids-tab-pane {
+  gap: var(--classic-module-rhythm);
+}
+
+:root[data-theme='classic-dark'] .ids-stats-strip {
+  margin-bottom: 0;
+}
+
+:root[data-theme='classic-dark'] .ids-overview-grid {
+  gap: var(--classic-module-rhythm);
+}
+
+:root[data-theme='classic-dark'] #ids-resource-warn:empty {
+  display: none;
+}
+
+:root[data-theme='classic-dark'] :where(
+  .fw-section-tabs,
+  .fw-actionbar,
+  .fw-runtime-warning,
+  .fw-stats-strip,
+  .fw-chain-tabs,
+  .fw-toolbar,
+  .fw-load-error
+) {
+  margin-bottom: var(--classic-module-rhythm) !important;
+}
+
+
+/* Extracted from src/app/design-system.css */
+:root[data-theme="classic-dark"] {
+  /* Keep the dimensions authored by the original SECENTRAL stylesheet. */
+  --radius-panel: var(--radius-lg);
+  --radius-card: var(--radius-lg);
+  --radius-control: var(--radius-md);
+}

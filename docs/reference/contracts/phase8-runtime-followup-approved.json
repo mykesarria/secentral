@@ -1,0 +1,32 @@
+{
+  "revision": "Phase 8 runtime follow-up from Debian 13 reboot testing",
+  "purpose": "Approve only the runtime fixes proven necessary by the Phase 8 Host VM test: integrate Unbound resolver ownership with NetworkManager without replacing the existing systemd-resolved path, tolerate boot ordering for enabled Unbound, flush active connection state during graceful Manager shutdown, keep PTR host identity out of Domain, and tear down the SPA after session expiry.",
+  "frontend_files": {
+    "webui/src/features/connections/connections.utils.ts": "20753dcc7d685a46cfd40b1b27d6a973f754830d6b4649000f6637638c01b5fb",
+    "webui/src/shared/api/http.ts": "9851de519f72542d29995ff13829de68614ead72a0db1fadabf7f49b64426644"
+  },
+  "declaration_replacements": {
+    "cmd/netdaemon": [
+      {
+        "old": "4b0e1b64cf2373c9104ee18cc080a51fcc7bdc08ae884970f7c82c03da1a3196",
+        "new": "26cc1bd83a8e1e00d432453a3c7dd08cb3b2f9378029954c5f10719900e30d77",
+        "symbol": "(*Dispatcher).reconcileUnboundRuntime"
+      },
+      {
+        "old": "115738b485141c6c189de3ecea0155f69458f81ffaf458cb1fa228a212b49708",
+        "new": "4caa57bbf098326aeb323cb8a90a533ec8aa444e6f812895a7a50d3db685e904",
+        "symbol": "resolverConfiguredForLocalUnbound"
+      },
+      {
+        "old": "cc0a8b50dad150ea255d33e7332516f3d4b58cafb14e3dbf28e4ba2bf39c4005",
+        "new": "f54aa549cbb3aadc7f5b398863685f39d008b66f1dc61eb8ce07fc24c9d23443",
+        "symbol": "takeoverDNS"
+      },
+      {
+        "old": "243b44f56b13665d55cf726937030337c044e20152cb109ff81c7afa11daacd6",
+        "new": "6c87166c533282894471bc79921454b01e27b1c151a9b0180bfa4d9b7514854f",
+        "symbol": "restoreDNS"
+      }
+    ]
+  }
+}

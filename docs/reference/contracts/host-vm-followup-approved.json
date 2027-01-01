@@ -1,0 +1,29 @@
+{
+  "revision": "Host VM follow-up: APT refresh boundary + firewall management labels",
+  "purpose": "Approve only the post-closure fixes proven by Debian 13 VM testing: run the network-facing APT index refresh in a transient systemd service so the daemon keeps its hardened execution context while APT retains its normal sandbox, and relabel seeded SSH/Web convenience rules without changing operator policy fields. Fresh web seed now matches the actual default Manager listener on 8080.",
+  "sql": {
+    "count": 172,
+    "sha256": "6f5b36b4c891d2d618f44cc12795a8532b1e9ad0be2f338464e4c00324e3e6dd"
+  },
+  "declaration_replacements": {
+    "cmd/netdaemon": [
+      {
+        "old": "875cf5d5831d9b6447ad99a214c2e974beddddd0373978880508b7fa74e5500d",
+        "new": "0063eb3a06d786d6c93df4b6a01d9163e42ca6530108b109b79a5bf5b7607663",
+        "symbol": "(*Dispatcher).getSystemUpdates"
+      }
+    ],
+    "internal/store/sqlite": [
+      {
+        "old": "a6c821f08d929a26147626fda6eb2a52290bd9d36143af11bf6e231885b48f7f",
+        "new": "2192978229a5c190ce50544b5eabc2341ce97ed528ddf216db0692a6056e403d",
+        "symbol": "(*DB).SeedDefaultFirewallRules"
+      },
+      {
+        "old": "770558b2bd1cf436c960a9f3024d63b56e45f1eea13692584df0bb35ebd6eede",
+        "new": "f63896103d3ec0b013fba136d0d9814fd473ba7adca8fdca2c9ec8efe80d60ed",
+        "symbol": "(*DB).migrate"
+      }
+    ]
+  }
+}

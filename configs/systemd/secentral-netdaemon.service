@@ -1,0 +1,65 @@
+[Unit]
+Description=SECENTRAL Net-Daemon (privileged kernel controller)
+Documentation=https://github.com/secentral/secentral
+After=nftables.service
+Wants=nftables.service
+Before=secentral-manager.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+# Runs as root — this is the ONE privileged binary in the SECENTRAL stack.
+# It manages nftables, routes, conntrack, and system services (Unbound, Suricata).
+# Security comes from systemd sandboxing below, not from the user account.
+# The secentral-manager (web interface) runs unprivileged as User=secentral.
+User=root
+Group=secentral
+EnvironmentFile=/etc/secentral/daemon.env
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=DEBIAN_FRONTEND=noninteractive
+ExecStart=/usr/local/bin/secentral-netdaemon
+Restart=on-failure
+RestartSec=3s
+RuntimeDirectory=secentral
+RuntimeDirectoryMode=0750
+
+# ── Systemd sandbox hardening ────────────────────────────────
+# Limits blast radius even when running as root.
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
+NoNewPrivileges=yes
+UMask=0027
+# Settings > General is the only code path allowed to change hostname/timezone.
+# The Net-Daemon validates values and performs rollback before invoking these APIs.
+ProtectHostname=no
+ProtectClock=no
+ProtectKernelLogs=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RemoveIPC=yes
+KeyringMode=private
+SystemCallArchitectures=native
+# The controller needs Netlink for nftables/conntrack and Internet sockets for
+# managed resolvers and diagnostics; no other address-family is legitimate.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+# A strict read-only filesystem policy needs additional VM validation because
+# the daemon deliberately manages APT indexes, Unbound, Suricata and resolver
+# configuration. ProtectSystem=full still makes /usr and boot paths read-only;
+# the explicit list documents the intended mutable surface for the future
+# strict profile.
+ReadWritePaths=/var/lib/secentral /var/lib/secentral-privileged /var/lib/unbound /var/lib/suricata /var/log/secentral /proc/sys/net \
+               /var/lib/apt /var/cache/apt /var/lib/dpkg -/var/log/apt -/var/log/dpkg.log /run/lock \
+               /etc/secentral /etc/unbound /etc/suricata -/etc/wireguard /etc/systemd/system /etc/sysctl.d \
+               /etc/resolv.conf -/etc/systemd/resolved.conf.d \
+               -/etc/NetworkManager -/etc/NetworkManager/conf.d -/etc/NetworkManager/dispatcher.d \
+               /run/secentral
+
+# ── Resource limits ──────────────────────────────────────────
+LimitNOFILE=65536
+MemoryHigh=1G
+MemoryMax=2G
+
+[Install]
+WantedBy=multi-user.target

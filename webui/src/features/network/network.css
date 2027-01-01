@@ -1,0 +1,1435 @@
+.network-page {
+  --network-gap: 12px;
+}
+
+.network-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.network-heading h1 {
+  margin: 0;
+  color: var(--text0);
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.network-heading p {
+  margin: 3px 0 0;
+  color: var(--text2);
+  font-size: 12px;
+}
+
+.network-heading .network-mode-note {
+  color: var(--text3);
+  font-size: 10.5px;
+}
+
+.network-heading-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.network-observed,
+.network-card-help {
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.network-tabs {
+  margin-bottom: 16px;
+}
+
+.network-tabs .tab {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  font-family: var(--font-ui);
+}
+
+.network-tabs .tab.active {
+  border-bottom-color: var(--blue3);
+  color: var(--blue4);
+}
+
+.network-section {
+  min-width: 0;
+}
+
+.network-stats {
+  margin-bottom: 12px;
+}
+
+.network-stats .stat-cell {
+  min-width: 0;
+}
+
+.network-stats .stat-val.ok { color: var(--green3); }
+.network-stats .stat-val.warn { color: var(--amber3); }
+
+.network-interface-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(115deg, rgba(59, 130, 246, .065), transparent 52%),
+    var(--bg1);
+}
+
+.network-interface-context > div:first-child { min-width: 0; }
+
+.network-context-eyebrow {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--blue4);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: .09em;
+}
+
+.network-interface-context strong {
+  color: var(--text0);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.network-interface-context p {
+  max-width: 720px;
+  margin: 3px 0 0;
+  color: var(--text3);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.network-context-groups {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+.network-context-warning,
+.network-context-ok {
+  padding: 4px 7px;
+  border: 1px solid rgba(245, 158, 11, .22);
+  border-radius: 999px;
+  background: rgba(245, 158, 11, .055);
+  color: var(--amber3);
+  font-size: 9px;
+}
+
+.network-context-ok {
+  border-color: rgba(34, 197, 94, .2);
+  background: rgba(34, 197, 94, .05);
+  color: var(--green3);
+}
+
+.network-stat-sub {
+  margin-top: 1px;
+  color: var(--text3);
+  font-size: 9.5px;
+}
+
+.network-pool {
+  overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.network-toolbar {
+  flex-wrap: wrap;
+}
+
+.network-toolbar .toolbar-search {
+  min-width: 240px;
+}
+
+.network-filter-toolbar > .ui-select {
+  width: min(210px, 100%);
+}
+
+.network-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-md);
+  font-size: 11px;
+}
+
+.network-alert-error {
+  border-color: rgba(239, 68, 68, .28);
+  background: rgba(239, 68, 68, .07);
+  color: var(--red3);
+}
+
+.network-alert-warn {
+  border-color: rgba(245, 158, 11, .25);
+  background: rgba(245, 158, 11, .06);
+  color: var(--amber3);
+}
+
+.network-alert-info {
+  border-color: rgba(59, 130, 246, .22);
+  background: rgba(59, 130, 246, .055);
+  color: var(--text2);
+}
+
+.network-interface-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--network-gap);
+}
+
+.network-interface-card {
+  min-width: 0;
+}
+
+.network-interface-card.is-up {
+  border-color: rgba(34, 197, 94, .16);
+}
+
+.network-interface-card.is-no-carrier {
+  border-color: rgba(245, 158, 11, .2);
+}
+
+.network-interface-diagnostics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.network-interface-diagnostics span {
+  padding: 3px 6px;
+  border: 1px solid rgba(245, 158, 11, .18);
+  border-radius: 999px;
+  background: rgba(245, 158, 11, .045);
+  color: var(--amber3);
+  font-size: 8.5px;
+}
+
+.network-dhcp-scope-state {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.network-vlan-delivery-warning {
+  margin: 0 14px 10px;
+  padding: 8px 9px;
+  border: 1px solid rgba(245, 158, 11, .2);
+  border-radius: var(--radius-sm);
+  background: rgba(245, 158, 11, .055);
+  color: var(--amber3);
+  font-size: 9.5px;
+  line-height: 1.45;
+}
+
+.network-vlan-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.network-interface-header {
+  gap: 12px;
+}
+
+.network-interface-identity,
+.network-interface-badges,
+.network-device-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.network-interface-title {
+  color: var(--text0);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.network-interface-title .num {
+  margin-left: 5px;
+  color: var(--text3);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.network-interface-sub,
+.network-cell-sub {
+  margin-top: 2px;
+  color: var(--text3);
+  font-size: 9.5px;
+}
+
+.network-interface-badges {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.network-address-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.network-address-stack > div {
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--border0);
+  border-radius: var(--radius-sm);
+  background: var(--bg2);
+}
+
+.network-address-stack span,
+.network-interface-facts span,
+.network-readonly-facts span {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--text3);
+  font-size: 9px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.network-address-stack em {
+  color: var(--text3);
+  font-size: 10.5px;
+  font-style: normal;
+}
+
+.network-addresses {
+  display: grid;
+  gap: 3px;
+}
+
+.network-addresses code,
+.network-ipv6-list code {
+  overflow: hidden;
+  color: var(--num-text);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.network-interface-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.network-interface-facts > div { min-width: 0; }
+
+.network-interface-facts strong {
+  display: block;
+  overflow: hidden;
+  color: var(--text1);
+  font-size: 10.5px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.network-interface-facts .network-rx { color: var(--teal2); }
+.network-interface-facts .network-tx { color: var(--blue4); }
+.network-interface-facts .network-error-value { color: var(--red3); }
+
+.network-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  padding: 9px 14px;
+  border-top: 1px solid var(--border0);
+  background: rgba(255, 255, 255, .012);
+}
+
+.network-management-source {
+  margin-right: auto;
+  color: var(--text3);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.network-card-actions .btn { font-size: 10.5px; }
+
+.network-empty {
+  padding: 40px 12px;
+  color: var(--text3);
+  text-align: center;
+}
+
+.network-gateway-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.network-route-context {
+  margin-top: 0;
+}
+
+.network-route-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 16px 0 9px;
+}
+
+.network-route-section-title > div {
+  display: grid;
+  gap: 2px;
+}
+
+.network-route-section-title strong {
+  color: var(--text0);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.network-route-section-title span,
+.network-system-gateways > span {
+  color: var(--text3);
+  font-size: 9.5px;
+}
+
+.network-static-route-title {
+  margin-top: 20px;
+}
+
+.network-managed-gateway-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.network-managed-gateway-card {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.network-managed-gateway-card.is-ready {
+  border-color: rgba(34, 197, 94, .2);
+}
+
+.network-managed-gateway-card.is-down,
+.network-managed-gateway-card.is-pending {
+  border-color: rgba(245, 158, 11, .24);
+}
+
+.network-managed-gateway-card.is-disabled {
+  opacity: .68;
+}
+
+.network-managed-gateway-head,
+.network-managed-gateway-head > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.network-managed-gateway-head {
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border0);
+}
+
+.network-managed-gateway-head > div:first-child {
+  min-width: 0;
+}
+
+.network-managed-gateway-head > div:first-child > div {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.network-managed-gateway-head strong,
+.network-managed-gateway-head span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.network-managed-gateway-head strong {
+  color: var(--text0);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.network-managed-gateway-head > div:first-child span {
+  color: var(--text3);
+  font-size: 9px;
+}
+
+.network-managed-gateway-body {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.network-managed-gateway-body > div {
+  min-width: 0;
+}
+
+.network-managed-gateway-body span {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--text3);
+  font-size: 8.5px;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+
+.network-managed-gateway-body code,
+.network-managed-gateway-body strong {
+  display: block;
+  overflow: hidden;
+  color: var(--num-text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.network-gateway-evidence {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 14px 10px;
+  color: var(--text3);
+  font-size: 8.8px;
+}
+
+.network-managed-gateway-card.is-down .network-gateway-evidence,
+.network-managed-gateway-card.is-pending .network-gateway-evidence {
+  color: var(--amber3);
+}
+
+.network-gateway-empty {
+  grid-column: 1 / -1;
+  padding: 22px 14px;
+  border: 1px dashed var(--border1);
+  border-radius: var(--radius-md);
+  color: var(--text3);
+  font-size: 10.5px;
+  text-align: center;
+}
+
+.network-system-gateways {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.network-system-gateways .network-gateway-grid {
+  margin-bottom: 0;
+}
+
+.network-gateway-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-md);
+  background: var(--bg1);
+}
+
+.network-gateway-card > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.network-gateway-card strong {
+  color: var(--text0);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.network-gateway-card > div:last-child span {
+  color: var(--text3);
+  font-size: 9.5px;
+}
+
+.network-table-card {
+  overflow: visible;
+}
+
+.network-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: inherit;
+}
+
+.network-route-table { min-width: 980px; }
+.network-device-table { min-width: 1050px; }
+
+.network-route-table code,
+.network-device-table code,
+.network-reservations code {
+  color: var(--num-text);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.network-row-muted { opacity: .58; }
+
+.network-route-issue {
+  color: var(--amber3);
+  font-size: 10px;
+}
+
+.network-route-ok {
+  color: var(--green3);
+  font-size: 10px;
+}
+
+.network-actions-cell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.network-actions-cell .btn {
+  margin-left: 5px;
+  padding: 4px 8px;
+  font-size: 10px;
+}
+
+.network-empty-cell {
+  padding: 34px 12px !important;
+  color: var(--text3);
+  text-align: center;
+}
+
+.network-device-name strong,
+.network-device-name span {
+  display: block;
+}
+
+.network-device-name strong {
+  color: var(--text0);
+  font-size: 11.5px;
+  font-weight: 550;
+}
+
+.network-device-name span {
+  color: var(--text3);
+  font-size: 9.5px;
+}
+
+.network-ipv6-list {
+  display: grid;
+  gap: 2px;
+  margin-top: 3px;
+  max-width: 255px;
+}
+
+.network-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border0);
+  color: var(--text3);
+  font-size: 10px;
+}
+
+.network-pagination > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.network-pagination .btn { padding: 3px 8px; }
+.network-pagination .ui-select { width: 132px; }
+
+.network-reservations {
+  margin-top: 12px;
+}
+
+.network-dhcp-service-bar .btn { flex: 0 0 auto; }
+
+.network-dhcp-topology,
+.network-dhcp-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.network-topology-card,
+.network-dhcp-scope { min-width: 0; overflow: hidden; }
+
+.network-dhcp-topology > .network-topology-card:last-of-type:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.network-topology-head,
+.network-topology-head > div,
+.network-dhcp-scope-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.network-topology-head,
+.network-dhcp-scope-head {
+  justify-content: space-between;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--border0);
+}
+
+.network-topology-head strong,
+.network-dhcp-scope-head strong {
+  color: var(--text0);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.network-dhcp-scope-head > div { display: grid; min-width: 0; gap: 2px; }
+.network-dhcp-scope-head > div span { color: var(--text3); font-size: 9px; }
+
+.network-topology-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 13px;
+  color: var(--text3);
+  text-align: center;
+}
+
+.network-topology-flow div { display: grid; gap: 2px; }
+.network-topology-flow strong { color: var(--num-text); font-family: var(--font-mono); font-size: 15px; }
+.network-topology-flow span,
+.network-topology-meta,
+.network-dhcp-pool small { color: var(--text3); font-size: 9px; }
+
+.network-topology-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 13px 11px;
+}
+
+.network-dhcp-scope.is-disabled { opacity: .65; }
+.network-dhcp-pool { padding: 12px 13px 9px; }
+.network-dhcp-pool > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.network-dhcp-pool span,
+.network-dhcp-scope-facts span { color: var(--text3); font-size: 8.5px; letter-spacing: .035em; text-transform: uppercase; }
+.network-dhcp-pool code,
+.network-dhcp-scope-facts code { overflow: hidden; color: var(--num-text); font-family: var(--font-mono); font-size: 9.5px; text-overflow: ellipsis; white-space: nowrap; }
+
+.network-pool-meter {
+  height: 5px;
+  margin: 8px 0 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--bg3);
+}
+
+.network-pool-meter span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue3), var(--teal2)); }
+
+.network-dhcp-scope-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  padding: 0 13px 12px;
+}
+
+.network-dhcp-scope-facts > div { display: grid; min-width: 0; gap: 3px; }
+.network-dhcp-scope-facts strong { overflow: hidden; color: var(--text1); font-size: 9.5px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+
+.network-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 20px;
+  background: rgba(2, 6, 14, .76);
+  backdrop-filter: blur(5px);
+}
+
+.network-modal {
+  width: min(510px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-lg);
+  background: var(--bg2);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .58), 0 0 32px rgba(59, 130, 246, .05);
+}
+
+.network-modal-wide { width: min(700px, 100%); }
+
+.network-modal-title {
+  color: var(--text0);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.network-modal-title code { color: var(--blue4); }
+
+.network-modal > p {
+  margin: 6px 0 17px;
+  color: var(--text3);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.network-form-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.network-form-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.network-field {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.network-field > span {
+  color: var(--text3);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.network-field input,
+.network-field textarea,
+.network-field .ui-select {
+  width: 100%;
+}
+
+.network-field small {
+  color: var(--text3);
+  font-size: 9px;
+}
+
+.network-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: var(--text1);
+  font-size: 11px;
+}
+
+.network-check-span { grid-column: 1 / -1; }
+
+.network-inline-note {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.network-member-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.network-member-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-sm);
+  background: var(--bg3);
+  cursor: pointer;
+}
+
+.network-member-option:hover,
+.network-member-option.selected {
+  border-color: rgba(59, 130, 246, .35);
+  background: rgba(59, 130, 246, .07);
+}
+
+.network-member-option input {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  accent-color: var(--blue3);
+}
+
+.network-member-option > span {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.network-member-option strong {
+  overflow: hidden;
+  color: var(--text1);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.network-member-option small,
+.network-member-empty {
+  color: var(--text3);
+  font-size: 8.5px;
+}
+
+.network-check input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--blue3);
+}
+
+.network-readonly-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 12px;
+  padding: 10px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-sm);
+  background: var(--bg3);
+}
+
+.network-readonly-facts span { margin: 0; }
+.network-readonly-facts strong { color: var(--text1); font-size: 10.5px; font-weight: 500; }
+
+.network-form-error {
+  margin-top: 12px;
+  padding: 9px 10px;
+  border: 1px solid rgba(239, 68, 68, .25);
+  border-radius: var(--radius-sm);
+  background: rgba(239, 68, 68, .07);
+  color: var(--red3);
+  font-size: 10.5px;
+}
+
+.network-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.network-toast { z-index: 1500; }
+
+@media (max-width: 1120px){
+  .network-interface-grid { grid-template-columns: 1fr; }
+  .network-interface-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .network-managed-gateway-grid { grid-template-columns: 1fr; }
+  .network-dhcp-scope-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 820px){
+  .network-heading { flex-direction: column; }
+  .network-heading-actions { justify-content: flex-start; }
+  .network-interface-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .network-gateway-grid { grid-template-columns: 1fr; }
+  .network-interface-context { align-items: flex-start; flex-direction: column; }
+  .network-context-groups { align-items: flex-start; }
+  .network-dhcp-topology,
+  .network-dhcp-scope-grid { grid-template-columns: 1fr; }
+  .network-filter-toolbar > .ui-select,
+  .network-filter-toolbar .toolbar-search { flex: 1 1 210px; width: auto; }
+}
+
+@media (max-width: 600px){
+  .network-address-stack,
+  .network-form-two { grid-template-columns: 1fr; }
+  .network-member-grid { grid-template-columns: 1fr; }
+  .network-check-span { grid-column: auto; }
+  .network-interface-header,
+  .network-gateway-card { align-items: flex-start; flex-direction: column; }
+  .network-route-section-title,
+  .network-managed-gateway-head,
+  .network-gateway-evidence,
+  .network-dhcp-service-bar { align-items: flex-start; flex-direction: column; }
+  .network-managed-gateway-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .network-interface-badges { justify-content: flex-start; }
+  .network-pagination { align-items: flex-start; flex-direction: column; }
+  .network-modal-backdrop { padding: 8px; }
+  .network-modal { max-height: calc(100vh - 16px); padding: 16px; }
+}
+
+/* ── Porte Fluent v0.4 ─────────────────────────────────────── */
+/* Domínio: teal/cyan — identidade Network. Mesmos tokens canônicos. */
+#page-network {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.network-heading,
+.network-tabs,
+.network-stats,
+.network-interface-card,
+.network-table-card,
+.network-topology-card,
+.network-managed-gateway-card,
+.network-dhcp-scope,
+.network-reservations {
+  box-shadow: var(--secentral-card-shadow);
+}
+
+.network-heading {
+  min-height: 68px;
+  padding: 12px 14px;
+  border-color: rgba(34,211,238,.18);
+  border-radius: var(--radius-lg);
+}
+
+.network-heading::before {
+  background: linear-gradient(180deg,#22d3ee,#3b82f6);
+}
+
+.network-context-eyebrow {
+  color: #22d3ee;
+  letter-spacing: .09em;
+}
+
+.network-heading h2,
+.network-heading strong {
+  color: var(--text0);
+}
+
+.network-tabs {
+  margin: 0;
+  border-color: var(--theme-line-soft);
+  background: rgba(8,13,23,.82);
+}
+
+.network-tabs .tab {
+  transition: color var(--motion-fast),border-color var(--motion-fast),background var(--motion-fast),box-shadow var(--motion-fast);
+}
+
+.network-tabs .tab.active {
+  border-color: rgba(34,211,238,.2) !important;
+  background: rgba(34,211,238,.075) !important;
+  color: #67e8f9 !important;
+  box-shadow: inset 0 0 0 1px rgba(34,211,238,.025);
+}
+
+.network-section {
+  gap: 12px;
+}
+
+.network-interface-grid,
+.network-gateway-grid,
+.network-managed-gateway-grid,
+.network-dhcp-scope-grid {
+  gap: 12px;
+}
+
+.network-interface-card,
+.network-table-card,
+.network-topology-card,
+.network-managed-gateway-card,
+.network-dhcp-scope,
+.network-reservations {
+  --light-x: 108%;
+  --light-y: 116%;
+  overflow: hidden;
+  border-color: var(--secentral-surface-stroke);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(260px 190px at var(--light-x) var(--light-y), var(--secentral-reveal-blue), transparent 68%),
+    radial-gradient(300px 220px at calc(var(--light-x) - 10%) calc(var(--light-y) - 9%), var(--secentral-reveal-violet), transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,0.010), transparent 30%),
+    var(--theme-surface-1);
+  box-shadow: var(--secentral-card-shadow);
+  transition:
+    border-color var(--motion-duration-fast, 110ms) var(--ease-fluent),
+    box-shadow var(--motion-duration-fast, 110ms) var(--ease-fluent),
+    transform var(--motion-duration-fast, 110ms) var(--ease-fluent);
+}
+
+.network-interface-card:hover,
+.network-managed-gateway-card:hover,
+.network-dhcp-scope:hover {
+  border-color: rgba(96, 165, 250, 0.20);
+  transform: translateY(-1px);
+}
+
+/* Status lateral: barra colorida semântica. */
+.network-interface-card.is-up {
+  box-shadow: var(--secentral-card-shadow), inset 2px 0 0 rgba(62, 196, 135, 0.52);
+}
+
+.network-interface-card.is-no-carrier {
+  box-shadow: var(--secentral-card-shadow), inset 2px 0 0 rgba(225, 174, 80, 0.52);
+}
+
+.network-interface-card.is-down {
+  box-shadow: var(--secentral-card-shadow), inset 2px 0 0 rgba(237, 107, 125, 0.52);
+}
+
+.network-interface-header,
+.network-managed-gateway-head,
+.network-dhcp-scope-head,
+.network-topology-head {
+  border-color: var(--theme-line-soft);
+  background: linear-gradient(180deg,rgba(255,255,255,.012),transparent);
+}
+
+.network-interface-title,
+.network-device-name,
+.network-route-section-title,
+.network-dhcp-scope-head strong {
+  color: var(--text0);
+  font-weight: 600;
+}
+
+.network-interface-facts,
+.network-dhcp-scope-facts,
+.network-managed-gateway-body,
+.network-readonly-facts {
+  border-color: var(--theme-line-soft);
+}
+
+.network-interface-diagnostics,
+.network-gateway-evidence,
+.network-dhcp-service-bar,
+.network-inline-note,
+.network-alert {
+  border-radius: var(--radius-md);
+}
+
+.network-alert-info {
+  border-color: rgba(34,211,238,.18);
+  background: rgba(34,211,238,.045);
+}
+
+.network-alert-warn {
+  border-color: rgba(245,158,11,.24);
+  background: rgba(245,158,11,.055);
+}
+
+.network-alert-error {
+  border-color: rgba(239,68,68,.24);
+  background: rgba(239,68,68,.055);
+}
+
+.network-pool-meter {
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255,255,255,.055);
+}
+
+.network-filter-toolbar,
+.network-pagination {
+  padding: 9px 11px;
+  border: 1px solid var(--theme-line-soft);
+  border-radius: var(--radius-md);
+  background: rgba(10,15,26,.76);
+}
+
+.network-device-table thead th {
+  background: rgba(10,15,26,.96);
+}
+
+.network-device-table tbody tr:hover td {
+  background: rgba(34,211,238,.025);
+}
+
+.network-empty,
+.network-empty-cell,
+.network-gateway-empty {
+  border-color: var(--theme-line-soft);
+  border-radius: var(--radius-md);
+  background: rgba(10,15,26,.55);
+}
+
+/* Modal Acrylic — padrão unificado com NAT, FW e Settings. */
+.network-modal-backdrop {
+  background: var(--theme-overlay);
+  backdrop-filter: blur(6px) saturate(110%);
+  -webkit-backdrop-filter: blur(6px) saturate(110%);
+  animation: network-backdrop-in var(--motion-duration-normal, 170ms) var(--ease-fluent) both;
+}
+
+.network-modal {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.075);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.022), transparent 34%),
+    var(--acrylic-fill, rgba(12,17,29,0.72));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.026),
+    var(--elevation-8, 0 8px 20px rgba(0,0,0,0.24));
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  animation: network-modal-in var(--motion-duration-slow, 240ms) var(--ease-fluent) both;
+}
+
+.network-modal::after {
+  position: absolute;
+  inset: 0;
+  background-image: var(--noise-texture);
+  background-size: 130px 130px;
+  content: "";
+  opacity: 0.018;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.network-modal-title,
+.network-modal-footer {
+  border-color: var(--theme-line-soft);
+}
+
+@keyframes network-backdrop-in { from { opacity:0; } to { opacity:1; } }
+@keyframes network-modal-in { from { opacity:0; transform:translateY(8px) scale(.99); } to { opacity:1; transform:none; } }
+
+@media (prefers-reduced-motion: reduce){
+  .network-modal-backdrop,
+  .network-modal { animation:none; }
+}
+
+/* ── Identidade visual canônica · Rede modern-dark ──────────
+ * O HTML de identidade é a fonte desta camada. A barra operacional do DHCP
+ * permanece intencionalmente colorida; as demais superfícies usam a receita
+ * estrutural comum ao Dashboard, DNS e IDS/IPS. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.network-management-access {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+  gap: 18px;
+  align-items: center;
+  padding: 16px 18px;
+  border: 1px solid var(--border1);
+  border-radius: var(--radius-lg);
+  background: var(--bg1);
+}
+.network-management-access strong { display: block; margin-top: 4px; }
+.network-management-access p { margin: 6px 0 0; color: var(--text3); }
+.network-management-access-control { display: grid; gap: 8px; }
+@media (max-width: 760px){
+  .network-management-access { grid-template-columns: 1fr; }
+}
+.network-field-wide {
+  grid-column: 1 / -1;
+}

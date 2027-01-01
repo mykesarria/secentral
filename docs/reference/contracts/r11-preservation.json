@@ -1,0 +1,929 @@
+{
+  "source": "SECENTRAL R11 contracts with approved R12.2 operational bug fixes",
+  "http_routes": [
+    {
+      "method": "GET",
+      "path": "/",
+      "role": "public"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "role": "public"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "role": "public"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "role": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/api/blocklists",
+      "role": "operator"
+    },
+    {
+      "method": "POST",
+      "path": "/api/blocklists",
+      "role": "operator"
+    },
+    {
+      "method": "POST",
+      "path": "/api/blocklists/update",
+      "role": "operator"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/blocklists/{id}",
+      "role": "admin"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/blocklists/{id}",
+      "role": "operator"
+    },
+    {
+      "method": "POST",
+      "path": "/api/blocklists/{id}/update",
+      "role": "operator"
+    },
+    {
+      "method": "GET",
+      "path": "/api/config",
+      "role": "admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/config",
+      "role": "admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/connections",
+      "role": "authenticated"
+    },
+    {
+      "method": "GET",
+      "path": "/api/connections/history",
+      "role": "authenticated"
+    },
+    {
+      "method": "GET",
+      "path": "/api/connections/timeline",
+      "role": "admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dashboard/timeline",
+      "role": "authenticated"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dns/cache",
+      "role": "admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dns/events",
+      "role": "operator"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dns/overrides",
+      "role": "operator"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dns/overrides",
+      "role": "operator"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/dns/overrides/{id}",
+      "role": "admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dns/stats",
+      "role": "authenticated"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dns/status",
+      "role": "authenticated"
+    },
+    {
+      "method": "GET",
+      "path": "/api/dns/upstream",
+      "role": "admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/dns/upstream",
+      "role": "admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/firewall/apply",
+      "role": "operator"
+    },
+    {
+      "method": "GET",
+      "path": "/api/firewall/rules",
+      "role": "operator"
+    },
+    {
+      "method": "POST",
+      "path": "/api/firewall/rules",
+      "role": "operator"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/firewall/rules/{id}",
+      "role": "admin"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/firewall/rules/{id}",
+      "role": "operator"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/firewall/rules/{id}",
+      "role": "operator"
+    },
+    {
+      "method": "GET",
+      "path": "/api/firewall/status",
+      "role": "operator"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ids/alerts",
+      "role": "admin"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/ids/config",
+      "role": "admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/ids/overview",
+      "role": "admin"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/ids/sources",
+      "role": "operator"
+    },
+    {
+      "method": "POST",
+      "path": "/api/ids/sources/update",
+      "role": "operator"
+    },
+    {
+      "method": "GET",
+      "path": "/api/metrics",
+      "role": "authenticated"
+    },
+    {
+      "method": "GET",
+      "path": "/api/nat/rules",
+      "role": "operator"
+    },
+    {
+      "method": "POST",
+      "path": "/api/nat/rules",
+      "role": "operator"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/nat/rules/{id}",
+      "role": "admin"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/nat/rules/{id}",
+      "role": "operator"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/network/devices/{mac}",
+      "role": "operator"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/network/devices/{mac}",
+      "role": "operator"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/network/dhcp",
+      "role": "admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/dhcp/reservations",
+      "role": "operator"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/network/dhcp/reservations/{id}",
+      "role": "admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/gateways",
+      "role": "operator"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/network/gateways/{id}",
+      "role": "admin"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/network/gateways/{id}",
+      "role": "operator"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/interfaces",
+      "role": "admin"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/network/interfaces/managed/{name}",
+      "role": "admin"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/network/interfaces/managed/{name}",
+      "role": "admin"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/network/interfaces/{name}",
+      "role": "admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/network/overview",
+      "role": "admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/routes",
+      "role": "operator"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/network/routes/{id}",
+      "role": "admin"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/network/routes/{id}",
+      "role": "operator"
+    },
+    {
+      "method": "POST",
+      "path": "/api/network/vlans",
+      "role": "admin"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/network/vlans/{name}",
+      "role": "admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/backup",
+      "role": "admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/backup/export",
+      "role": "admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/backup/import",
+      "role": "admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/components",
+      "role": "operator"
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/connectivity",
+      "role": "operator"
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/diagnostic/{tool}",
+      "role": "operator"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/general",
+      "role": "admin"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/settings/general",
+      "role": "admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/kernel",
+      "role": "operator"
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/maintenance/{action}",
+      "role": "admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/session",
+      "role": "authenticated"
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/session/password",
+      "role": "authenticated"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/system",
+      "role": "admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/users",
+      "role": "admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/users",
+      "role": "admin"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/settings/users/{id}",
+      "role": "admin"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/settings/users/{id}",
+      "role": "admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/users/{id}/password",
+      "role": "admin"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/settings/users/{id}/status",
+      "role": "admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/services",
+      "role": "admin"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/services/{id}/{action}",
+      "role": "admin"
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/updates",
+      "role": "operator"
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/updates/check",
+      "role": "operator"
+    },
+    {
+      "method": "GET",
+      "path": "/app",
+      "role": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/app/",
+      "role": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/dashboard",
+      "role": "public"
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "role": "public"
+    }
+  ],
+  "ipc_actions": {
+    "client": [
+      "apply_dhcp",
+      "apply_general_settings",
+      "apply_nat",
+      "apply_rules",
+      "apply_suricata",
+      "apply_virtual_interface",
+      "connectivity_test",
+      "control_service",
+      "create_vlan",
+      "delete_virtual_interface",
+      "delete_vlan",
+      "get_connections",
+      "get_dns_cache",
+      "get_dns_stats",
+      "get_firewall_status",
+      "get_managed_services",
+      "get_metrics",
+      "get_network_state",
+      "get_suricata_alerts",
+      "get_suricata_runtime",
+      "get_system_updates",
+      "reconcile_unbound",
+      "reload_unbound",
+      "replace_routes",
+      "restart_core_services",
+      "restore_database",
+      "run_diagnostic",
+      "run_maintenance",
+      "set_interface",
+      "start_suricata",
+      "start_unbound",
+      "stop_suricata",
+      "stop_unbound",
+      "update_blocklists",
+      "update_suricata_rules"
+    ],
+    "server": [
+      "apply_dhcp",
+      "apply_general_settings",
+      "apply_nat",
+      "apply_rules",
+      "apply_suricata",
+      "apply_virtual_interface",
+      "black",
+      "connectivity_test",
+      "control_service",
+      "create_vlan",
+      "delete_virtual_interface",
+      "delete_vlan",
+      "get_connections",
+      "get_dns_cache",
+      "get_dns_stats",
+      "get_firewall_status",
+      "get_managed_services",
+      "get_metrics",
+      "get_network_state",
+      "get_suricata_alerts",
+      "get_suricata_runtime",
+      "get_system_updates",
+      "reconcile_unbound",
+      "reload_unbound",
+      "replace_routes",
+      "restart_core_services",
+      "restore_database",
+      "run_diagnostic",
+      "run_maintenance",
+      "service_status",
+      "set_interface",
+      "set_ip_forward",
+      "start_suricata",
+      "start_unbound",
+      "stop_suricata",
+      "stop_unbound",
+      "update_blocklists",
+      "update_suricata_rules",
+      "white"
+    ]
+  },
+  "sql": {
+    "count": 163,
+    "sha256": "c164c728ffaa3541ed887fa3a6a4ac3f24f9386cb38026df778be626df93c53f"
+  },
+  "frontend_active": {
+    "webui/src/app/AppPageError.vue": "a6f4758c95bc9fd404994d6eb91a23093b25762a2b7e03c36de04ca1b12405be",
+    "webui/src/app/AppPageLoading.vue": "be7fa09035ae5c4a8533cafa3272ca06bda5718d9493ee4f333e283ca827684c",
+    "webui/src/app/AppShell.vue": "fe3e774205ea6805c82535b44c09c0028562f32955e332085672544adfd3f0cc",
+    "webui/src/app/AppSidebar.vue": "5e0c257635a8f4369f80f210a527de66fb96b50999407a83e7732d42417bab0d",
+    "webui/src/app/AppTopbar.vue": "d6bcc4435b2392cc224879d3c891a527469b696f33a721f732ee99c92dfa8c9f",
+    "webui/src/app/app-shell.css": "8668d7d8cb4205ccf1d88f47873260a4aa9b0188c90819db929aaf5a181279ac",
+    "webui/src/app/classic-theme.css": "e8b847f2e8ee7330c65e0c5cc8fa14bafc195295fa7c75fff7555cfcc82a84c7",
+    "webui/src/app/design-system.css": "f4657e46c177e91250121427f72eff289f69b528722b8f0a62c6bf698a37bb47",
+    "webui/src/app/pageRegistry.ts": "ba035185b36215feefb207e4834bb6110c616e75054649334b168b951886ed0b",
+    "webui/src/app/theme-tokens.css": "16d38362ff2c1bbc2ae895b9d743479a20d388535ca44a1227554280555b026f",
+    "webui/src/app/theme.ts": "72181574c28f28190849911aa089b6e83fa16f81e8d1f59c88d4423b6df9048b",
+    "webui/src/app/useAppNavigation.ts": "42a212a22c9d422beca092eef038694c2bf48b750817399d6668bcbedfe4f41c",
+    "webui/src/app/useShellRuntime.ts": "583997fab3748320e25b9ad3174d6e721caf67ed11aad7e23d12ea70f25cf2b0",
+    "webui/src/env.d.ts": "8f9cf0ca4c078bff1fc1f619cc3dd8a798c733bb3502a42190b2ac4d41a57844",
+    "webui/src/features/blocklists/BlocklistsView.vue": "78138a633c08980162d829aa96314c06eea6b98899a586a0d85cbc6c4ef3898f",
+    "webui/src/features/blocklists/IpBlocklistsPanel.vue": "e4426351e5ba70e524c142735f17e6023057a98b370d20245793437aaf8a752c",
+    "webui/src/features/blocklists/blocklists.api.ts": "a2400d239e6d4f20a9d99f83b2b2923e5f3e9bcc159f357fc8f42372181fdade",
+    "webui/src/features/blocklists/blocklists.css": "d0a79638ee65dcc489d8ea67af89b922c8ca59c81bdee3395fc855fbe19e6f3b",
+    "webui/src/features/blocklists/blocklists.utils.ts": "244994dd29a6a3972bccfc1a98fa14c9554e2a430a6750bb2fa7533904d553e5",
+    "webui/src/features/blocklists/types.ts": "817588c5f92eda755c7d40c01717e0570f6bd65497457a166dce27ecb75e2337",
+    "webui/src/features/blocklists/useBlocklists.ts": "803132c300e6271a043eb0945d12f71d4bcd245904a6f4ce2280bc8ee38f435e",
+    "webui/src/features/connections/ConnectionsView.vue": "9aa936f37b910c6ae57105eca245159731ccb81c2a2b63346461c1fe0c37166a",
+    "webui/src/features/connections/connections.api.ts": "2e0c4fc937f8f48993d6a2dc98c7e0064d6b72c86fb1a9947af66ade40ede25a",
+    "webui/src/features/connections/connections.css": "f1b58a2e97558721fad19608b1009331c4c0d2646089321222a2ad603fb4cac4",
+    "webui/src/features/connections/connections.utils.ts": "cb4fc7000cf4e76728129dd8356055d7cd8da38b471ab92990e8bea8ba88f020",
+    "webui/src/features/connections/types.ts": "fdb041b8e56aa9c89a92f4d15ede10c9defa44623ce62fc1fec84f5bc42b88a5",
+    "webui/src/features/connections/useConnectionChart.ts": "6e69676e20bec927764cb1c68525800f62ca36c1f10c48065265026519a4d2d4",
+    "webui/src/features/connections/useConnections.ts": "7fd7bd7de3af642513bdd8e37eac19348e46bad035a4b5ec81f0a8fa028a3445",
+    "webui/src/features/dashboard/DashboardView.vue": "7e78a521a366b046326fbc455b2c2998fbc1957643400f225e2d4c86561ac855",
+    "webui/src/features/dashboard/components/DashboardServicesCard.vue": "cd3b81be40d9a9a004d26784e718ea7d6712cd46c5385cc29793a9973f407b84",
+    "webui/src/features/dashboard/components/DashboardUpdatesModal.vue": "c0cc3dc18997b6ae01a572431c43d16641fc31089389e83cd4cd5928619c128d",
+    "webui/src/features/dashboard/dashboard.api.ts": "0f0343a5f9a7a39c4dcb2d3bbb066cb3b9b1727f9728d6fc2fbaec5da82876fd",
+    "webui/src/features/dashboard/dashboard.css": "e724cee26ff8738d10dfc209f70267763916e6019db1874cda871866c06e2cc0",
+    "webui/src/features/dashboard/dashboard.utils.ts": "76dbd93902686a35880c9d33b1e9e81b29a543e789fa00b8ee57043bbcfd5364",
+    "webui/src/features/dashboard/types.ts": "1f7f018c3d7ea7b53b19273646d968345dd97cc6dfb14373ea269ec7f1883647",
+    "webui/src/features/dashboard/useDashboard.ts": "345d9ab74bc9f1f2fbafbe4e59f9de53317d6fb1f5491b8db4f65920ec3cf8cf",
+    "webui/src/features/dashboard/useDashboardCharts.ts": "0409ed6197beb6374696aea29da4f234e44f4f38cb177ffc82584d648fd0c697",
+    "webui/src/features/dhcp/DhcpView.vue": "76a1f2fa947ffc222230b019a73ebdf5055d8b99f59bccd53959c29f1f7b5878",
+    "webui/src/features/dhcp/dhcp.css": "4c99e30d62f2c61df0d25e4839f10c0e90c3e8472fce2893d70bfdffa77aae4e",
+    "webui/src/features/dhcp/dhcp.mock.ts": "f69863bfe48d25089d64944f734c491bbcaa4b8ebc31ef81b5125aa35ad6f88a",
+    "webui/src/features/dhcp/types.ts": "c28f3a6808436fa21af40f925bb689f693532e02b626825be6b9b516563fcdff",
+    "webui/src/features/dhcp/useDhcp.ts": "9d829ebdb83fb732026a60dd9e4cf4d2316e6acbfd2075eb30a9b7d6a69b096c",
+    "webui/src/features/dns/DnsView.vue": "2a57d75fa1acfa44f325dda4508e71ae408de367d75dbab80f63a6589cdcbcec",
+    "webui/src/features/dns/dns.api.ts": "28a4349a6c72791469ff2ecc6483b0c2c273d70b409bcdaea7e284694077ab3a",
+    "webui/src/features/dns/dns.css": "798e96c94b4a4b277294f7740745482892988befdb433e122888bc112ec24458",
+    "webui/src/features/dns/dns.utils.ts": "28afd7a9eff70d7272785d7c6a6ed73b0bf1b806a6bbe41d1ca572ee7876a406",
+    "webui/src/features/dns/types.ts": "f3a26640d80738383843f9f2447387dcb876ab2e7266c4a2f32ca49b66756a47",
+    "webui/src/features/dns/useDns.ts": "c05cb284746a1e7fea2d87f72c09837fb450e5f5cdae6addc72fbfead8ef6aac",
+    "webui/src/features/firewall/FirewallView.vue": "f82bede66fe413b40510bddbfce740ce0ccd1f66927e36c496c86eb98948389a",
+    "webui/src/features/firewall/firewall.api.ts": "57f3ff273779d7dc7b2ddc9b310a52a3e104917336ee9ffd722a62ff1229a1f3",
+    "webui/src/features/firewall/firewall.css": "3adb9004a90a44d8f6f8bddd4a2d5452a69cf247fb22238cc0e143ca29ea705d",
+    "webui/src/features/firewall/firewall.utils.ts": "8c9c645ddb056c7060679f0b968798569635091ff802e463d8978b84f63f50f4",
+    "webui/src/features/firewall/types.ts": "0b6807d4e8d8b8e7d3b1216a2896c4c94be09bad719115ca3f66cc4002b48024",
+    "webui/src/features/firewall/useFirewall.ts": "4ca3738da1bde204001ac0ec85b928af02841150304bf705a16b8b9c9b3c7199",
+    "webui/src/features/ids-ips/IdsIpsView.vue": "61b00653265d48a9087f08d6dbece2f6f0fd028373a924288a4edde90e9cd0b4",
+    "webui/src/features/ids-ips/ids-ips.css": "ca8505554621410c2ce227c618d1529595a3eb7b347bc45b07824590808a055a",
+    "webui/src/features/ids-ips/idsIps.api.ts": "6ad7a3409771d623dda1b07ffe3eb00e0e162b7e8d37fb1f5c68eb8889158c9c",
+    "webui/src/features/ids-ips/idsIps.mock.ts": "ee093b35b39746c25f1ee7472db9b181a68b768b6f942b683bb7aaaebccf66a8",
+    "webui/src/features/ids-ips/types.ts": "81d676417fa505e2bb06458cbbc9b7a7a1c452f6082f70f7121aca369796e3b2",
+    "webui/src/features/ids-ips/useIdsIps.ts": "51ff7fcf35e18f0b0e3fd003bdf7a39541488a1fe0df25247d93781d25b29c71",
+    "webui/src/features/interfaces/InterfacesView.vue": "bbb2e3489f1ab3f74c6c6499a735e396410f85d4adc2189047cb506cf7e55ef9",
+    "webui/src/features/interfaces/interfaces.css": "051734bd114d0d2b73cad4f6547cbaaa7da39a7262db842af4c496c31a4623bd",
+    "webui/src/features/interfaces/types.ts": "b900e65c9121da9c88cc0a4446fe380744a1bf837a4f8b139647767e4bfe464b",
+    "webui/src/features/interfaces/useInterfaces.ts": "138b2a3951a6ca41c42ff4043386e223cd1c3e5a33445a54171179e9dcc2a482",
+    "webui/src/features/logs/LogsView.vue": "7a8bca3876ebf09168642548138004fdda051775c2c808baa1dc7629bceb5e0a",
+    "webui/src/features/logs/logs.css": "eb6932d7ea4e748357163a70bbd91fdf69a3fc3ee91ff7abf153750201949950",
+    "webui/src/features/logs/logs.mock.ts": "c27ff74e6ac1bd85b2e665a62dbe09cc7071b8aeb57201f4b5b32c0dd945f623",
+    "webui/src/features/logs/types.ts": "1a825a89ca5c7fddd5ed2b6d8ff6616387882263d113f807d158c88881f203d5",
+    "webui/src/features/logs/useLogs.ts": "c997b2b534e3250e15ad452b7278074a96cbe9adc31e7a15ce3991e81e495ec4",
+    "webui/src/features/nat/NatView.vue": "22ddfca172d87bc21eb5ced84b259af514c6ef164607fab9ed6fdee4c39ee85d",
+    "webui/src/features/nat/nat.api.ts": "bc79047e2f9c2a9d431f255112e1b4f23d48ba553a7d0d1adcc9c2ce65239d21",
+    "webui/src/features/nat/nat.css": "aba3838a489f76bfb1241683347797935716dd2207431986be887bf95422e52b",
+    "webui/src/features/nat/nat.utils.ts": "0600af053073dd2f9ebc5587dc57d4b8db6a6dcfd9afb40f78088368fc13285b",
+    "webui/src/features/nat/types.ts": "fccb59ec00df0ba774e658337000b56efe919f284c7631921365dd9176d9dcb5",
+    "webui/src/features/nat/useNat.ts": "90b9d659140eb137a2308e769ee4cf6668c101eefae4e7b7a4e0ea7a9be08d22",
+    "webui/src/features/network/NetworkNavItem.vue": "34b2ab0a4edc954c8093f57821b50009c415d8476531e6ebcf6616947dd3384f",
+    "webui/src/features/network/NetworkView.vue": "62e4669cebd2966050f50fe1edc733f33eb337e9ea91f713f59e85c407df550a",
+    "webui/src/features/network/network.api.ts": "5db3dc5aa2fceb424be807c0cac8360d67c53c5c3b5ad17400c0d8a3e0380156",
+    "webui/src/features/network/network.css": "fe8ea2b6d4621e604738ad2db3e496edd560d8e0f53208f319f3cb36bb93402a",
+    "webui/src/features/network/types.ts": "a283ad0e45baec45023e2fd3516946827edaefd41c4c177d541fb76182bd1023",
+    "webui/src/features/network/useNetwork.ts": "4d440899d1914b8331418aba32e05f3bb1a00171cc097f63b86833e0dc11fd0b",
+    "webui/src/features/routes/RoutesView.vue": "c39429ef19d239707b064f496bab5bd8d409093829f7ce9c864cfc8a4c413886",
+    "webui/src/features/routes/routes.css": "e1a9a41e8816de5d0af7cb49a1028568ae6d4bd24b0ac867a1c03441f710b6d9",
+    "webui/src/features/routes/routes.mock.ts": "8ba43da466a57faa2a7e9e35468311abc876cc0cea75dde077372b9b98e334d6",
+    "webui/src/features/routes/types.ts": "eedf4f8dd4fc723f55a7532c8e9efb9fac1dbd2bc0f588ca94ff3214e4716e60",
+    "webui/src/features/settings/SettingsView.vue": "ce4dc55aadc0b6d40bee1045b0fb76365631386c071bc5fb233934b31fd42e75",
+    "webui/src/features/settings/settings.api.ts": "532b7070a5b2cb9c7b3596dcb75a45b6460d841cb0b22bf6f51f0ef1a1bd9775",
+    "webui/src/features/settings/settings.css": "40cae9b521b8463f01414ee33ba82bfad3d14154160847b80165e966e9ecd34d",
+    "webui/src/features/settings/types.ts": "423a4582644c9f6e8fb44e173b54b000952f97005879091ff5aab20ac64b07c4",
+    "webui/src/features/settings/useSettings.ts": "4cd945df4fba420624f945766b3e2931daa55f4943ab996f525cec9da2b632a3",
+    "webui/src/features/tetragon/TetragonNavItem.vue": "d53c8931c8295c74a5f00c93cd72dddd767271593c6d4da83a59675eceb8dbb3",
+    "webui/src/features/tetragon/TetragonView.vue": "743d72925e00edc3517f16bf3179111777b3fe59ca20bd12ef6d6b9b951f8ba3",
+    "webui/src/features/tetragon/tetragon.css": "d822aad8df25d05aa2459a5facbe58a320f67433d9a928b6bba79fe1e88e3430",
+    "webui/src/features/tetragon/tetragon.mock.ts": "22c4ee594ea4d9cc748129686e8c4607fd6ac808b9a05c991fb20ceda0f9f716",
+    "webui/src/features/tetragon/types.ts": "59d20d030d7e75d90bb3a637d30566b1606141ba7be08af2df9ebb697348ab5c",
+    "webui/src/generated/DashboardApp.vue": "1fee24935cd6b443bb06449f6ea2fb934eb028ed62449cee29f4bfafade2e499",
+    "webui/src/generated/layout/AppSidebar.vue": "a63abc1861a3f4580fc43f8f38cdeb15760dca96c653a3e9de430d2d6c0184b5",
+    "webui/src/generated/layout/LegacyOverlays.vue": "566296689e0ee8862478f6728eadc033bff04a23a883f9674df0c928384c6d97",
+    "webui/src/generated/layout/LegacySidebar.vue": "40044794abfcf7feb77bd529c084259e59aaf630dd91db4ecace99c0ec62d2d9",
+    "webui/src/generated/layout/LegacyTopbar.vue": "ae34a1b715ded834d5e4ddbaad500296d8b20f9cc4e918393e10bf3dabb7ea63",
+    "webui/src/generated/parity-manifest.json": "a4a6a4f7585b3479bfce5339d44f2569c912a09fc49b842787eb8c7f75d1344b",
+    "webui/src/generated/styles/dashboard.css": "0b25d41116d350d0bef29177180c19886a940730393ac57e5a2bc55896ae4151",
+    "webui/src/main.ts": "cd2a07616fe8de136de614df92c3f0de27259244681281ee055c396c3cfe130d",
+    "webui/src/shared/api/http.ts": "4f25cb99e84c2abe9056252df603dcde16c15df3b7e76a4cddf92b876d2dbb6f",
+    "webui/src/shared/api/managedServices.ts": "ece19ae64a1c1d610f76f11be4c1a4811ac31dc79607a2ad05b0d2218932b84a",
+    "webui/src/shared/contracts/dashboard.ts": "3a929fe96dfea3debf8989c5e422c6cbf5217aab718ea1b9517a8848d5e21fcb",
+    "webui/src/shared/theme/chartTheme.ts": "2b0d7d94989718ebe8852d98df5ca278ef1558c72d6b4ccc8a6e3574617db4e3",
+    "webui/src/shared/ui/UiConfirmDialog.vue": "b57067f0516c493f91a32dc423a821685918c95de027ad8805e090373c3d3a21",
+    "webui/src/shared/ui/UiDateTimePicker.vue": "2b481a7a35b60da7c533e68ba3cd37d997dce35755a78f5e8551f7885eb13957",
+    "webui/src/shared/ui/UiSelect.vue": "3bfa4c4f9af618885d2295462d74635f85df5909b5bea282b532cfc65bae5e7b",
+    "webui/src/shared/ui/UiSwitch.vue": "3b3b57c230b0403d0f4dc8790d82a446b0e2360800564251988620c9b7bdb132",
+    "webui/src/shared/ui/floating.ts": "82cc0d93498a3dcbfa2ea60a7962d15e406e505536ec4455ad8934fce65cac2d",
+    "webui/src/shared/ui/select.ts": "19f7556bf95cd3815f0d650ada5248bc85fa402fe7b12d244afb05401eeed3c1",
+    "webui/src/shared/ui/useConfirmDialog.ts": "d1949c0f7eff980d1fae8cdcda511b002d68552fd4a6b6bbcd760d1355ef5d44",
+    "webui/src/shared/ui/useTransientToast.ts": "063e9a900fa88dc696203b5bec7aa5a25dc5b8145bbe9ba51da284fd7fdbe89a"
+  },
+  "model_and_ipc": {
+    "internal/ipc/client.go": "4e3bfae384007135853a3bff0672d2c1a73ebc58c8149af80d34338c63c6b30b",
+    "internal/ipc/client_test.go": "70463b38b184a2790fa9e625f61764641de022968bdd9ba59c1a59508e922b22",
+    "internal/model/firewall_runtime.go": "e93e2b7b6fe8220d4e6f5a372e4c667c232e83c22865d813075d2930346dc96c",
+    "internal/model/mode.go": "7324cdc07a8c1ad5c492254100d98811e670f3235d222656141bf0bd6d90a0fc",
+    "internal/model/mode_test.go": "4b8ec7deb891537e4a802b7f9ea7b6660fa5aa1c7ae1727d59d035c0493b67c7",
+    "internal/model/model.go": "76270a15135171a4d9734e30ce9108f98519e0c2159be8a405589fa0b7f6475d",
+    "internal/model/network.go": "e56182ddd64c1b66cd4670ff1a76d48d36d82a3935f8bc92f783586aec2cd98b",
+    "internal/model/settings.go": "52dcf6f4a2edfc230f47197fe4573fbeb699ac15239924f32f2b16e021383a8b",
+    "internal/model/suricata.go": "bbb4622090f97dae5afbafe4b8d6ec6f8d6da4d58b60dabbda8989de55b65408"
+  },
+  "declarations": {
+    "cmd/netdaemon": [
+      "3137de97e1c55d1e61d7f87c591d0bdcdd994f971514da41f7f8be77cf0ecaea",
+      "3d26f73b66278aa863bd4dc4ffdaa076a719412f19cdb7c74ef61702d491de83",
+      "d7680cc3f49dc3dd95398fdb61f12136c7d3492579fbd98b8f8459b9c40e1b5e",
+      "a80d020293de3121a6ba2cee29d0ac3cdf71eba3d62ffdfc878ad979570f9b66",
+      "5f695e153919453448fbd96703041f44981aab1749f882107297533126b110ab",
+      "7ccd6b46a482843e43c7c3713ad2683cb440a66afc6db7a00832564b19f57449",
+      "169096c41f752cc532dbffa13d981257a574fb919bb4718eb8b45aebe89a9b40",
+      "842c3beb08572a4d9878ebc6d08fe2240b2cddf13725001059c1bc0c02596a3f",
+      "6c8f0306336f473029676b8b4339db162c9377a62e6609d6d359411d73361db8",
+      "fe7e176fe57df0b3e1c5829a88d3d47f81d65f11601bf211cb8a3b88c009d5d7",
+      "cddaf56e48f6fece4d2cd8d169200453035abdebad35952c34f1e8d941b74f79",
+      "19e9383aeac03a78e0b0a4fb49b21757f11ce51b0968032ae2763ff11d2450c7",
+      "d4500379927dafa5f5c113632ae8fb3ff694921ba953a2e564213517c739da32",
+      "77890beea305d9b78b0844e693572d1641362f2832ad2cb194e80a3ad50f9857",
+      "a464c7b345493250dc2541b8d6cccf8902948bf9a0610c27ce0b031d28296d46",
+      "82491f15d59417d96d8cc0ae29c86fa18d4a2e8aef152e8d379b2f197f515186",
+      "5fddf66e84b1030dce298376040ff9a7216678c77148d6b8a563bc6cae6fcc7f",
+      "10732d7ca6b4902d8c9cd7054f69ba2daebb24a3c17dffcd110dfb966c7ffaaf",
+      "65a4375e9b09829a989349ba1832cd43a093272b5d2ac8c11a18ab22e9ffb7a7",
+      "968ce036c400fd7844e2a18f89d97de84c677743ef3ce98b17df579b8e7a143c",
+      "8762f58432301765dc987c8f2a73757d2a4d32bd2e42d0d8ed46123859a83fb6",
+      "44e1d9fbfa55fe08f689a2c981cc9bf38b122d49973a75c4056d4113ab318079",
+      "a41e81117dbc1853568f43ac9f191cfb8748520925db27c36e7ac2fffafd9f33",
+      "05c0a9f84c9e994f9e07957c6668284a047ea6f03e8743ec62f09ad71c10517d",
+      "9b04d66b60de4e71b1097a9a7dbb0f991eee563d807bb1d4b740b2d57c445556",
+      "82f84b03735bdac1dfacae6d9ba0771ed7141c762c40ba954544caf45f9ea2f8",
+      "007cfed92bf2553433b9979962153cb796366e6852e5d893be6377c959c33976",
+      "7a64e7329dd74a258b6d45ab9cb5c7215ec3c16935025723d349d376ffbe14e5",
+      "95e9aba6fa1f61f9574d9f8a7450704d389df6efc093d6d4a04f52632a016b26",
+      "c581bc73aa9ff352ee178e3e2f958410dc6873aa9b6ddd46dc398e57a15c3ba2",
+      "cd5969053de4b6da22f1af879eda71f5dc7bdc643a6ade30983db42bf46d8a0f",
+      "5d6ae564bebe80d035b0db494974804ead2769634380bbe1298f7e785e9eabda",
+      "b91da7ab6e74a23d5900fa14accfb28c5a918c7d9a03c8e63a4de40da49349e9",
+      "88f56692a02564cb15db2132a84fbaf8790224e70f0662199847446295cb2a9f",
+      "20ffc9ed0afdba5f7ecd1dc4909cb6da451a07cacf4bda82d8e5750d1a0794e4",
+      "288c8c503d737c571e6222b7740cfe8d7210946a448cbb0646fe0e9f87dfaac8",
+      "7adc8252e0592dc2fb6a4c9a9d9cd96d7546aeb788090075db773b43946dca58",
+      "847b12800542fc6e6e4269fc32fbca167030ff3662e8a87698da56fd9f85dac6",
+      "39d5fdaab43eacc61f6c7b8996aea5fb27b69ae3ea77375fcc31bd81cc89b1e4",
+      "869541a81249fff030a687d2f432a419b349bd0d34e24c1881962fe9bb17566d",
+      "ead6f3bb5b25ee4417a5fb95a3037154881085e52f359d65e08559cb2e386649",
+      "0e0ac6eaa095d39076666b801f8d3004df05f4207f314a531146e97871bd6392",
+      "c722126e4a27e902ed91fa508f8addfec98ec2278fdc2b8cddcd3adf6990a2b7",
+      "038561401ff0f84e9e4045917802ff1d45c0eec2f11ddb0979d89245ea7bf608",
+      "1aa21b72f8f089a5394ca2d6ea731b82d260ec7cb2b754d4cf1e1b0f439fbf66",
+      "83fd2bb89778857966fa01f362211462f2415f4f0396aa3da9500d07606e7e7c",
+      "b7144ae2cd0968ccdeea0d6adbe357e382dfb1b40bacfca18e93c6605da4a700",
+      "5e7b19eb007763a32aee0c8371e49019490c3fea8424838665733e2081bcddc3",
+      "f8a0189428749b8ba8b089445792acbe2a7f4bc337ea57a075b0807154a47074",
+      "5b67ec43b61b3588627ab33d04e8f74a0293bc318410a0f719b4c52b21df1c67",
+      "f2e83763af79c41ef1c3ea06d5ba3d3cdc613ffdca0c66209c87e1181644e6a1",
+      "39f7376f38bd77f0b6057ea1085f5f66ff25dbf166fd562cc52b2d17d2cd0361",
+      "e8f427ea8fad6dc7b31e804a57d3e27b7dadea0b11b86a907f4fe5b86131c19d",
+      "cccd13e444b9c4f53069a1a54b9776484cab6054422eaae84d52549d483147bf",
+      "36ea3ea5363be43a48d30279f87a0f104ef83d77386960f32d3be54a746e7379",
+      "7741293c3f2b9ae43e3650345d1f1db1ccb26932b222a0b65922d08d626fb30d",
+      "16bb93fbb384d1bd13d8ece3ee202aa9165fa7d94ce3bfad4bf3639d55fdd6eb",
+      "45fe62fa132ce10c5fb437926876e344d700ad96626d98cc635ee651b740f294",
+      "254b28c1287e8f9796fee7d18f57c3a175838a0a94870b28f4bc71009a8a0892",
+      "106e56169080c16d79c7a9ab6475be222ec495702a4afea50bad41991b2d6fc3",
+      "7d9c5924e05c17b9e33ed8575c5b3d593120c2769e344483495bde9ee09558d3",
+      "e8803d9301159c06bb7f79173116eee549dd6ade05dc0d7aa1dfd26dc2c9b832",
+      "b320b8c587849deba76c77cb214bb55c289e29f851c953fc83dec927571beb22",
+      "ad2d7c042cd2c4cb67b5189fd6cbb68dd066443170eb0f72ca66b20f67a36bba",
+      "f0f512c16c9a78821e993c39ca838af051e4fdebf36129188abd87a1d14bf209",
+      "3aef0fda6fb7f6c13aa428977a65106eb2d7ad4f7cc4c98a64770f61c17514f1",
+      "9cf853c1d5f5495925a7a43e9904225f8d0dd0a15483fb5c66d4ee9508bbdb26",
+      "4b0e1b64cf2373c9104ee18cc080a51fcc7bdc08ae884970f7c82c03da1a3196",
+      "c2d28a116ba10be47bc26e8e0135f07d1710d2b34a1df178a501e929fc89c907",
+      "60d85533e2cb98fccdaab0845e05c26009436099419709cb21e5ab1655735629",
+      "a67d78882f9a5e1bff5d9d33bf641bff129b0b5c422789ffb23029a8de5d554d",
+      "39f69eacbdd47ae7001aa95b491cc53fabfbe41a0cfdc31dac1a699e1ceceaec",
+      "73b683e6e7b54072e12b9b36c21aa98d474a44cab54db8f9e0cddfb2895aaae8",
+      "9c25946f17171ae652084130c400a9e2b6c0d35077af0bbaaed7cb9d7cd81f55",
+      "f99820b76d11df6da55cf2053c1a8e9dcae165f70c6906fdaaa6b2bc730427c6",
+      "2daa4a6a1be3e11bf14c86c3eafcc51f2da1e96c3cd15342345f0f08c335c2fd",
+      "19e04606e5843583e85d883d4f319ef502691a1dff9d36413b31dc649119764f",
+      "63f0e1060f423d529f248d9b87414033e2928bcd49bc2333ccdbcfc0593d4c7d",
+      "a4759fd1389c26b9d0818f37f4660232ae4d708ee379073281f15de9fa486d8d",
+      "b7d01c135c33b86df6debd03285580da630bd15200dc8816af02d510e8db32bd",
+      "1637cede284ffa8d1d2cbe9551c3c1335edf9d99cf6f251d58a2436d94defd4d",
+      "6edbe21264abe13820b0fc7f9916c06e1334e5417a0fbfdbc0b046436b6ba250",
+      "2b7d7ed77866545b898d8688133a5fe8a13822fc42ce063851f57ce8a0db06b4",
+      "d805f2993f839fd64d24ded7427a761f0c7c7a28846ad86611b84099f460b1ec",
+      "60555e40e6da8f352d0f9742e5c8dccb6c4bf7bc842f9d6b64de43da17fcece0",
+      "7836f98778750a78cbdb16fac89c75e06dce1eeef8b54e481671dcebac1990ca",
+      "808c559bc344b54eb13ab4d68251a7bcbc122fb9eccade6d43d33a56a2477198",
+      "ff3d2ed8b07b61bfb881f15fad93253172b84d3fd346c708d5a0556e67d47637",
+      "87436579d24b9d5871d3069e80d3413067b12d8587aac24b838f10dfbc719af8",
+      "1e896f5305b420062367530b8dab80ce692313852a53a7cf234f0185a75c56b8",
+      "e21fc8a77b73e466f4d3b062c09ea13881f8510a07673565a0257a67ac9654a5",
+      "0715a07664954257533c896383d5c9d923e9795c5ed591a02602779de627e645",
+      "aa02e16aa6a52baa533a0c1b94c88701e090f1407af2a4be58b3b42399f25a82",
+      "1b1f4612630c5519cc944d43ce02a7c594b105803d70a0539c4b533dc10eb42e",
+      "8b48d5e9defbfde0c94df9b04f2eb68c86a64f45c362b99aafa9507b403cd27f",
+      "ac0c85aa49c2e9749a2c85763d52794e7cc438de8c9d6d541b2980da440f04c4",
+      "8ce00bc0e9b0cd9f30a81a3f152abd152219f2ccb77321e23b2364d2fbd556a1",
+      "ed2c87c5f31d582aa8c868d7e78f0b75e5c9ffefd8602cbd05c3403893b0f60e",
+      "ab336a6667f7de65d747e6073845caade4ad5f03fc9c6ce75ca8c7dea9653a40",
+      "0b5f60bce6f8463d6732d96230a06a6eaf2b39d4c54751069eb11ed2c3043f04",
+      "cac1b2000e8b81402636b3d3e9e93d5c33ec5ece0c069312c220f9398f72b04a",
+      "758d24ef69f6995d332a0a7275fec87927314fba15ca1251de9e6084dc4c5ceb",
+      "58461fadd8b8b06e779fa722ef38f7fb41a1428e973152745a13cd1a80d6121f",
+      "45571a551af018f1e9fdcf1f508194274d57e96f5c34242cb1b9f81fff8c1827",
+      "fd0baaea46f438449de98d143b24321342cf21e797add54b06000e405e765f85",
+      "6ee8f5d90a449d05b1087c0141f4cd0bb6bd4f109f81dcb7b0cd972690059dda",
+      "3e43c3cb4e190f0c9f65179c2bb69b2aa7a1218104f08ea4f9971e65f1824ba1",
+      "d2e10f2f8fce1b776e7d6a051ea7a7e6f8092c800e72551ebab5e91a5eaaceb5",
+      "0de6bb9b450cd70fbe30b41c0a6c84bdb1dd779a9d902c930e0d533a38b6b95a",
+      "9371a269ffd86b54907b4509b73445fd4779114c04797921015170da098ca0ff",
+      "97cc6babe56473637c184f1af4e05c239e0d8a3436932b242e7b0d60c6a9ffdb",
+      "b9225eaad724e87a4e5708e039fdb317ff533905f3a69424f72c33e9d6607aaa",
+      "786c2abed84573fe5487c07317b7f7b48792c029bbe3f096bfecda89d748c72e",
+      "3f13ee88ff3994948b0ede1e243772ca6330274867e9353d466ec94aedaf0db5",
+      "799a4079739276058b57064eb9ed8b4125dd56a29476159d5eff7c1893018916",
+      "f61909b8ade584e46790fe9b67e96305553ce5191884cb6eccb1dab8e8f29809",
+      "6ed4cded219f277f7d6c3263fdc65d3bcfd3731106aa15180097bf4a12c31662",
+      "115738b485141c6c189de3ecea0155f69458f81ffaf458cb1fa228a212b49708",
+      "9fccee2456390cb6a56d6b82efde65295c61c3f7c4869879d1b443dd83213521",
+      "d7f7a824f3edf8328ec56973ab1e44cdfe8c292254f64040907d8179dbf843c1",
+      "1b1c31bb832191143bf452b556b194f2401f8ad512630e03ccf61521d38f1e9c",
+      "15a9f6c4a27bcc977e9569ef65bcc76d60fbea4a1fc0d63c9bb7d6fe3857b070",
+      "0a62f3086dcac30169984a1cb916062e27fddef649bba8950aaf5425daff6c4f",
+      "bb6880a997ec270418f8e657445ca3327632c89e3f2c9174002ad885f0c14c78",
+      "4feabccadc1afb3ab6bc4fd4198d0ddd4e2065fa5e141fd94ea816bdd1a33cf6",
+      "40d95c654a1617af83458dc58d3fd311b544f50e276d968eca8086c4e8fa4f5c",
+      "7e05c945500b7d5ecac6281c987a2d7fc0c7b9488600ef2dba5025e6cf08ee8a",
+      "3b86ccaa919f9cec48689055a2055ea5b15041f50018d721e655fc9e6f2dea43",
+      "cc0a8b50dad150ea255d33e7332516f3d4b58cafb14e3dbf28e4ba2bf39c4005",
+      "243b44f56b13665d55cf726937030337c044e20152cb109ff81c7afa11daacd6",
+      "6945a3b608a25aa1a33bafaefccdafebfce423592ca5d1b6989eeb99c6da84e8",
+      "875cf5d5831d9b6447ad99a214c2e974beddddd0373978880508b7fa74e5500d",
+      "546136ef914f08538b8d342511d9467cce05442682e463058e4a0bd8f3ba179d",
+      "24f66cc73c98058159bce472550a0dcd3210ff72f471a1f1c5c3e4108512f831"
+    ],
+    "internal/api/settings": [
+      "5e9ea414c0bf90953f0802c4a962dbd7f4afddd6b3e910360e67cb3877b8bed0",
+      "33e98de4c22085b37ec90e487d05deb5e68b82f0fc63988412cfdfb6ecd16fe1",
+      "dc50fff341653c985dd2a91f1a0a165a3f63de55bbfbc48288623370ad8c8c94",
+      "ba93600791a7717bd7f2ce25c3f4d9c631f2e94687f3ca334018ea348029031a",
+      "d0182f509e44d861dc78064973a961063f735708763f41e3c4509e893b8d66f5",
+      "e353ed119ec12d9823caa8a19b0a42811f8547769b699b3dbb263ac4dc380c5c",
+      "d89766af4a853e479ceeb73b18af04c66e6053091b68ea3aa94cb7c37feb0c60",
+      "1e4903ee3b753ab74e2fd2752704f81407a764716ba4f355e79e91f39c2b97c5",
+      "d0f567c9df42778c3c42875bf400db072a1fb6a4a47261f2fb21ee447c525c97",
+      "d34cd27b533586e89395f1ffe565c4d8cd8adab055af127e4d7f863fa8cf6330",
+      "4c2133d01c4d87f08c9c7cb65da9af1c00f033f0270c1c533b38a6f74eafae4e",
+      "c5e173aaac3022af54689d5799d6362b815c09e66731c47cedc8bb4bb4c6391d",
+      "5d86c6985fb2e6555587c981db86ecc17d98ab6a7ef10788330863eed16f0637",
+      "c73ecd11fb80ceb00d8d2590e525daa59da84983dcc728505ab5c8a6a90d2015",
+      "5aed32ad146dd71a3a77a1ba40522adb79cee1a189899b9db81689d424b98953",
+      "781e90a29e9977db86b35fc0c4cbb4bfdffd112e53dbbdbc05bb16d63b76cfb5",
+      "85aeb65c691ff990d48be4d479414e5f55167336cc3c1e0d8ae1552ece406e37",
+      "1d7828a5cc85e428901e9c5d1d330a259e6dfe921435a1286bfb26bb01cd50e9",
+      "96c239a17d91d7b1e3b0a7474520fa7ebadb2302d64ffc1e3161a99f4717cd64",
+      "fe6afdcef3bf528da06b261d344b88a880b8421ac96f7927ab49ccd3490e8515",
+      "cac37b298a643d289598bfa2dfdd22f4a42110ba81fc8843d8343570f24312c8",
+      "4e228c2349f667b9bc3e21f2eeefcfd56f01f30c390b54a74373baa7de64fe28",
+      "6fab579c20b6203a997973ce851a329fdc605ca60a5cd896c6db26f4a9adfd24",
+      "941bfd227a9773ae11d897cc812ea4eb93671b8e005e1b03e8559a2d3cf968d9",
+      "f5d501f6eb2a58cd1080e725b3da6944cc8094b88905769ef49de77d17f13fe9",
+      "d61393dc4992fc014a2676d40c0d42cdeaec6f67d9d8ee02c7a877c50e0357f3",
+      "34c7709134a786dddf808252b05f6a9646df428de6753301604c75d63f35d85c",
+      "1c54c32d647bc2332bfc629a782f7dfb231935a2232c0c73e3c073fb05cd3eb8",
+      "37c873566d4040082ef7303b781fe9aa768ace87fd612c05de212031a4d06ed0",
+      "fcd59562019fff1194d7d0ead299b386a71b749b80efcd247fae26a54081cb5b",
+      "bffd8aa2aef10fda5a942b9b401f0a9e52d20bcb7cdcef8c0405e638bdca9d78",
+      "e3f7ee5b61a625b0f03817ff7b1cab3d0121bcbc2a9150f36c9a0223caedd38b",
+      "9a44b3b5a94fb01796030025c641162d44d2a80a6958fcbedffd0f3dade10b33",
+      "db40f7bc75cfac0b0e0506137f29c9c391f84067703111d729735c137466218f",
+      "645fa66e15cd60c5ee10f42b20a3e9d8bf6967407a4631947de0be1857dc3073",
+      "06f6fe9f75f9e64518badb94442fc3b450e1ef3de7616364c5ad5696b2a973ca",
+      "663dbab3de6c9aeb72c959bc496fa307fc1e7d8138b5251cd3dffc8e1b86e42f",
+      "0d88bf4855dc9c1c6d93be0b401b3b466c050e7cb2b8b1a11b25d454707fec1e",
+      "f54d1574a8346ed0d9ab52325bb54b32afdecaa544ad40260104d8ee18578238",
+      "66622d2dbc51de3876f1eb24a5845a342523bc07e701c98824302e5792192f3e",
+      "a1dd83bd29e2a514a9ea86200f368b13289dde399edc0ed25744a2811efc8f02",
+      "2cf0c336f0bf4268c2ccf235bea6659e01b0bd962fa13cdefbb67e65f5d766b4",
+      "49b686062c65bf2abb3846c83d86d2477e1c0c7584e9f9c34de4a8b0090fa6d2",
+      "fd7b0caed17a37f56a4ac45151b278bdbf549c2cd08469f4170dd0effa3a2f6a",
+      "ba39379eecc30e9c9ebf9dc17241bbf001cf37a492c6da083f5630d9f4ac2e27",
+      "71d56b401ce8763def6b90d79c10755cbb7ab9baec1e328c7725161893c5950c",
+      "9f62762d428ec180ad29c10b313e2f44bda33abda55e3f40641b469b5b372923",
+      "3e60e731fd0c34007b4410a4783cde087d244f7d5186f778efe4e7d6444126a4",
+      "b83a07944a2911b13ae098e1ac44275f96073b4c0ec2eb93a352769de26a4093",
+      "4a568acc74c5886cff6a7e875c1bb6f15289eb0c7362c2e34495b230f98affd3",
+      "fe506b5030232bb32a78e48b1a96d22d04fd86607d3fc1a5f765afb5e9f8cd43",
+      "4bd61dc79e57266c7678243d8d48f943642614a3789565b1eb626ff8f68133e7",
+      "29844d5bb7e5783f08a34ec7b8d276d8950ae84d19b15cbca3fa3df8c1772d62",
+      "7736262ca7cebe5773f250a80570b862ac15bed8cf1dbce589638a95c0b2fdd3",
+      "7e9407f0f569870956ba5cbc048142548d13c410b820ab40fd6d9d43e9909058",
+      "de0ed082f660267ce6a334b055445136c7c94e2e0fcb54ea49441e2b99934853",
+      "cf282c1b3844fb0a8cfd44c5ae591574e00e1fab7f18a8dde35ce9771ec216eb",
+      "e99b06843f36700cd545b427e2836a7ebfb87ea44593697e6eca2f4de2f7d62e",
+      "809062ec88ab9d92c1af47cf80e316369c46bf75ef487f4693cce851369e5f71",
+      "25d2a91e665a76f1c290d69411abc8934dcc14141f6878373755ada34d031001",
+      "50c7b76aa9f3018372caae93a65546c662f8551f2757021c2e683f1058e39a64",
+      "475ab01957bd1e076f1434ab6e57c4801954e12a28a6121d07f873da2f30d2dc",
+      "e30e2de3c9eea6ea4fba5b3b4152266a3eed2a1a04235268ea117e39585dde84",
+      "f5d459ff21cc22bc792f88d7cfde4332ddfde204d8f592772d16e6c256fd8c6b",
+      "bac9c640a69c6863c204e1fb2fdc63a4fa4da6da7737f74d7247160081393999",
+      "009943dec4fbe9475b46da0fa20933007137964c79ac0efa3d3d874aeaf86825"
+    ],
+    "internal/store/sqlite": [
+      "0eddf2304084d2fc9e83bd2d15f0474f523b9c32baa6b96a8051cf50cc5a0e62",
+      "9ba6ec9bbbf223d68ce4f2f3db61ab1257130201773c55d258d1aea7e71401b9",
+      "7558e7b076c1486c448103966fe76da1d626c794f085097bcfdc83732f24c4f3",
+      "4628358f3795f50baa7f649536436b76d8b2a347024979a274b410f2c25232f3",
+      "0697846314749216cdaf73551a9efaaf7e275d941adac220ecb793480d4b3d23",
+      "b273184e2aa2fbccb34e99d43944b29903f4ca4ee887a2005dfe463ce1886506",
+      "da3778b79e4319906ebeb1d1fa05adcc7b814099debfb78484bb4fb2c2bac376",
+      "90a8d0b66c31bd2035d570b94de1feb87b1ad8d5ba29fb3d585e271799d052e2",
+      "325a52b66cc01eff4494b2f9e4e7d747ecc483666b9270d125d3669efbc8dce7",
+      "261cb1820dab5c0ceede7d501a7a4f6a4f982ea9792487931d1772dcb4019232",
+      "10a4dc9e3d40f9e28cdd475f93aeaa74558bf7b106eb01635245a806e858477d",
+      "12b61fe3ad81be083f0786a614d6887707ce49649709d83eeb92509ad4306419",
+      "a030c1ddee1a06d2643401157dc814b1fced77f5d074fda9fb7d6fd804f786f4",
+      "b62edc6f71fb410de6c46a8fcbc892f228a6ad997fb4811b735bef9ff44daace",
+      "1f52ddaaaca876b2ef20e0a67921a6d17df1c4edd39626a8768034903b5976df",
+      "35fcf5b4d32997a2304ef911ee2304c3cc58a5bf70854a8d5d1443e5fa061d92",
+      "661824b5b1a2e540a2a835f69da94cc7687df3cea19e2a6aec8c0f3912e31111",
+      "62ed7f310f1ae90dce1fb8c392568cb1dc8ae65716d10603604bc568f314264a",
+      "3c5b1db335b87cac2ef77aabc90c232f899fd56d15a7b4c519173487f17e51f8",
+      "a6ee81727c84895afc29b3031e20c94314d9297394b8b21a10c52878dd852e66",
+      "6275e117bfd6221cb99cc751b1e8b16d3ec0a1791dfb5fc8efe939c1f6c4e4ca",
+      "2f2056133a60b12209dd37aed1c07ddea612b362e01ae55e2488f1cc66f4f932",
+      "f1f22574f5126b22205fff502b31ac9d5d0ae77182340e4921947062dabb4eec",
+      "a6c821f08d929a26147626fda6eb2a52290bd9d36143af11bf6e231885b48f7f",
+      "373f15051914d765c2e055b71b0c28a70c1c37ddc4109c6da5197d7361dd694c",
+      "c424af4bd6d9b7f2eb0d3ed94730f5f7f6451c3bf4d4ccaeb915b9477e7d5968",
+      "0148b4dfab116b8c019ae57433d19fb14051c162b931b6a4c34b9708becb52c0",
+      "e18cfdd985119229940865db4745314ca17776c0d11ea7f076f5cb127240de9f",
+      "37ec53f8ea62f4f1323429cf2b9011748d88931a4137ccd43d7ff4f0df42c2bc",
+      "5cd6a5614009761364924386aa2238a46556386335b39320e48cb6c3ef47a41b",
+      "3ae9bc33965d951305ffa649c9d43840787464107ce3ac60a7b092313eb3ec0c",
+      "6838bf0295477e2aad3c64ba0fb1632d43af7db7a2ce2f62dead3cc58d6f59f9",
+      "5daccc020793d41cfdf98e249cf9ecc33e1e59dbc5c052440a5fe0fcacbf216a",
+      "d5dbdfa22e51e67ab25a009eca40954ec253e1961598dfee52b31b8d0d7be2b4",
+      "a88f14eb66795b45411a2daee3eeeb178f3adc203bfc22d746f9635dcbc43d25",
+      "be4f2af9faefb36495fdf5654550f864804316a90c70cbf840963e0106bab385",
+      "620bc25270b6cf405e4cc9b60cc6afcf445094aaa7a62b1ca215ad595d1e2f46",
+      "bfeb619e5e3d0d16a5cbe99993e1bfb9107d2cab61e1cb706e04a28db740f3fd",
+      "75e0f5e7589de74e95a1b4c87c82b608f37d386d077f38b2041bfec593ceea0f",
+      "9c27253c4669b3e822360b486aa2992404ab331afbbc3684a97c7195de4a5420",
+      "2a295b858d2326524b474c90c886a7829e6efd70b4e6c538e7791fea4f9c37ec",
+      "dc4caa89081e6bf8936f6052bb1c11e7ff0bc2d536105f60550e82c4c241137f",
+      "3d6223f04f3cfc71f1eea86b3e83403eeb487ef53ccea61f6b83f78342570427",
+      "325a52bef95bea7d8d8ff9f86f3c54b11fefdf354b3dd48da915579b9f5ab448",
+      "f9aacf7a93f8dd81b74d3a43c03b0731b6d55704fb91e3e2e7c66826bae895b4",
+      "8705d8818c6bd688874ae77deaa27243955fe5058e0fa770ce397e88c74c5e68",
+      "2b701b30140b90b7b38f2d08a043f45ab8f1485a469ddec47e4bd8065ca751d2",
+      "66a33b168d26869318f5ad78b918fe145f9fcf250ae1990ea8e9e4829260645a",
+      "113b249a4bbcdd10c988bb55c26235431274b518591068a51a057485fe213784",
+      "ea5844d02be59f3ed144beee8ac057f4e16ee9bf5c3a481fb5583226ac89aaf6",
+      "5d90b40f5b4ba2e0bc4bbf7d4bc9e49ff3f013fee0f79f226c7555561f074988",
+      "0b28680adbc38a2b7e30410775be02f89cdbd56d4f3396d09394b523323a197a",
+      "0cf5d06e4f57a6a9b4b90ca817260a8bbf57dbcd96d4a60a9af8dfbf4de45aeb",
+      "8b24a6db9cd5a93f52740f8cead74ad0b0df6d815484a30d2d104ae5409f4f49",
+      "b09824b4c879926c0b291ca58e104c7b6a246c8b40f14b58412a84f31c31f941",
+      "5224770e2813a1aa1bdfe51208309fa7914568fa75a31855c318b599fd63de7b",
+      "4178d4e4a4ce69fb0bc6f9c0e1c243f8fd499976e9ef3253eb009f1f4d3d2b58",
+      "0d53d357bad77f5019e517a6ebed40e4b483f7fda81a4e85c8ad9adcc1b82ce1",
+      "729617781538884a8af8ed4afd7964d78134d007daf083ae7cc5081d3eff6e43",
+      "ae4a0b57f10baa174410646f970deb1f5c4b42ed70416015366f471840033d5a",
+      "39203f67b7b56791f2aa41ad2ca74115df8f177fce8d65a3c16faba8c1d9d8c1",
+      "f11d7ce8420d63290f89399e52afc4480f5512908ac3fa9fe3c715ce14118005",
+      "17e3e0866c0851079dd8071273b799dbf83898bb548999b2fce5ccf26be84e75",
+      "3d8f3346ab84b2d1bd480251bdaf2cb86554a5ba8231c9a0db8dc626815f2fd5",
+      "038f393c4801588624ee11a2492a2d318a636a4d69e1ae54aa094aa2d64a2106",
+      "bb4740f2cfbce0c0f12ed4913c72d46e9542b75360b4bae21bcb9a61dc8f7a8b",
+      "4e831dc5f87b06f6f266edd66911e8c0e2bc2d3152bb592243fd6e5b6e175b5d",
+      "814a593d1e3d34722128cdc9b1d3b4cf3efaa660d00e82dd0f162e603c4115b4",
+      "7f6d89618ae18bdf76c4c6d566bee2745994975ddebb811db57aa29e659c73cf"
+    ]
+  }
+}

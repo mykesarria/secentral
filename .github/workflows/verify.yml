@@ -1,0 +1,58 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: true
+      - name: Install JavaScript syntax checker
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: webui/package-lock.json
+      - name: Verify project
+        run: ./scripts/verify.sh
+
+  unbound-dnstap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: true
+      - name: Install Unbound
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unbound
+          unbound -V | grep -- '--enable-dnstap'
+      - name: Test Unbound RPZ and real dnstap integration
+        env:
+          SECENTRAL_TEST_UNBOUND: '1'
+        run: ./scripts/verify.sh --unbound
+
+  live-blocklist-formats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: true
+      - name: Test current HaGeZi, OISD and uBlock formats
+        run: ./scripts/verify.sh --lists

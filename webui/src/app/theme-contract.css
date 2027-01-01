@@ -1,0 +1,38 @@
+/*
+ * SECENTRAL shared theme contract.
+ * Palette/material values live in the active theme asset only.
+ */
+:root {
+  --surface-page: var(--theme-page);
+  --surface-shell: var(--theme-shell);
+  --surface-card: var(--theme-surface-1);
+  --surface-card-raised: var(--theme-surface-2);
+  --surface-control: var(--theme-surface-3);
+  --surface-control-hover: var(--theme-surface-hover);
+  --surface-overlay: var(--theme-overlay);
+  --line-subtle: var(--theme-line-soft);
+  --line-default: var(--theme-line);
+  --line-strong: var(--theme-line-strong);
+  --line-cyan: color-mix(in srgb, var(--theme-teal) 28%, transparent);
+  --shadow-surface: var(--theme-shadow-card);
+  --shadow-surface-raised: var(--theme-shadow-overlay);
+  --shadow-control: var(--button-secondary-shadow);
+  --shadow-control-hover: var(--theme-shadow-card-hover);
+  --glow-blue: 0 0 18px color-mix(in srgb, var(--theme-accent) 17%, transparent);
+  --glow-cyan: 0 0 18px color-mix(in srgb, var(--theme-teal) 15%, transparent);
+  --glow-green: 0 0 16px color-mix(in srgb, var(--state-success) 17%, transparent);
+  --glow-amber: 0 0 16px color-mix(in srgb, var(--state-warning) 15%, transparent);
+  --glow-red: 0 0 16px color-mix(in srgb, var(--state-danger) 15%, transparent);
+}
+:root[data-effects="reduced"] {
+  --theme-acrylic: var(--theme-acrylic-solid);
+  --theme-panel-aurora: linear-gradient(180deg, var(--theme-highlight), transparent 24%);
+  --theme-button-aurora: linear-gradient(180deg, var(--theme-highlight), transparent 70%);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-effects="auto"] {
+    --theme-acrylic: var(--theme-acrylic-solid);
+    --theme-panel-aurora: linear-gradient(180deg, var(--theme-highlight), transparent 24%);
+    --theme-button-aurora: linear-gradient(180deg, var(--theme-highlight), transparent 70%);
+  }
+}

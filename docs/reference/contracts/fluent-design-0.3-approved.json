@@ -1,0 +1,11 @@
+{
+  "approved_at": "2026-08-10",
+  "purpose": "Approved Fluent / WinUI 3 redesign 0.3: modern-light, independent reduced effects, pointer-responsive micro-light and pre-paint appearance bootstrap.",
+  "frontend_files": {
+    "webui/src/app/AppShell.vue": "6fcee11b62fe0b6a6f9123900362347dab9436cb3f4d0f50e4a9d98168757700",
+    "webui/src/app/design-system.css": "c0c3b1edc724ffc90cf50694477424959970357cdaec5e967214c3baf44f96b2",
+    "webui/src/app/theme-tokens.css": "b2acbcd4db08dbc6d2190d9996915627e17cd284ffd7b280b9ba5528bd562880",
+    "webui/src/app/theme.ts": "425feb5b9674d2c8bc9135815302d3068c116c680e9375d3dd761d2d3da490d5",
+    "webui/src/features/settings/SettingsView.vue": "e3321136a025a9361d0868dbe16118c5ddff16fc85e4de0f6eb2a1196a271e54"
+  }
+}

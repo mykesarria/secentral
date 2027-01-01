@@ -1,0 +1,39 @@
+{
+  "runtime_policy": "local-only",
+  "dependencies": {
+    "chart.js": "4.4.0",
+    "lucide": "1.28.0",
+    "@fontsource/open-sans": "5.1.1",
+    "@fontsource/inter": "5.1.1",
+    "@fontsource/jetbrains-mono": "5.1.1"
+  },
+  "files": {
+    "chart.umd.js": "321e3a3fa98da4aaa957d10be57cbb514de0989eed8f9d726b5d05902cd01904",
+    "lucide.min.js": "9723deed8adf7dbc3a2579927d7b724e44001ba12280025d66defc57d1cd8316",
+    "licenses/Chart.js-LICENSE.md": "5a0877ad6d818529be4f33009d0942cdf7e2ed7656156f4aba7308459a546030",
+    "licenses/Lucide-LICENSE": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+    "licenses/open-sans-LICENSE": "7597a6f0c892a2dee5aae0571ca479168809c40770af9d605af02114fe3ea811",
+    "fonts/open-sans-latin-ext-300-normal.woff2": "0ef4b95b5a7af45657cc762c4e8d087af00fd05591443f5d2c4ce6925ec6d319",
+    "fonts/open-sans-latin-300-normal.woff2": "758015e3cb56989df5cfcf912d2c3861a62e623d386ef12d4bacf15891a4eb81",
+    "fonts/open-sans-latin-ext-400-normal.woff2": "b452c0f212e8bf33965905032f5ba1fae29cd6f9539dcbc673704e66ce943b2b",
+    "fonts/open-sans-latin-400-normal.woff2": "e7af9d60d875eb1c1b1037bbbfdec41fcb096d0ebcf98a48717ad8b07906ced6",
+    "fonts/open-sans-latin-ext-500-normal.woff2": "93cc47ceec880ec3fbf94ac9e5e556bab0eaeb633f62216b851c8c7e35772d96",
+    "fonts/open-sans-latin-500-normal.woff2": "1f6e5ae697330d08acadf0299418b94a102dcc63f483b3f3ec821cc7e36ef8dc",
+    "fonts/open-sans-latin-ext-600-normal.woff2": "10e4d8183ec3f28d83db6d1ea8e7dad049efd879f7025d957f7e3e239e4f74e1",
+    "fonts/open-sans-latin-600-normal.woff2": "7f7fcda5f37c18def2314b911b02417b773c4f459df0d25931ffa7389b872b89",
+    "licenses/inter-LICENSE": "8c8fa881d9091ee315d2c80d207bb73afd4e90a66c9782ca445c5642f25db6dc",
+    "fonts/inter-latin-ext-400-normal.woff2": "941e03c632d7b1d832cf0b961e66791ac91f8e54e395c2b4b9bac78366bc8242",
+    "fonts/inter-latin-400-normal.woff2": "dd05e326cf8eac3b55acecf29c842ed73e6e6dd06491cf47f7e8800680ab3e33",
+    "fonts/inter-latin-ext-500-normal.woff2": "f2a063e5054e5a4431a1cfe06a1de0f36250a7250c7ac93b6ae33f286c98aedc",
+    "fonts/inter-latin-500-normal.woff2": "b0e7558f4710a1e255b93e3deefe3aebb19f3bb41c150f685a74d3b1a1c79e87",
+    "fonts/inter-latin-ext-600-normal.woff2": "656a3e303ed0dc46fb8b6fbb87cde1137740b960a02df887bb5279b84a246910",
+    "fonts/inter-latin-600-normal.woff2": "62553d159189834af73c9a6264704be5b2bee9a08da66a14768d8e5c6ffd2cdb",
+    "fonts/inter-latin-ext-700-normal.woff2": "bf1b9f734ed117e7d7f12472afbe1a5df9f4decd5c421a7bcf2623df86efd58d",
+    "fonts/inter-latin-700-normal.woff2": "aac638f7503cebb084ec494cf00f75f7d8260d50c2f4e7820bccabba09626a3a",
+    "licenses/jetbrains-mono-LICENSE": "bb1c26eb6fe1839e3759548777c8a35b9495ce4878a4b833b1b63d43ff313a4b",
+    "fonts/jetbrains-mono-latin-ext-400-normal.woff2": "505dfba8ecbe77e82765f36d317ed7ef4ac42719dc5f4ae68d1c483fd22d0d14",
+    "fonts/jetbrains-mono-latin-400-normal.woff2": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+    "fonts/jetbrains-mono-latin-ext-500-normal.woff2": "879df9319f1cbf633bee1dd489e376a9e1e8c458f4abddcfe381cb83b5e6b027",
+    "fonts/jetbrains-mono-latin-500-normal.woff2": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a"
+  }
+}

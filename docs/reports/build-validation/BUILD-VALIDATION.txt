@@ -1,0 +1,31 @@
+SECENTRAL theme rebuild validation - 2026-08-05
+
+Frontend
+- npm run build: PASS
+- vue-tsc: PASS
+- Vite 8.1.5: PASS
+- 487 modules transformed
+- 10 asynchronous page chunks
+- entry JavaScript: 107.04 kB (40.55 kB gzip)
+- local-only runtime / no CDN: PASS
+- theme-system checks: PASS (2 themes, 8 contrast pairs, 8 action surfaces)
+
+Contracts and integrity
+- 93 backend routes / 88 API routes: PASS
+- 77 frontend API calls mapped: PASS
+- 22 Settings RBAC routes: PASS
+- 33 IPC actions mapped: PASS
+- Settings integrity and privilege boundaries: PASS
+- shell script syntax: PASS
+
+Browser design QA
+- modern-dark: all 10 routes rendered
+- classic-dark: all 10 routes rendered
+- theme switching and local persistence: PASS
+- JavaScript exceptions: none
+- final result: passed
+
+Notes
+- No Go/backend source was changed in this visual-theme round.
+- node_modules, browser profiles, caches and temporary logs are excluded.
+- Full privileged/Gateway behavior still requires the project VM.

@@ -1,0 +1,454 @@
+{
+  "dashboard": {
+    ".mcard": {
+      "tag": "DIV",
+      "className": "mcard mcard-primary c-blue",
+      "backgroundColor": "rgb(17, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".dashboard-chart-controls": {
+      "tag": "SECTION",
+      "className": "dashboard-chart-controls",
+      "backgroundColor": "rgb(16, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".btn": null,
+    ".card": {
+      "tag": "DIV",
+      "className": "card",
+      "backgroundColor": "rgb(17, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".nav-item-slim.active": {
+      "tag": "BUTTON",
+      "className": "nav-item-slim app-nav-button active",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "none",
+      "borderColor": "rgb(96, 165, 250)",
+      "boxShadow": "none",
+      "color": "rgb(96, 165, 250)"
+    },
+    ".nav-item-slim.active::after": {
+      "backgroundColor": "rgba(61, 103, 173, 0.094)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "rgba(96, 165, 250, 0.035) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.1) 0px 4px 13px 0px"
+    }
+  },
+  "firewall": {
+    ".fw-actionbar": {
+      "tag": "DIV",
+      "className": "fw-actionbar",
+      "backgroundColor": "rgb(14, 25, 38)",
+      "backgroundImage": "radial-gradient(circle at 83% -75%, rgba(34, 211, 238, 0.055), rgba(0, 0, 0, 0) 43%), radial-gradient(circle at 8% 130%, rgba(59, 130, 246, 0.035), rgba(0, 0, 0, 0) 38%)",
+      "borderColor": "rgba(63, 145, 169, 0.18)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 10px 29px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".fw-table-card": {
+      "tag": "DIV",
+      "className": "card fw-table-card",
+      "backgroundColor": "rgb(17, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".btn": {
+      "tag": "BUTTON",
+      "className": "btn btn-ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0.02)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.02) 0px 1px 0px 0px, rgba(0, 0, 0, 0.16) 0px 3px 9px 0px",
+      "color": "rgb(128, 149, 181)"
+    },
+    ".pill": {
+      "tag": "SPAN",
+      "className": "pill pill-warn",
+      "backgroundColor": "rgba(245, 158, 11, 0.075)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(251, 191, 36, 0.2)",
+      "boxShadow": "none",
+      "color": "rgb(245, 158, 11)"
+    },
+    ".tbl thead th": {
+      "tag": "TH",
+      "className": "fw-toggle-heading",
+      "backgroundColor": "rgb(16, 25, 39)",
+      "backgroundImage": "none",
+      "borderColor": "rgb(77, 96, 128) rgb(77, 96, 128) rgba(151, 174, 207, 0.12)",
+      "boxShadow": "none",
+      "color": "rgb(77, 96, 128)"
+    },
+    ".nav-item-slim.active::after": {
+      "backgroundColor": "rgba(61, 103, 173, 0.094)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "rgba(96, 165, 250, 0.035) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.1) 0px 4px 13px 0px"
+    }
+  },
+  "nat": {
+    ".nat-toolbar": {
+      "tag": "DIV",
+      "className": "toolbar nat-toolbar",
+      "backgroundColor": "rgb(16, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".nat-table-card": {
+      "tag": "DIV",
+      "className": "card nat-table-card",
+      "backgroundColor": "rgb(17, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".btn": {
+      "tag": "BUTTON",
+      "className": "btn",
+      "backgroundColor": "rgb(26, 42, 67)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(129, 161, 207, 0.2)",
+      "boxShadow": "rgba(255, 255, 255, 0.02) 0px 1px 0px 0px, rgba(0, 0, 0, 0.16) 0px 3px 9px 0px",
+      "color": "rgb(147, 197, 253)"
+    },
+    ".stats-strip": {
+      "tag": "DIV",
+      "className": "stats-strip nat-stats-strip",
+      "backgroundColor": "rgb(17, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".nav-item-slim.active::after": {
+      "backgroundColor": "rgba(61, 103, 173, 0.094)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "rgba(96, 165, 250, 0.035) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.1) 0px 4px 13px 0px"
+    }
+  },
+  "connections": {
+    ".conn-context-card": {
+      "tag": "DIV",
+      "className": "conn-context-card",
+      "backgroundColor": "rgb(14, 25, 38)",
+      "backgroundImage": "radial-gradient(circle at 83% -75%, rgba(34, 211, 238, 0.055), rgba(0, 0, 0, 0) 43%), radial-gradient(circle at 8% 130%, rgba(59, 130, 246, 0.035), rgba(0, 0, 0, 0) 38%)",
+      "borderColor": "rgba(63, 145, 169, 0.18)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 10px 29px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".conn-filter-card": {
+      "tag": "DIV",
+      "className": "conn-filter-card",
+      "backgroundColor": "rgb(16, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".conn-analytics-card": {
+      "tag": "ARTICLE",
+      "className": "card conn-analytics-card",
+      "backgroundColor": "rgb(17, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".btn": {
+      "tag": "BUTTON",
+      "className": "btn btn-ghost conn-local-toggle",
+      "backgroundColor": "rgba(255, 255, 255, 0.02)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.02) 0px 1px 0px 0px, rgba(0, 0, 0, 0.16) 0px 3px 9px 0px",
+      "color": "rgb(128, 149, 181)"
+    },
+    ".tbl thead th": {
+      "tag": "TH",
+      "className": "",
+      "backgroundColor": "rgb(16, 25, 39)",
+      "backgroundImage": "none",
+      "borderColor": "rgb(77, 96, 128) rgb(77, 96, 128) rgba(151, 174, 207, 0.12)",
+      "boxShadow": "none",
+      "color": "rgb(77, 96, 128)"
+    },
+    ".nav-item-slim.active::after": {
+      "backgroundColor": "rgba(61, 103, 173, 0.094)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "rgba(96, 165, 250, 0.035) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.1) 0px 4px 13px 0px"
+    }
+  },
+  "dns": {
+    ".dns-actionbar": {
+      "tag": "DIV",
+      "className": "dns-actionbar",
+      "backgroundColor": "rgb(14, 25, 38)",
+      "backgroundImage": "radial-gradient(circle at 83% -75%, rgba(34, 211, 238, 0.055), rgba(0, 0, 0, 0) 43%), radial-gradient(circle at 8% 130%, rgba(59, 130, 246, 0.035), rgba(0, 0, 0, 0) 38%)",
+      "borderColor": "rgba(63, 145, 169, 0.18)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 10px 29px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".btn": {
+      "tag": "BUTTON",
+      "className": "btn",
+      "backgroundColor": "rgb(26, 42, 67)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(129, 161, 207, 0.2)",
+      "boxShadow": "rgba(255, 255, 255, 0.02) 0px 1px 0px 0px, rgba(0, 0, 0, 0.16) 0px 3px 9px 0px",
+      "color": "rgb(147, 197, 253)"
+    },
+    ".card": {
+      "tag": "DIV",
+      "className": "card",
+      "backgroundColor": "rgb(17, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".stats-strip": {
+      "tag": "DIV",
+      "className": "stats-strip dns-stats-strip",
+      "backgroundColor": "rgb(17, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".tbl thead th": {
+      "tag": "TH",
+      "className": "",
+      "backgroundColor": "rgb(16, 25, 39)",
+      "backgroundImage": "none",
+      "borderColor": "rgb(77, 96, 128) rgb(77, 96, 128) rgba(151, 174, 207, 0.12)",
+      "boxShadow": "none",
+      "color": "rgb(77, 96, 128)"
+    },
+    ".nav-item-slim.active::after": {
+      "backgroundColor": "rgba(61, 103, 173, 0.094)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "rgba(96, 165, 250, 0.035) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.1) 0px 4px 13px 0px"
+    }
+  },
+  "idsips": {
+    ".ids-actionbar": {
+      "tag": "DIV",
+      "className": "ids-actionbar",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "radial-gradient(circle at 78% -80%, rgba(59, 130, 246, 0.13), rgba(0, 0, 0, 0) 42%), linear-gradient(135deg, rgb(15, 22, 35), rgba(15, 22, 35, 0.94))",
+      "borderColor": "rgba(59, 130, 246, 0.22)",
+      "boxShadow": "none",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".btn": {
+      "tag": "BUTTON",
+      "className": "btn btn-ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0.02)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.02) 0px 1px 0px 0px, rgba(0, 0, 0, 0.16) 0px 3px 9px 0px",
+      "color": "rgb(128, 149, 181)"
+    },
+    ".card": {
+      "tag": "ARTICLE",
+      "className": "card ids-overview-card",
+      "backgroundColor": "rgb(17, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".stats-strip": {
+      "tag": "DIV",
+      "className": "stats-strip ids-stats-strip",
+      "backgroundColor": "rgb(17, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".nav-item-slim.active::after": {
+      "backgroundColor": "rgba(61, 103, 173, 0.094)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "rgba(96, 165, 250, 0.035) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.1) 0px 4px 13px 0px"
+    }
+  },
+  "tetragon": {
+    ".tetragon-hero": {
+      "tag": "SECTION",
+      "className": "tetragon-hero",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "radial-gradient(circle at 88% 30%, rgba(34, 211, 238, 0.12), rgba(0, 0, 0, 0) 32%), linear-gradient(135deg, rgba(27, 27, 83, 0.48), rgba(10, 15, 26, 0.92) 62%)",
+      "borderColor": "rgba(34, 211, 238, 0.18)",
+      "boxShadow": "none",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".card": {
+      "tag": "DIV",
+      "className": "card",
+      "backgroundColor": "rgb(17, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".btn": {
+      "tag": "BUTTON",
+      "className": "btn btn-ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0.02)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.02) 0px 1px 0px 0px, rgba(0, 0, 0, 0.16) 0px 3px 9px 0px",
+      "color": "rgb(128, 149, 181)"
+    },
+    ".pill": {
+      "tag": "SPAN",
+      "className": "pill pill-warn",
+      "backgroundColor": "rgba(245, 158, 11, 0.075)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(251, 191, 36, 0.2)",
+      "boxShadow": "none",
+      "color": "rgb(245, 158, 11)"
+    },
+    ".nav-item-slim.active::after": {
+      "backgroundColor": "rgba(61, 103, 173, 0.094)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "rgba(96, 165, 250, 0.035) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.1) 0px 4px 13px 0px"
+    }
+  },
+  "network": {
+    ".network-heading": {
+      "tag": "HEADER",
+      "className": "network-heading",
+      "backgroundColor": "rgb(14, 25, 38)",
+      "backgroundImage": "radial-gradient(circle at 83% -75%, rgba(34, 211, 238, 0.055), rgba(0, 0, 0, 0) 43%), radial-gradient(circle at 8% 130%, rgba(59, 130, 246, 0.035), rgba(0, 0, 0, 0) 38%)",
+      "borderColor": "rgba(63, 145, 169, 0.18)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 10px 29px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".btn": {
+      "tag": "BUTTON",
+      "className": "btn btn-ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0.02)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.02) 0px 1px 0px 0px, rgba(0, 0, 0, 0.16) 0px 3px 9px 0px",
+      "color": "rgb(128, 149, 181)"
+    },
+    ".stats-strip": {
+      "tag": "DIV",
+      "className": "stats-strip network-stats",
+      "backgroundColor": "rgb(17, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".network-interface-card": null,
+    ".nav-item-slim.active::after": {
+      "backgroundColor": "rgba(61, 103, 173, 0.094)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "rgba(96, 165, 250, 0.035) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.1) 0px 4px 13px 0px"
+    }
+  },
+  "system": {
+    ".cfg-actionbar": {
+      "tag": "DIV",
+      "className": "cfg-actionbar",
+      "backgroundColor": "rgb(14, 25, 38)",
+      "backgroundImage": "radial-gradient(circle at 83% -75%, rgba(34, 211, 238, 0.055), rgba(0, 0, 0, 0) 43%), radial-gradient(circle at 8% 130%, rgba(59, 130, 246, 0.035), rgba(0, 0, 0, 0) 38%)",
+      "borderColor": "rgba(63, 145, 169, 0.18)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 10px 29px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".cfg-card": {
+      "tag": "DIV",
+      "className": "cfg-card",
+      "backgroundColor": "rgb(17, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".btn": {
+      "tag": "BUTTON",
+      "className": "btn",
+      "backgroundColor": "rgb(26, 42, 67)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(129, 161, 207, 0.2)",
+      "boxShadow": "rgba(255, 255, 255, 0.02) 0px 1px 0px 0px, rgba(0, 0, 0, 0.16) 0px 3px 9px 0px",
+      "color": "rgb(147, 197, 253)"
+    },
+    "input": {
+      "tag": "INPUT",
+      "className": "",
+      "backgroundColor": "rgb(23, 34, 53)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(0, 0, 0, 0.16) 0px 1px 2px 0px inset, rgba(255, 255, 255, 0.008) 0px 1px 0px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".pill": {
+      "tag": "SPAN",
+      "className": "pill pill-warn",
+      "backgroundColor": "rgba(245, 158, 11, 0.075)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(251, 191, 36, 0.2)",
+      "boxShadow": "none",
+      "color": "rgb(245, 158, 11)"
+    },
+    ".nav-item-slim.active::after": {
+      "backgroundColor": "rgba(61, 103, 173, 0.094)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "rgba(96, 165, 250, 0.035) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.1) 0px 4px 13px 0px"
+    }
+  },
+  "logs": {
+    ".card": {
+      "tag": "DIV",
+      "className": "card card-body-0",
+      "backgroundColor": "rgb(17, 26, 41)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.01) 0px 1px 0px 0px, rgba(0, 0, 0, 0.17) 0px 9px 28px 0px",
+      "color": "rgb(197, 213, 238)"
+    },
+    ".btn": {
+      "tag": "BUTTON",
+      "className": "btn btn-ghost",
+      "backgroundColor": "rgba(255, 255, 255, 0.02)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(151, 174, 207, 0.12)",
+      "boxShadow": "rgba(255, 255, 255, 0.02) 0px 1px 0px 0px, rgba(0, 0, 0, 0.16) 0px 3px 9px 0px",
+      "color": "rgb(128, 149, 181)"
+    },
+    ".tbl thead th": null,
+    ".nav-item-slim.active::after": {
+      "backgroundColor": "rgba(61, 103, 173, 0.094)",
+      "backgroundImage": "none",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "rgba(96, 165, 250, 0.035) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.1) 0px 4px 13px 0px"
+    }
+  }
+}

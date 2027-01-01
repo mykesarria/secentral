@@ -1,0 +1,1 @@
+import{F as e,rt as t}from"./_plugin-vue_export-helper-NQ2KVZmH.js";function n(n=3e3){let r=t(!1),i=t(``),a=t(`ok`),o;function s(e,t=`ok`){i.value=e,a.value=t,r.value=!0,o&&window.clearTimeout(o),o=window.setTimeout(()=>{r.value=!1},n)}return e(()=>{o&&window.clearTimeout(o)}),{toastVisible:r,toastMessage:i,toastTone:a,showToast:s}}export{n as t};

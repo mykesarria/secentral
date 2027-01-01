@@ -1,0 +1,74 @@
+SECENTRAL R12.5 - VALIDACAO LOCAL
+Data: 2026-08-07
+
+=== Escopo ===
+R12.5 fix scope preserved: 276 baseline production files unchanged; 70 intended source/generated paths exempted
+
+=== Contratos ===
+PASS: 88 backend routes (83 API)
+PASS: 71 frontend API calls match backend methods and paths
+PASS: 19 Settings routes satisfy the RBAC matrix
+PASS: 35 Manager IPC actions have Net-Daemon dispatcher cases
+PASS: 21 Settings/system routes authenticated with expected RBAC
+PASS: 14 frontend Settings API contracts present
+PASS: Settings runtime values default to unknown and derive health from real services
+PASS: Manager privileged-command boundary and strict Net-Daemon IPC invariants
+PASS: Unbound, Suricata and DHCP service actions converge on managed controllers
+PASS: restart-all uses specialized dependent-service flows and deferred core restart
+PASS: APT checks use bounded IPC, lock timeout, stale fallback and actionable errors
+PASS: Config concurrency, interface assignment, backup and kernel-status invariants
+PASS: installer permissions, bootstrap secret cleanup and Manager systemd hardening
+PASS: Connections flow, pagination, DNS and host-identity invariants
+PASS: R11 API, IPC, SQL, active frontend and moved Go declarations preserved
+PASS: source layout, archive and documentation boundaries
+PASS: generated architecture inventory is current
+
+=== Frontend precompilado ===
+Frontend asset graph is complete.
+[PASS] Registro assíncrono das dez telas com loading, erro e retry
+[PASS] Shell monta somente a tela ativa e desmonta na navegação
+[PASS] Navegação registra e remove listener de hash
+[PASS] Conexões encerra polling, observer, gráficos e timers
+[PASS] Dashboard encerra stream, polling, observer, gráficos e timers
+[PASS] DNS e Config encerram seus pollings ao desmontar
+[PASS] Serviços usam rota canônica e preservam detalhe de erro
+[PASS] Dashboard modela resposta APT stale/warning no código-fonte
+[PASS] Conexões preserva paginação, filtros, hostname, processo e CSV
+[PASS] Unbound bloqueia ação concorrente e trata sucesso/erro
+[PASS] Config salva hostname por PUT e bloqueia salvamento concorrente
+[PASS] Assets compilados carregam entrypoint e dez chunks de página
+[PASS] Assets implantados preservam campos stale/warning do Dashboard
+Frontend functional contracts: 13/13 checks passed
+Connections identity source behavior verified: synthetic PTR rejection, hostname/domain separation and legacy compatibility
+Connections compiled identity contract verified without minified-symbol coupling
+
+=== Suite funcional opcional ===
+[PASS] Registro assíncrono das dez telas com loading, erro e retry
+[PASS] Shell monta somente a tela ativa e desmonta na navegação
+[PASS] Navegação registra e remove listener de hash
+[PASS] Conexões encerra polling, observer, gráficos e timers
+[PASS] Dashboard encerra stream, polling, observer, gráficos e timers
+[PASS] DNS e Config encerram seus pollings ao desmontar
+[PASS] Serviços usam rota canônica e preservam detalhe de erro
+[PASS] Dashboard modela resposta APT stale/warning no código-fonte
+[PASS] Conexões preserva paginação, filtros, hostname, processo e CSV
+[PASS] Unbound bloqueia ação concorrente e trata sucesso/erro
+[PASS] Config salva hostname por PUT e bloqueia salvamento concorrente
+[PASS] Assets compilados carregam entrypoint e dez chunks de página
+[PASS] Assets implantados preservam campos stale/warning do Dashboard
+Frontend functional contracts: 13/13 checks passed
+Connections identity source behavior verified: synthetic PTR rejection, hostname/domain separation and legacy compatibility
+Connections compiled identity contract verified without minified-symbol coupling
+[SKIP] Chromium/Chrome is installed but local test navigation is blocked by browser policy; probe={"href":"chrome-error://chromewebdata/","title":"127.0.0.1","body":"127.0.0.1 is blocked\n\nYour organization doesn’t allow you to view this site"}
+Frontend functional suite passed.
+
+=== Formato e sintaxe ===
+PASS gofmt
+PASS JavaScript syntax
+PASS shell syntax
+Go parser: 112 files parsed successfully
+
+=== Limitacao local ===
+Local Go: go version go1.23.2 linux/amd64
+Projeto: go 1.25.0; compilacao/testes Go integrais devem ser executados na VM com Go 1.26.5.
+npm ci nao pode ser reproduzido neste ambiente porque o registry interno nao possui todos os pacotes fixados; a VM do usuario concluiu npm ci e vite build.

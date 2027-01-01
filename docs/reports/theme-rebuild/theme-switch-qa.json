@@ -1,0 +1,36 @@
+{
+  "classic": {
+    "ok": true,
+    "theme": "classic-dark",
+    "stored": "classic-dark"
+  },
+  "modern": {
+    "ok": true,
+    "theme": "modern-dark",
+    "stored": "modern-dark"
+  },
+  "styles": {
+    "theme": "modern-dark",
+    "primary": {
+      "backgroundImage": "linear-gradient(rgb(98, 143, 255), rgb(53, 104, 223))",
+      "boxShadow": "rgba(25, 62, 154, 0.38) 0px 8px 18px 0px, rgba(0, 0, 0, 0.28) 0px 2px 5px 0px, rgba(255, 255, 255, 0.24) 0px 1px 0px 0px inset, rgba(6, 20, 65, 0.36) 0px -1px 0px 0px inset",
+      "color": "rgb(255, 255, 255)"
+    },
+    "secondary": {
+      "backgroundImage": "linear-gradient(rgb(26, 37, 49), rgb(17, 25, 34))",
+      "boxShadow": "rgba(0, 0, 0, 0.31) 0px 5px 13px 0px, rgba(255, 255, 255, 0.075) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.38) 0px -1px 0px 0px inset",
+      "color": "rgb(220, 231, 244)"
+    },
+    "tag": {
+      "backgroundColor": "rgba(224, 74, 95, 0.13)",
+      "color": "rgb(237, 107, 125)"
+    },
+    "table": {
+      "header": "rgb(17, 25, 35)",
+      "row": "rgb(10, 15, 22)",
+      "separated": true
+    }
+  },
+  "exceptions": [],
+  "failures": []
+}

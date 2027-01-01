@@ -1,0 +1,25 @@
+{
+  "name": "secentral-0.1.0-dev-source",
+  "version": "1.0.0",
+  "description": "SECENTRAL é um firewall Linux com interface web, inspirado na experiência de OPNsense e pfSense, mas projetado para dois cenários de proteção:",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:login": "playwright test tests/e2e/login.spec.ts",
+    "test:e2e:shell": "playwright test tests/e2e/shell.spec.ts",
+    "test:e2e:login:headed": "playwright test tests/e2e/login.spec.ts --headed",
+    "test:e2e:shell:headed": "playwright test tests/e2e/shell.spec.ts --headed",
+    "test:e2e:report": "playwright show-report playwright-report/login"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.4.0"
+  }
+}

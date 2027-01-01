@@ -1,0 +1,38 @@
+/* Shared legacy rule used by the promoted Routes view. */
+.proto {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(27,27,83,0.6);
+  color: var(--blue5);
+  border: 1px solid rgba(59,130,246,0.2);
+}
+
+.routes-default-gateway {
+  color: var(--blue4);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.routes-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.routes-table {
+  min-width: 650px;
+}
+
+.routes-action-heading {
+  width: 80px;
+}
+
+.routes-gateway {
+  color: var(--blue4);
+}
+
+.routes-remove {
+  padding: 3px 8px;
+  font-size: 11px;
+}

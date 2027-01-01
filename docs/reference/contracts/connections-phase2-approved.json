@@ -1,0 +1,49 @@
+{
+  "revision": "Connections data-chain stabilization phase 2",
+  "purpose": "Approve only the deliberate Phase 2 data-chain changes: independent DNS/remote-host history persistence, historical DNS-correlation health, non-blocking process attribution, full executable names, and the Phase 1 Connections UI contract.",
+  "sql": {
+    "count": 170,
+    "sha256": "0b239b93f12615ec167d47e654d1a3663f0f720b220dd3c785c12044a8a94d62"
+  },
+  "frontend_files": {
+    "webui/src/features/connections/ConnectionsView.vue": "dd73dfea92fefe7086cb496eb35c66d7a22911e05c00d21f7acf8a2d9bd2975f",
+    "webui/src/features/connections/connections.utils.ts": "4dc2d7fe1c48c49881df38d54bb31fec73c49f2572608f1ab7229ee0763a9ba2",
+    "webui/src/features/connections/types.ts": "51d9b575ffd591253ee3201686fa3280323681004db48fa15a30fce1f0c8757d",
+    "webui/src/features/connections/useConnections.ts": "7bdaf581ae2fb1fae58f7f2ba2557a16a7c4b80cb070a9974db00889ce14ac96",
+    "webui/src/features/settings/useSettings.ts": "c25ee6a616e142987148cf5fddbbab4b297d1192cecbd9b0926099a16bd8049f"
+  },
+  "declaration_replacements": {
+    "internal/store/sqlite": [
+      {
+        "old": "325a52b66cc01eff4494b2f9e4e7d747ecc483666b9270d125d3669efbc8dce7",
+        "new": "2c8e1ff103a7212126398fd7ca970808e4b9ebcebea398ca0c73a1c890b04175",
+        "symbol": "connectionAggregationWhere"
+      },
+      {
+        "old": "10a4dc9e3d40f9e28cdd475f93aeaa74558bf7b106eb01635245a806e858477d",
+        "new": "2e3396249b4ccbc39295c6517d23db4a8a796d9c3600ed34f434b08b8d6d9267",
+        "symbol": "(*DB).AggregateTopConnections"
+      },
+      {
+        "old": "4628358f3795f50baa7f649536436b76d8b2a347024979a274b410f2c25232f3",
+        "new": "004dffe4abc2a102df69ae7d752fb618aca2f2af01c3497d7a6c43f1a894d7bc",
+        "symbol": "(*DB).InsertConnectionLog"
+      },
+      {
+        "old": "0697846314749216cdaf73551a9efaaf7e275d941adac220ecb793480d4b3d23",
+        "new": "af42e29f69fc734e08699103bc232207ff7f68bdc6b0f58a12fc664309f448a0",
+        "symbol": "(*DB).ListConnectionLogs"
+      },
+      {
+        "old": "2c8e1ff103a7212126398fd7ca970808e4b9ebcebea398ca0c73a1c890b04175",
+        "new": "160cdec351dd41a4ce5f88364c478f115192d50b25409708c9b972b8ca729c15",
+        "symbol": "connectionAggregationWhere"
+      },
+      {
+        "old": "62ed7f310f1ae90dce1fb8c392568cb1dc8ae65716d10603604bc568f314264a",
+        "new": "770558b2bd1cf436c960a9f3024d63b56e45f1eea13692584df0bb35ebd6eede",
+        "symbol": "(*DB).migrate"
+      }
+    ]
+  }
+}

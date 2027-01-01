@@ -1,0 +1,44 @@
+[Unit]
+Description=SECENTRAL isolated DHCPv4 DHCPv6 and RA service
+Documentation=https://github.com/secentral/secentral
+ConditionPathExists=/etc/secentral/dnsmasq-dhcp.conf
+StartLimitIntervalSec=60s
+StartLimitBurst=3
+
+[Service]
+Type=simple
+ExecStartPre=/usr/sbin/dnsmasq --test --conf-file=/etc/secentral/dnsmasq-dhcp.conf
+ExecStart=/usr/sbin/dnsmasq --keep-in-foreground --conf-file=/etc/secentral/dnsmasq-dhcp.conf
+Restart=on-failure
+RestartSec=10s
+
+# dnsmasq starts privileged to bind UDP/67 and then drops privileges itself.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectHostname=yes
+ProtectClock=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+LockPersonality=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RemoveIPC=yes
+KeyringMode=private
+SystemCallArchitectures=native
+# dnsmasq needs UDP/TCP sockets, packet sockets for DHCP and Netlink for
+# interface state. Limiting families still blocks unrelated local transports.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK AF_PACKET
+ReadWritePaths=/var/lib/secentral/dhcp /run
+# dnsmasq opens the lease database while it is still root, before completing
+# its switch to the configured dnsmasq account. The database deliberately
+# belongs to that final UID, so startup needs DAC override inside this unit's
+# bounding set. It is deliberately not granted as an ambient capability.
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_RAW CAP_SETGID CAP_SETUID CAP_CHOWN CAP_DAC_OVERRIDE
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE CAP_NET_RAW
+
+[Install]
+WantedBy=multi-user.target

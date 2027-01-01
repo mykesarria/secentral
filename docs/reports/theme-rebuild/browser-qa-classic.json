@@ -1,0 +1,86 @@
+{
+  "results": [
+    {
+      "route": "dashboard",
+      "title": "Dashboard · SECENTRAL",
+      "root": "page-dashboard",
+      "visibleButtons": 20,
+      "primaryButtons": 1,
+      "statusElements": 3
+    },
+    {
+      "route": "firewall",
+      "title": "Firewall — Regras · SECENTRAL",
+      "root": "page-firewall",
+      "visibleButtons": 22,
+      "primaryButtons": 2,
+      "statusElements": 3
+    },
+    {
+      "route": "nat",
+      "title": "NAT — Port Forward · SECENTRAL",
+      "root": "page-nat",
+      "visibleButtons": 13,
+      "primaryButtons": 1,
+      "statusElements": 1
+    },
+    {
+      "route": "connections",
+      "title": "Conexões de rede · SECENTRAL",
+      "root": "page-connections",
+      "visibleButtons": 38,
+      "primaryButtons": 1,
+      "statusElements": 3
+    },
+    {
+      "route": "dns",
+      "title": "DNS — Unbound · SECENTRAL",
+      "root": "page-dns",
+      "visibleButtons": 18,
+      "primaryButtons": 0,
+      "statusElements": 2
+    },
+    {
+      "route": "idsips",
+      "title": "IDS / IPS — Suricata · SECENTRAL",
+      "root": "page-idsips",
+      "visibleButtons": 20,
+      "primaryButtons": 1,
+      "statusElements": 4
+    },
+    {
+      "route": "tetragon",
+      "title": "Tetragon — Runtime eBPF · SECENTRAL",
+      "root": "page-tetragon",
+      "visibleButtons": 18,
+      "primaryButtons": 0,
+      "statusElements": 5
+    },
+    {
+      "route": "network",
+      "title": "Rede — Interfaces, Rotas e DHCP · SECENTRAL",
+      "root": "page-network",
+      "visibleButtons": 18,
+      "primaryButtons": 1,
+      "statusElements": 2
+    },
+    {
+      "route": "system",
+      "title": "Config geral · SECENTRAL",
+      "root": "page-system",
+      "visibleButtons": 21,
+      "primaryButtons": 1,
+      "statusElements": 3
+    },
+    {
+      "route": "logs",
+      "title": "Logs ao vivo · SECENTRAL",
+      "root": "page-logs",
+      "visibleButtons": 14,
+      "primaryButtons": 0,
+      "statusElements": 1
+    }
+  ],
+  "errors": [],
+  "expectedApiFailures": 44
+}

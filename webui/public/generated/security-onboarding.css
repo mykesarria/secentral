@@ -1,0 +1,178 @@
+#secentral-first-login-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--theme-overlay, rgba(0, 0, 0, 0.72));
+  backdrop-filter: blur(8px) saturate(110%);
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
+}
+
+#secentral-first-login-gate .sec-onboarding-modal {
+  width: min(460px, 100%);
+  overflow: hidden;
+  border: 1px solid var(--theme-line-soft, var(--border1, #283241));
+  border-radius: var(--radius-lg, 14px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 36%), var(--acrylic-fill, var(--bg1, #101723));
+  box-shadow: var(--elevation-8, 0 16px 44px rgba(0, 0, 0, 0.34));
+  color: var(--text1, #d7deea);
+}
+
+#secentral-first-login-gate .sec-onboarding-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border-bottom: 1px solid var(--theme-line-soft, var(--border0, #202a37));
+}
+
+#secentral-first-login-gate .sec-onboarding-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--blue3, #3b82f6) 32%, transparent);
+  border-radius: var(--radius-md, 10px);
+  background: color-mix(in srgb, var(--blue3, #3b82f6) 12%, transparent);
+  color: var(--blue4, #60a5fa);
+  font-size: 18px;
+}
+
+#secentral-first-login-gate .sec-onboarding-eyebrow {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--blue4, #60a5fa);
+  font: 600 9px var(--font-mono, monospace);
+  letter-spacing: 0.11em;
+}
+
+#secentral-first-login-gate h2 {
+  margin: 0;
+  color: var(--text0, #f3f6fb);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#secentral-first-login-gate form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+}
+
+#secentral-first-login-gate .sec-onboarding-description {
+  margin: 0 0 2px;
+  color: var(--text2, #a9b3c1);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+#secentral-first-login-gate .sec-onboarding-description strong {
+  color: var(--text0, #f3f6fb);
+}
+
+#secentral-first-login-gate .sec-onboarding-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#secentral-first-login-gate label {
+  color: var(--text1, #d7deea);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#secentral-first-login-gate input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  outline: 0;
+  border: 1px solid var(--border1, #334155);
+  border-radius: var(--radius-sm, 7px);
+  background: var(--bg3, #0b111b);
+  color: var(--text1, #d7deea);
+  font-size: 12px;
+}
+
+#secentral-first-login-gate input:focus {
+  border-color: var(--blue3, #3b82f6);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue3, #3b82f6) 14%, transparent);
+}
+
+#secentral-first-login-gate small {
+  color: var(--text3, #7f8a9a);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+#secentral-first-login-gate .sec-onboarding-message {
+  display: none;
+  margin: 0;
+  padding: 9px 10px;
+  border: 1px solid color-mix(in srgb, var(--red3, #ef4444) 30%, transparent);
+  border-radius: var(--radius-sm, 7px);
+  background: color-mix(in srgb, var(--red3, #ef4444) 9%, transparent);
+  color: var(--red3, #ef4444);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+#secentral-first-login-gate .sec-onboarding-message.show {
+  display: block;
+}
+
+#secentral-first-login-gate .sec-onboarding-message.success {
+  border-color: color-mix(in srgb, var(--green3, #22c55e) 30%, transparent);
+  background: color-mix(in srgb, var(--green3, #22c55e) 9%, transparent);
+  color: var(--green3, #22c55e);
+}
+
+#secentral-first-login-gate .sec-onboarding-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.sec-generated-password-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.sec-generated-password-actions .btn {
+  min-height: 28px;
+  padding: 4px 9px;
+  font-size: 10px;
+}
+
+.sec-generated-password-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--text3);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+@media (max-width: 520px) {
+  #secentral-first-login-gate {
+    align-items: flex-start;
+    padding: 8vh 12px 12px;
+  }
+
+  #secentral-first-login-gate .sec-onboarding-footer {
+    flex-direction: column-reverse;
+  }
+
+  #secentral-first-login-gate .sec-onboarding-footer .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
