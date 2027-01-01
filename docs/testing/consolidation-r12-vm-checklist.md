@@ -9,7 +9,7 @@ GO_BIN="$(go env GOROOT)/bin/go"
 "$GO_BIN" version
 ```
 
-A versão deve ser Go 1.25 ou superior. Depois:
+A versão deve ser Go 1.26 ou superior. Depois:
 
 ```bash
 export GOTOOLCHAIN=local

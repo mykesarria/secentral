@@ -60,6 +60,9 @@ pass "installer and packaging shell syntax"
 bash scripts/test-installer-go.sh
 pass "installer Go discovery"
 
+bash scripts/test-installer-packages.sh
+pass "installer package availability preflight"
+
 bash scripts/test-installer-port.sh
 pass "installer management-port preflight"
 

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { copyFile, mkdir, rm, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
@@ -110,22 +110,26 @@ await writeFile(
   `/* Generated from pinned @fontsource packages. No browser network access. */\n${fontCSS.join('\n\n')}\n`,
 )
 
+const { dependencies: pinnedDependencies } = JSON.parse(
+  await readFile(path.join(webuiDirectory, 'package.json'), 'utf8'),
+)
+
 const manifest = {
   runtime_policy: 'local-only',
-  dependencies: {
-    'chart.js': '4.4.0',
-    lucide: '1.28.0',
-    '@fontsource/open-sans': '5.1.1',
-    '@fontsource/inter': '5.1.1',
-    '@fontsource/jetbrains-mono': '5.1.1',
-  },
+  dependencies: Object.fromEntries(
+    [
+      'chart.js',
+      'lucide',
+      '@fontsource/open-sans',
+      '@fontsource/inter',
+      '@fontsource/jetbrains-mono',
+    ].map((name) => [name, pinnedDependencies[name]]),
+  ),
   files: {},
 }
 for (const [, destination] of copies) {
   const relative = path.relative(vendorDirectory, destination)
-  const bytes = await import('node:fs/promises').then(({ readFile }) =>
-    readFile(destination),
-  )
+  const bytes = await readFile(destination)
   manifest.files[relative] = createHash('sha256').update(bytes).digest('hex')
 }
 

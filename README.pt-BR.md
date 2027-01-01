@@ -71,8 +71,8 @@ binários incluídos.
 ## Requisitos de desenvolvimento
 
 - Linux;
-- Go 1.25 ou superior;
-- Node.js 22 LTS e npm;
+- Go 1.26 ou superior;
+- Node.js 26 LTS e npm;
 - ferramentas Linux opcionais para testes de integração: nftables, conntrack,
   Unbound com dnstap e systemd.
 
@@ -125,13 +125,13 @@ A entrega completa pode ser produzida com:
 make package-release
 ```
 
-Para usar um arquivo oficial do Go 1.26.5 sem substituir o Go do sistema:
+Para usar um arquivo oficial do Go 1.27.5 sem substituir o Go do sistema:
 
 ```bash
-mkdir -p "$HOME/.local/toolchains/go1.26.5"
-tar -xzf go1.26.5.linux-amd64.tar.gz \
-  -C "$HOME/.local/toolchains/go1.26.5" --strip-components=1
-export PATH="$HOME/.local/toolchains/go1.26.5/bin:$PATH"
+mkdir -p "$HOME/.local/toolchains/go1.27.5"
+tar -xzf go1.27.5.linux-amd64.tar.gz \
+  -C "$HOME/.local/toolchains/go1.27.5" --strip-components=1
+export PATH="$HOME/.local/toolchains/go1.27.5/bin:$PATH"
 export GOTOOLCHAIN=local
 go version
 ./scripts/verify.sh

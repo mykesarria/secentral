@@ -12,7 +12,7 @@
 #   make package-source  — create a reproducible source archive
 #   make package-release — verify, build and package the source
 #
-# Requirements: Go 1.25+
+# Requirements: Go 1.26+
 
 BINARY_MANAGER  := dist/secentral-manager
 BINARY_DAEMON   := dist/secentral-netdaemon

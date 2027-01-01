@@ -22,8 +22,8 @@ SCRIPT
   chmod 755 "$path"
 }
 
-make_fake_go "$TMP/go-old" 1.24.9
-make_fake_go "$TMP/go-supported" 1.25.0
+make_fake_go "$TMP/go-old" 1.26.5
+make_fake_go "$TMP/go-supported" 1.26.12
 make_fake_go "$TMP/go-newest" 1.99.5
 
 cat > "$TMP/go-auto-wrapper" <<'SCRIPT'
@@ -32,7 +32,7 @@ if [[ "${1:-}" == "version" ]]; then
   if [[ "${GOTOOLCHAIN:-auto}" == "local" ]]; then
     printf 'go version go1.24.4 linux/amd64\n'
   else
-    printf 'go version go1.25.0 linux/amd64\n'
+    printf 'go version go1.26.12 linux/amd64\n'
   fi
   exit 0
 fi
@@ -44,7 +44,7 @@ chmod 755 "$TMP/go-auto-wrapper"
 mkdir -p "$TMP/bin"
 cat > "$TMP/bin/curl" <<'SCRIPT'
 #!/usr/bin/env bash
-printf 'curl must not be called when Go 1.25+ exists\n' >&2
+printf 'curl must not be called when Go 1.26.12+ exists\n' >&2
 exit 97
 SCRIPT
 chmod 755 "$TMP/bin/curl"
@@ -66,6 +66,11 @@ if version_ge 1.24.9 1.25.0; then
   printf 'version_ge accepted an unsupported Go release\n' >&2
   exit 1
 fi
+version_ge "$(go_version_of "$TMP/go-supported")" "$GO_MIN_VERSION"
+if version_ge "$(go_version_of "$TMP/go-old")" "$GO_MIN_VERSION"; then
+  printf 'installer accepted a Go release with known net/http vulnerabilities\n' >&2
+  exit 1
+fi
 
 [[ "$(go_version_of "$TMP/go-auto-wrapper")" == "1.24.4" ]]
 printf 'PASS: installer detects the local compiler version without auto-toolchain false positives\n'
@@ -74,7 +79,7 @@ resolve_go_toolchain
 [[ "$GO_BIN" == "$TMP/go-newest" ]]
 [[ "$GO_VERSION_SELECTED" == "1.99.5" ]]
 
-printf 'PASS: installer reuses the newest existing Go 1.25+ compiler\n'
+printf 'PASS: installer reuses the newest existing Go 1.26.12+ compiler\n'
 
 retry_count=0
 succeed_on_third_attempt() {

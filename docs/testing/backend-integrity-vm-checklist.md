@@ -3,7 +3,7 @@
 ## 1. Build limpo
 
 ```bash
-export PATH="$HOME/.local/toolchains/go1.26.5/bin:$PATH"
+export PATH="$HOME/.local/toolchains/go1.27.5/bin:$PATH"
 export GOTOOLCHAIN=local
 ./scripts/verify.sh 2>&1 | tee verify-backend-integrity.log
 ```
@@ -15,7 +15,7 @@ Obrigatório: `npm ci`, Vue/TypeScript, Vite, `go mod verify`, `go test -race
 
 ```bash
 sudo bash installer/install.sh --rebuild \
-  --go-archive /caminho/go1.26.5.linux-amd64.tar.gz
+  --go-archive /caminho/go1.27.5.linux-amd64.tar.gz
 sudo /usr/local/sbin/secentral-doctor | tee secentral-doctor.log
 ```
 

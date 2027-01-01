@@ -19,7 +19,7 @@
   "license": "AGPL-3.0-only",
   "type": "commonjs",
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
-    "@types/node": "^26.4.0"
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
   }
 }

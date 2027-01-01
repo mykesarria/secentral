@@ -1,0 +1,1 @@
+import{n,r}from"./_plugin-vue_export-helper-cMSMsBax.js";async function e(e,t){let i=await n(`/api/system/services/${encodeURIComponent(e)}/${encodeURIComponent(t)}`,{method:`POST`});if(!i.ok)throw Error(await r(i,`Não foi possível alterar o estado do serviço.`));return await i.json()}export{e as t};

@@ -29,19 +29,19 @@
     "nanoid": "3.3.18"
   },
   "dependencies": {
-    "@fontsource/inter": "5.1.1",
-    "@fontsource/jetbrains-mono": "5.1.1",
-    "@fontsource/open-sans": "5.1.1",
-    "chart.js": "4.4.0",
-    "lucide": "1.28.0",
-    "motion-v": "^2.3.0",
-    "vue": "3.5.40"
+    "@fontsource/inter": "6.0.3",
+    "@fontsource/jetbrains-mono": "6.0.3",
+    "@fontsource/open-sans": "6.0.2",
+    "chart.js": "4.6.4",
+    "lucide": "1.98.0",
+    "motion-v": "2.15.0",
+    "vue": "3.5.49"
   },
   "devDependencies": {
-    "@types/node": "26.1.2",
-    "@vitejs/plugin-vue": "6.0.8",
+    "@types/node": "26.6.12",
+    "@vitejs/plugin-vue": "6.1.2",
     "typescript": "6.0.3",
-    "vite": "8.1.5",
-    "vue-tsc": "3.3.8"
+    "vite": "8.4.6",
+    "vue-tsc": "3.4.5"
   }
 }

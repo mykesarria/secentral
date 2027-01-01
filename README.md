@@ -75,8 +75,8 @@ bundled binaries.
 ## Development requirements
 
 - Linux;
-- Go 1.25 or later;
-- Node.js 22 LTS and npm;
+- Go 1.26 or later;
+- Node.js 26 LTS and npm;
 - optional Linux tools for integration tests: nftables, conntrack, Unbound with
   dnstap, and systemd.
 
@@ -129,13 +129,13 @@ Produce the complete delivery with:
 make package-release
 ```
 
-To use an official Go 1.26.5 archive without replacing the system's Go:
+To use an official Go 1.27.5 archive without replacing the system's Go:
 
 ```bash
-mkdir -p "$HOME/.local/toolchains/go1.26.5"
-tar -xzf go1.26.5.linux-amd64.tar.gz \
-  -C "$HOME/.local/toolchains/go1.26.5" --strip-components=1
-export PATH="$HOME/.local/toolchains/go1.26.5/bin:$PATH"
+mkdir -p "$HOME/.local/toolchains/go1.27.5"
+tar -xzf go1.27.5.linux-amd64.tar.gz \
+  -C "$HOME/.local/toolchains/go1.27.5" --strip-components=1
+export PATH="$HOME/.local/toolchains/go1.27.5/bin:$PATH"
 export GOTOOLCHAIN=local
 go version
 ./scripts/verify.sh

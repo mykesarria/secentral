@@ -66,7 +66,7 @@ flowchart TD
 
 ## Desenvolvimento
 
-Use Node.js 22 LTS:
+Use Node.js 26 LTS:
 
 ```bash
 npm ci

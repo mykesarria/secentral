@@ -1,0 +1,1 @@
+import{I as e,at as t}from"./_plugin-vue_export-helper-cMSMsBax.js";function n(n=3e3){let r=t(!1),i=t(``),a=t(`ok`),o;return e(()=>{o&&window.clearTimeout(o)}),{toastVisible:r,toastMessage:i,toastTone:a,showToast:function(e,t=`ok`){i.value=e,a.value=t,r.value=!0,o&&window.clearTimeout(o),o=window.setTimeout(()=>{r.value=!1},n)}}}export{n as t};

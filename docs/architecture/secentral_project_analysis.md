@@ -49,7 +49,7 @@ flowchart TD
 
 | Camada | Tecnologia | Detalhes |
 |--------|------------|----------|
-| **Backend** | Go 1.25+ | 2 binários, CGO_ENABLED=0, módulos limpos |
+| **Backend** | Go 1.26+ | 2 binários, CGO_ENABLED=0, módulos limpos |
 | **Frontend** | Vue 3.5 + TypeScript 6 + Vite 8 | SPA com Chart.js, Lucide icons, fontes self-hosted |
 | **Database** | SQLite (modernc.org/sqlite) | Pure Go, sem CGO |
 | **Firewall** | nftables via `google/nftables` | API Netlink direta |

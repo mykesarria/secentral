@@ -106,8 +106,8 @@ def main() -> None:
     require(daemon_unit, "Restart=on-failure", "Net-Daemon failure-only restart policy", errors)
 
     # Source-build bootstrap is pinned to the verified upstream Go archive.
-    require(installer, 'GO_BOOTSTRAP_VERSION="1.26.5"', "pinned Go bootstrap version", errors)
-    require(installer, 'GO_BOOTSTRAP_SHA256="5c2c3b16caefa1d968a94c1daca04a7ca301a496d9b086e17ad77bb81393f053"', "pinned Go bootstrap checksum", errors)
+    require(installer, 'GO_BOOTSTRAP_VERSION="1.27.5"', "pinned Go bootstrap version", errors)
+    require(installer, 'GO_BOOTSTRAP_SHA256="174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"', "pinned Go bootstrap checksum", errors)
     require(installer, "--proto '=https' --tlsv1.2", "HTTPS-only Go bootstrap download", errors)
 
     # Directory/secret ownership invariants.

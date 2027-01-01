@@ -155,16 +155,17 @@ LISTEN_ADDR="$DEFAULT_LISTEN_ADDR"
 SKIP_BLOCKLISTS=false
 
 # Source-build fallback. Release bundles should ship dist/. Development
-# archives reuse an existing Go 1.25+ installation when available. Otherwise
+# archives reuse an existing Go 1.26.12+ installation when available. Otherwise
 # the installer verifies and installs a dedicated, persistent toolchain under
 # /opt/secentral so repeated installations do not download Go again.
-GO_BOOTSTRAP_VERSION="1.26.5"
-GO_BOOTSTRAP_SHA256="5c2c3b16caefa1d968a94c1daca04a7ca301a496d9b086e17ad77bb81393f053"
+GO_BOOTSTRAP_VERSION="1.27.5"
+GO_BOOTSTRAP_SHA256="174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"
 GO_BOOTSTRAP_URL="https://go.dev/dl/go${GO_BOOTSTRAP_VERSION}.linux-amd64.tar.gz"
-GO_MIN_VERSION="1.25.0"
+# 1.26.12 is the first 1.26 release with the net/http fixes the panel needs.
+GO_MIN_VERSION="1.26.12"
 NODE_MIN_VERSION="20.19.0"
-NODE_BOOTSTRAP_VERSION="22.23.2"
-NODE_BOOTSTRAP_SHA256="d60acfe00a2932254bb0ad20e01b0d74397a0875595de719654b214f4b03f307"
+NODE_BOOTSTRAP_VERSION="26.15.1"
+NODE_BOOTSTRAP_SHA256="382e7f8a496c242fcfa2063d23d7904cb5b0629a6cb059e26548f047511e41ae"
 NODE_BOOTSTRAP_URL="https://nodejs.org/dist/v${NODE_BOOTSTRAP_VERSION}/node-v${NODE_BOOTSTRAP_VERSION}-linux-x64.tar.xz"
 GO_TOOLCHAIN_BASE="${SECENTRAL_GO_TOOLCHAIN_BASE:-/opt/secentral/toolchains}"
 NODE_TOOLCHAIN_BASE="${SECENTRAL_NODE_TOOLCHAIN_BASE:-/opt/secentral/toolchains}"
@@ -493,7 +494,7 @@ install_dedicated_go_toolchain() {
   ok "Go $version installed for SECENTRAL at $install_root"
 }
 
-# Resolve a suitable compiler. Prefer any existing Go 1.25+ installation,
+# Resolve a suitable compiler. Prefer any existing Go 1.26.12+ installation,
 # including /usr/local/go when sudo's secure_path hides it. Bootstrap only when
 # no compatible compiler exists, and keep that verified toolchain for reuse.
 resolve_go_toolchain() {
@@ -890,6 +891,22 @@ Usage: sudo installer/install.sh [options]
   -v, --verbose              Verbose diagnostics
   -h, --help                 Show this help
 EOF
+}
+
+# Fail before changing the machine when this distribution release does not carry
+# a required package, instead of stopping halfway through the installation.
+require_available_packages() {
+  local IFS=' ' package version missing=()
+  for package in "$@"; do
+    version="$(LC_ALL=C apt-cache policy "$package" 2>/dev/null | awk '$1 == "Candidate:" {print $2}')"
+    if [[ -z "$version" || "$version" == "(none)" ]]; then
+      missing+=("$package")
+    elif [[ "$package" == suricata ]] && dpkg --compare-versions "${version#*:}" lt 7; then
+      error "This distribution provides Suricata ${version#*:}; SECENTRAL requires 7 or later. Use Debian 13+ or Ubuntu 24.04+, or rerun with --no-suricata."
+    fi
+  done
+  (( ${#missing[@]} == 0 )) || \
+    error "Packages not available in this distribution: ${missing[*]}. Use Debian 13+ or Ubuntu 24.04+."
 }
 
 # Allow helper functions to be sourced by automated tests without running the
@@ -1493,24 +1510,6 @@ if [[ "$VERBOSE" == true ]]; then
 else
   apt-get update -qq
 fi
-apt-get install -y --no-install-recommends curl ca-certificates >/dev/null
-
-# Validate the source and produce both binaries before installing packages that
-# may create/start system services. A source or test failure must leave DNS,
-# DHCP, Suricata and nftables service state untouched.
-step "Validating SECENTRAL build"
-build_binaries_if_missing
-
-# ── Step 1: System packages ───────────────────────────────────
-step "Installing system packages"
-
-# Preserve the resolver file/link exactly before installing Unbound. Debian's
-# unbound-resolvconf integration may transiently point the host at 127.0.0.1;
-# recovery must be surgical and must never restart all of NetworkManager.
-_RESOLV_SNAPSHOT_DIR="$(mktemp -d /tmp/secentral-resolver.XXXXXX)"
-if [[ -e /etc/resolv.conf || -L /etc/resolv.conf ]]; then
-  cp -a --no-dereference /etc/resolv.conf "${_RESOLV_SNAPSHOT_DIR}/resolv.conf"
-fi
 
 PACKAGES=(
   nftables
@@ -1561,6 +1560,26 @@ if [[ "$INSTALL_WIREGUARD" == true ]]; then
   PACKAGES+=(wireguard-tools)
 fi
 debug "APT packages: ${PACKAGES[*]}"
+require_available_packages "${PACKAGES[@]}"
+
+apt-get install -y --no-install-recommends curl ca-certificates >/dev/null
+
+# Validate the source and produce both binaries before installing packages that
+# may create/start system services. A source or test failure must leave DNS,
+# DHCP, Suricata and nftables service state untouched.
+step "Validating SECENTRAL build"
+build_binaries_if_missing
+
+# ── Step 1: System packages ───────────────────────────────────
+step "Installing system packages"
+
+# Preserve the resolver file/link exactly before installing Unbound. Debian's
+# unbound-resolvconf integration may transiently point the host at 127.0.0.1;
+# recovery must be surgical and must never restart all of NetworkManager.
+_RESOLV_SNAPSHOT_DIR="$(mktemp -d /tmp/secentral-resolver.XXXXXX)"
+if [[ -e /etc/resolv.conf || -L /etc/resolv.conf ]]; then
+  cp -a --no-dereference /etc/resolv.conf "${_RESOLV_SNAPSHOT_DIR}/resolv.conf"
+fi
 
 # From here on the machine changes: the recorded state is never replaced.
 secentral_state_mark_changes_started "${PACKAGES[@]}" curl ca-certificates \
