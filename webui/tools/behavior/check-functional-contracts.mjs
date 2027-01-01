@@ -31,6 +31,16 @@ async function builtAsset(prefix) {
   return { name: matches[0], source: await readFile(path.join(assetDir, matches[0]), 'utf8') }
 }
 
+// The root tsconfig only holds references, so a bare `vue-tsc --noEmit` checks
+// no file at all and always passes.
+await check('Verificação de tipos cobre o código da aplicação', async () => {
+  const { scripts } = JSON.parse(await read('webui/package.json'))
+  const project = JSON.parse(await read('webui/tsconfig.app.json'))
+  assert.match(scripts['check:types'] || '', /vue-tsc --noEmit -p tsconfig\.app\.json/, 'check:types deve apontar para tsconfig.app.json')
+  for (const name of ['build', 'typecheck']) includesAll(scripts[name], ['npm run check:types'], `script ${name}`)
+  includesAll(project.include.join(' '), ['src/**/*.ts', 'src/**/*.vue'], 'tsconfig.app.json')
+})
+
 await check('Registro assíncrono das onze telas com loading, erro e retry', async () => {
   const source = await read('webui/src/app/pageRegistry.ts')
   const pages = ['dashboard', 'firewall', 'nat', 'connections', 'dns', 'idsips', 'tetragon', 'vpn', 'network', 'system', 'logs']

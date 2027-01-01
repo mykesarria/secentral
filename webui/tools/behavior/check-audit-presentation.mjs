@@ -17,7 +17,14 @@ assert.equal(sourceCheck.status, 0, 'audit presentation source behavior check fa
 
 const chunks = (await readdir(assetsRoot)).filter((name) => /^LogsView-.*\.js$/.test(name))
 assert.equal(chunks.length, 1, 'expected exactly one compiled Audit chunk')
-const compiled = await readFile(path.join(assetsRoot, chunks[0]), 'utf8')
+const view = await readFile(path.join(assetsRoot, chunks[0]), 'utf8')
+// The presentation module is shared with the Dashboard, so the bundler may place
+// it in a separate chunk: follow the static imports of the Audit view.
+const imported = [...view.matchAll(/from\s*["']\.\/([\w.-]+\.js)["']/g)].map((match) => match[1])
+const compiled = [
+  view,
+  ...await Promise.all(imported.map((name) => readFile(path.join(assetsRoot, name), 'utf8'))),
+].join('\n')
 for (const marker of [
   'Visão geral da Auditoria atualizada',
   'Lista de conexões atualizada',

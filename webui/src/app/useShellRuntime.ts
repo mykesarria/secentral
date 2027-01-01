@@ -63,6 +63,30 @@ const METRICS_COMMIT_KEYS = [
   'processHealth', 'services', 'hostname', 'osName', 'kernelVersion',
 ] as const satisfies ReadonlyArray<keyof DashboardMetrics>
 
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : 'Erro desconhecido.'
+}
+
+function shortOSName(value: string): string {
+  if (!value) return 'Linux'
+  return value.split(' (')[0].replace(' GNU/Linux', '').trim() || 'Linux'
+}
+
+function formatVersion(value: string): string {
+  const trimmed = value.trim()
+  if (!trimmed) return 'v—'
+  return trimmed.startsWith('v') ? trimmed : `v${trimmed}`
+}
+
+function publishSharedMetrics(next: DashboardMetrics) {
+  publishDashboardInterfaces(legacyInterfaceCards(next.interfaces))
+  publishDashboardSystem({
+    hostname: next.hostname || '—',
+    osName: next.osName || '—',
+    kernelVersion: next.kernelVersion || '—',
+  })
+}
+
 function shallowArrayEqual<T>(left: readonly T[], right: readonly T[]): boolean {
   return left.length === right.length && left.every((value, index) => Object.is(value, right[index]))
 }

@@ -68,11 +68,11 @@ async function openHistoryRun(run: LynisScanSummary) {
     </div>
 
     <nav class="tabs security-primary-tabs lynis-tabs" role="tablist" aria-label="Seções do Lynis">
-      <button type="button" :class="['tab', { active: activeTab.value === 'summary' }]" role="tab" :aria-selected="activeTab.value === 'summary'" @click="activeTab = 'summary'">Resumo</button>
-      <button type="button" :class="['tab', { active: activeTab.value === 'findings' }]" role="tab" :aria-selected="activeTab.value === 'findings'" @click="activeTab = 'findings'">Achados</button>
-      <button type="button" :class="['tab', { active: activeTab.value === 'hardening' }]" role="tab" :aria-selected="activeTab.value === 'hardening'" @click="activeTab = 'hardening'">Hardening</button>
-      <button type="button" :class="['tab', { active: activeTab.value === 'report' }]" role="tab" :aria-selected="activeTab.value === 'report'" @click="activeTab = 'report'">Relatório</button>
-      <button type="button" :class="['tab', { active: activeTab.value === 'history' }]" role="tab" :aria-selected="activeTab.value === 'history'" @click="activeTab = 'history'">Histórico</button>
+      <button type="button" :class="['tab', { active: activeTab === 'summary' }]" role="tab" :aria-selected="activeTab === 'summary'" @click="activeTab = 'summary'">Resumo</button>
+      <button type="button" :class="['tab', { active: activeTab === 'findings' }]" role="tab" :aria-selected="activeTab === 'findings'" @click="activeTab = 'findings'">Achados</button>
+      <button type="button" :class="['tab', { active: activeTab === 'hardening' }]" role="tab" :aria-selected="activeTab === 'hardening'" @click="activeTab = 'hardening'">Hardening</button>
+      <button type="button" :class="['tab', { active: activeTab === 'report' }]" role="tab" :aria-selected="activeTab === 'report'" @click="activeTab = 'report'">Relatório</button>
+      <button type="button" :class="['tab', { active: activeTab === 'history' }]" role="tab" :aria-selected="activeTab === 'history'" @click="activeTab = 'history'">Histórico</button>
     </nav>
 
     <template v-if="activeTab === 'summary'">

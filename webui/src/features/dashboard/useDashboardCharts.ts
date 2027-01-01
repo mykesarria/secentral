@@ -582,7 +582,7 @@ export function useDashboardCharts(
       // Datasets intercalados: [avg₀, burst₀, avg₁, burst₁, …]
       // avg  → fill:'origin'  (área escura: carga sustentada)
       // burst → fill:'-1'     (área clara: zona de pico acima da média)
-      const trafficDatasets: unknown[] = [
+      const trafficDatasets: (object | null)[] = [
         {
           label: gatewayMode.value ? 'WAN entrada' : 'Download',
           data: currentSeries(rxData, (point) => point.rx_mbps),

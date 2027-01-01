@@ -1,6 +1,6 @@
 {
   "source": "webui/legacy/dashboard.html",
-  "source_sha256": "90980612b4cd0bcb66b8fee6cd38810baae58a7456566db4b9fd11326f4706fb",
+  "source_sha256": "a34499c37c59732bfc98cda1172495134b667da2641d76001e94159c5a1141d0",
   "login_source": "webui/legacy/login.html",
   "login_sha256": "bb88aa39a9ff796f0cb4175c31b605500fb536101347d374d0688530ead3e059",
   "head_sha256": "86fa96c4793f39d0c4019eb514ec4fd9bf0fdbca2a5a7fc8c712bdc916960f6e",

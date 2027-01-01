@@ -2,6 +2,7 @@ import type {
   DnsBlocklist,
   DnsCacheEntry,
   DnsEventSnapshot,
+  DnsGlobalConfig,
   DnsOverride,
   DnsOverrideType,
   DnsStats,

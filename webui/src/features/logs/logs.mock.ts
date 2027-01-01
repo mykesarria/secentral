@@ -1,4 +1,8 @@
-import type { LogTemplate } from './types'
+interface LogTemplate {
+  level: string
+  service: string
+  message: string
+}
 
 export const logTemplates: LogTemplate[] = [
   {

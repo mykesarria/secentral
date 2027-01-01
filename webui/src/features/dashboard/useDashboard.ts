@@ -883,7 +883,7 @@ export function useDashboard() {
     const request = ++idsAlertsRequest
     idsAlertsLoading.value = true
     idsAlertsError.value = ''
-    const timeRange: IdsAlertTimeRange = chartIsLive.value
+    const timeRange: IdsAlertTimeRange = chartTimeRange.value === 'live'
       ? '15'
       : chartTimeRange.value
     try {
@@ -918,9 +918,10 @@ export function useDashboard() {
   }
 
   async function loadChartTimeline() {
-    if (chartIsLive.value) return
+    const timeRange = chartTimeRange.value
+    if (timeRange === 'live') return
     if (
-      chartTimeRange.value === 'custom' &&
+      timeRange === 'custom' &&
       (!chartCustomFrom.value || !chartCustomTo.value)
     ) {
       return
@@ -930,7 +931,7 @@ export function useDashboard() {
     chartTimelineError.value = ''
     try {
       const timeline = await fetchDashboardTimeline({
-        timeRange: chartTimeRange.value,
+        timeRange,
         customFrom: chartCustomFrom.value,
         customTo: chartCustomTo.value,
       })

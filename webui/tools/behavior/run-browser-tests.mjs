@@ -79,7 +79,7 @@ function fixtureScript() {
           { name: 'secentral-dhcp', pid: 104, active: true, cpu_percent: 0.1, mem_mb: 8 },
           { name: 'networking', pid: 0, active: true, cpu_percent: 0, mem_mb: 0 },
         ],
-        dns_policy: { available: true, source: 'unbound-rpz', queries_total: 100, blocked_total: 4, allowed_total: 96, cache_hits: 60, recursive: 36, nxdomain: 20, category_cache: 60, category_recursive: 16, category_blocked: 4, category_nxdomain: 20, hit_rate_pct: 60, blocked_rate: state.dnsBlockedRate, allowed_rate: state.dnsAllowedRate },
+        dns_policy: { available: true, source: 'unbound-rpz', queries_total: state.dnsBlockedTotal + state.dnsAllowedTotal, blocked_total: state.dnsBlockedTotal, allowed_total: state.dnsAllowedTotal, cache_hits: 60, recursive: 36, nxdomain: 20, category_cache: 60, category_recursive: 16, category_blocked: 4, category_nxdomain: 20, hit_rate_pct: 60, blocked_rate: 0.1, allowed_rate: 2.4 },
         timestamp_ms: now(),
       }
     }
@@ -197,8 +197,8 @@ function fixtureScript() {
       cpuTemp: 48,
       cpuTempAvailable: true,
       cpuTempSource: 'coretemp · Package id 0',
-      dnsBlockedRate: 0.1,
-      dnsAllowedRate: 2.4,
+      dnsBlockedTotal: 4,
+      dnsAllowedTotal: 96,
       updateWarning: '',
       settingsSaveDelay: 220,
       connections: connectionRows(),
@@ -222,8 +222,8 @@ function fixtureScript() {
         this.cpuTemp = 48
         this.cpuTempAvailable = true
         this.cpuTempSource = 'coretemp · Package id 0'
-        this.dnsBlockedRate = 0.1
-        this.dnsAllowedRate = 2.4
+        this.dnsBlockedTotal = 4
+        this.dnsAllowedTotal = 96
         this.updateWarning = ''
         this.settingsSaveDelay = 220
         this.connections = connectionRows()
@@ -809,19 +809,24 @@ async function main() {
       true,
       'o backing store do Chart.js deve acompanhar a altura final do corpo do card',
     )
+    // The live chart plots how many queries happened between two samples, taken
+    // from the cumulative counters.
+    await evaluate(`window.__SECENTRAL_TEST__.dnsAllowedTotal += 6; window.__SECENTRAL_TEST__.emitMetrics()`)
+    await waitFor(`window.Chart.getChart(document.querySelector('#blockChart')).data.datasets[1].data.some((point) => point.y === 6)`, 3000, 'pico de seis consultas no gráfico')
+    await waitFor(`window.Chart.getChart(document.querySelector('#blockChart')).scales.y.max > 6`, 3000, 'eixo DNS acompanha o pico')
     assert.equal(
-      await evaluate(`(() => { const chart = window.Chart.getChart(document.querySelector('#blockChart')); return chart.scales.y.max >= 8 })()`),
+      await evaluate(`(() => { const chart = window.Chart.getChart(document.querySelector('#blockChart')); return chart.scales.y.max >= 8 && chart.scales.y.ticks.every((tick) => Number.isInteger(tick.value)) })()`),
       true,
       'o eixo DNS deve manter headroom inteiro acima de um pico de seis consultas',
     )
-    await evaluate(`window.__SECENTRAL_TEST__.dnsBlockedRate = 128; window.__SECENTRAL_TEST__.dnsAllowedRate = 0; window.__SECENTRAL_TEST__.emitMetrics()`)
-    await waitFor(`window.Chart.getChart(document.querySelector('#blockChart')).data.datasets[0].data.some((value) => value === 128)`, 3000, 'pico DNS recebido no gráfico')
-    await evaluate(`window.__SECENTRAL_TEST__.dnsBlockedRate = 0; window.__SECENTRAL_TEST__.dnsAllowedRate = 0; window.__SECENTRAL_TEST__.emitMetrics()`)
+    await evaluate(`window.__SECENTRAL_TEST__.dnsBlockedTotal += 128; window.__SECENTRAL_TEST__.emitMetrics()`)
+    await waitFor(`window.Chart.getChart(document.querySelector('#blockChart')).data.datasets[0].data.some((point) => point.y === 128)`, 3000, 'pico DNS recebido no gráfico')
+    await evaluate(`window.__SECENTRAL_TEST__.emitMetrics()`)
     await new Promise((resolve) => setTimeout(resolve, 1800))
     assert.equal(
-      await evaluate(`window.Chart.getChart(document.querySelector('#blockChart')).data.datasets.every((dataset) => dataset.data.slice(-4).every((value) => value === 0))`),
+      await evaluate(`window.Chart.getChart(document.querySelector('#blockChart')).data.datasets.every((dataset) => dataset.data.at(-1)?.y === 0)`),
       true,
-      'as taxas DNS devem encerrar em zero sem cauda exponencial dependente do pico',
+      'as contagens DNS devem encerrar em zero sem cauda exponencial dependente do pico',
     )
     await new Promise((resolve) => setTimeout(resolve, 700))
     const metricCardCenters = await evaluate(`Array.from(document.querySelectorAll('.metric-grid > .mcard')).map((card) => { const rect = card.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } })`)
@@ -919,7 +924,7 @@ async function main() {
     await waitFor(`window.__SECENTRAL_TEST__.mode === 'gateway'`, 3000, 'conclusão do salvamento de modo')
     await click('.tetragon-tabs .tab:nth-child(4)')
     await waitFor(`document.querySelectorAll('.tetragon-policy-card').length === 2`, 5000, 'políticas Tetragon funcionais')
-    await click('.tetragon-policy-card:first-child .tetragon-policy-switch')
+    await click('.tetragon-policy-card:first-child .ui-switch')
     await waitFor(`window.__SECENTRAL_TEST__.requests.some((item) => item.path === '/api/tetragon/policies/observe-sensitive-paths' && item.method === 'PUT')`, 5000, 'TracingPolicy real')
     assert.equal(await evaluate(`window.__SECENTRAL_TEST__.tetragonPolicies['observe-sensitive-paths']`), true)
 
@@ -948,6 +953,8 @@ async function main() {
     await click('#page-security > .tabs > .tab:nth-child(1)')
     await waitFor(`Boolean(document.querySelector('[data-security-overview="live"]'))`, 10_000, 'retorno à visão geral')
     await click('.security-section-actions .btn-ghost:last-child')
+    // The mode comes from the metrics stream, which the fixture sends on demand.
+    await evaluate(`window.__SECENTRAL_TEST__.emitMetrics()`)
     await waitFor(`document.querySelector('.security-section-actions .pill')?.textContent?.trim() === 'Gateway'`, 5000, 'escopo Gateway')
     assert.ok((await evaluate(`document.querySelector('.security-scope-card')?.textContent`)).includes('Tetragon, Lynis e chkrootkit'))
   })

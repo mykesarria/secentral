@@ -20,7 +20,7 @@ export interface DashboardInterface {
   name: string
   role: 'wan' | 'lan' | 'host' | 'loopback' | 'unassigned' | ''
   ipv4: string
-  ipv6: string[]
+  ipv6: readonly string[]
   mac: string
   up: boolean
   rxBytes: number
@@ -78,7 +78,7 @@ export interface DashboardMetrics {
   cpuTemp: number
   cpuTempAvailable: boolean
   cpuTempSource: string
-  loadAvg: [number, number, number]
+  loadAvg: readonly [number, number, number]
   memoryUsedMB: number
   memoryTotalMB: number
   memoryPercent: number
@@ -88,7 +88,7 @@ export interface DashboardMetrics {
   diskReadMbps: number
   diskWriteMbps: number
   uptimeSeconds: number
-  interfaces: DashboardInterface[]
+  interfaces: readonly DashboardInterface[]
   conntrack: DashboardConntrack
   services: Record<string, string>
   mode: OperatingMode

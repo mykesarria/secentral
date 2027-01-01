@@ -4,7 +4,7 @@ import type { ServiceHealth } from '../types'
 const props = defineProps<{
   label: string
   service: ServiceHealth
-  memoryTotalMB: number
+  memoryTotalMb: number
   dotId: string
   pillId: string
   cpuValueId: string

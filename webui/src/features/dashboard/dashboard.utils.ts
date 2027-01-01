@@ -446,7 +446,7 @@ export function shortOSLabel(osName: string, version = ''): string {
 }
 
 export function primaryInterface(
-  interfaces: DashboardInterface[],
+  interfaces: readonly DashboardInterface[],
 ): DashboardInterface | undefined {
   return (
     interfaces.find((item) => item.role === 'wan' || item.role === 'host') ??
@@ -458,7 +458,7 @@ export function primaryInterface(
 }
 
 export function lanInterface(
-  interfaces: DashboardInterface[],
+  interfaces: readonly DashboardInterface[],
   primary: DashboardInterface | undefined,
 ): DashboardInterface | undefined {
   return (
@@ -471,7 +471,7 @@ export function lanInterface(
 }
 
 export function legacyInterfaceCards(
-  interfaces: DashboardInterface[],
+  interfaces: readonly DashboardInterface[],
 ): DashboardInterfaceCard[] {
   return interfaces.map((item) => ({
     name: item.name,
@@ -498,7 +498,7 @@ export function legacyInterfaceCards(
   }))
 }
 
-export function preferredIPv6(addresses: string[]): string {
+export function preferredIPv6(addresses: readonly string[]): string {
   return (
     addresses.find((address) => !address.toLowerCase().startsWith('fe80:')) ??
     addresses[0] ??

@@ -33,6 +33,9 @@ function setProvisionMode(value: string | number) {
   vpn.provisionForm.mode = value === 'site_to_site' ? 'site_to_site' : 'remote_access'
   if (vpn.provisionForm.mode === 'site_to_site') vpn.provisionForm.internetAccess = false
 }
+function peerAccessLabel(peer: { access_networks: string[]; internet_access: boolean }) {
+  return [...peer.access_networks, ...(peer.internet_access ? ['Internet'] : [])].join(', ')
+}
 function setPeerMode(peer: { mode: VPNPeerMode; internetAccess: boolean }, value: string | number) {
   peer.mode = value === 'site_to_site' ? 'site_to_site' : 'remote_access'
   if (peer.mode === 'site_to_site') peer.internetAccess = false
@@ -108,7 +111,7 @@ function setPeerMode(peer: { mode: VPNPeerMode; internetAccess: boolean }, value
         <article class="card vpn-card">
           <div class="card-header"><span class="card-title">Proteção de acesso</span><span class="pill pill-ok">Guard rail ativo</span></div>
           <div class="card-body vpn-guard-list">
-            <div><i data-lucide="route" aria-hidden="true"></i><div><strong>Rotas separadas por cliente</strong><span>O servidor aceita somente os endereços pertencentes ao par; o cliente recebe apenas as LANs/VLANs escolhidas ou, opcionalmente, Internet completa.</span></div></div>
+            <div><i data-lucide="route" aria-hidden="true"></i><div><strong>Rotas separadas por cliente</strong><span>O servidor aceita somente os endereços pertencentes ao par; o cliente recebe apenas as LANs/VLANs escolhidas e, opcionalmente, a Internet.</span></div></div>
             <div><i data-lucide="shield-check" aria-hidden="true"></i><div><strong>Aplicação transacional</strong><span>Arquivo, serviço e regras VPN do firewall precisam passar; qualquer falha restaura o estado anterior.</span></div></div>
             <div><i data-lucide="history" aria-hidden="true"></i><div><strong>Recuperação no boot</strong><span>{{ vpn.overview.value.enabled ? 'Habilitada e confirmada pelo systemd.' : 'Desativada; o túnel depende de início manual.' }}</span></div></div>
             <div><i data-lucide="brick-wall" aria-hidden="true"></i><div><strong>Firewall integrado</strong><span>{{ vpn.overview.value.firewall_ready ? `Porta UDP ${vpn.overview.value.listen_port} e acessos selecionados confirmados.` : 'A política VPN ainda não foi confirmada no firewall.' }}</span></div></div>
@@ -134,7 +137,7 @@ function setPeerMode(peer: { mode: VPNPeerMode; internetAccess: boolean }, value
                 <td><code>{{ peer.endpoint || 'passivo' }}</code></td>
                 <td>{{ formatHandshake(peer.latest_handshake) }}</td>
                 <td><span>↓ {{ formatVPNBytes(peer.receive_bytes) }}</span><span>↑ {{ formatVPNBytes(peer.transmit_bytes) }}</span></td>
-                <td><code>{{ peer.access_networks.join(', ') || (peer.internet_access ? 'Internet completa' : peer.allowed_ips.join(', ')) }}</code></td>
+                <td><code>{{ peerAccessLabel(peer) || peer.allowed_ips.join(', ') }}</code></td>
               </tr>
               <tr v-if="!vpn.overview.value.peers.length"><td colspan="6" class="vpn-empty">Nenhum par configurado. A identidade local pode ser preparada antes de adicionar o primeiro destino.</td></tr>
             </tbody>
@@ -182,7 +185,7 @@ function setPeerMode(peer: { mode: VPNPeerMode; internetAccess: boolean }, value
             <div v-else class="vpn-inline-empty">Nenhuma interface LAN/VLAN IPv4 foi encontrada. Classifique e enderece a rede na tela Rede.</div>
           </div>
           <div v-if="vpn.provisionForm.mode === 'remote_access'" class="vpn-boot-control vpn-field-wide">
-            <div><strong>Usar a Internet através do SECENTRAL</strong><span>Envia todo o IPv4 do cliente pelo túnel e usa o NAT já gerenciado no modo Gateway.</span></div>
+            <div><strong>Usar a Internet através do SECENTRAL</strong><span>Envia todo o IPv4 do cliente pelo túnel e usa o NAT do Gateway. Não libera LANs/VLANs: selecione-as acima se o cliente precisar delas.</span></div>
             <UiSwitch :checked="vpn.provisionForm.internetAccess" :disabled="vpn.overview.value.operating_mode !== 'gateway'" aria-label="Permitir Internet pelo SECENTRAL" @toggle="vpn.provisionForm.internetAccess = $event" />
           </div>
           <label class="vpn-field"><span>Keepalive</span><input v-model.number="vpn.provisionForm.persistentKeepalive" type="number" min="0" max="65535" inputmode="numeric"><small>25 s funciona bem para clientes atrás de NAT.</small></label>
@@ -199,7 +202,7 @@ function setPeerMode(peer: { mode: VPNPeerMode; internetAccess: boolean }, value
           <label class="vpn-field vpn-field-wide"><span>Chave pública do par</span><input v-model.trim="peer.publicKey" type="text" maxlength="44" placeholder="Base64 com 44 caracteres" autocomplete="off" spellcheck="false"></label>
           <label class="vpn-field vpn-field-wide"><span>Endereços pertencentes ao par</span><input v-model.trim="peer.allowedIPs" type="text" placeholder="10.44.0.2/32 ou 10.80.0.0/24 para uma filial" autocomplete="off" spellcheck="false"><small>Define o que existe do outro lado do túnel. Para um único dispositivo, use seu endereço VPN /32.</small></label>
           <label class="vpn-field vpn-field-wide"><span>LANs/VLANs locais liberadas para este par</span><input v-model.trim="peer.accessNetworks" type="text" placeholder="10.77.20.0/24, 192.168.50.0/24" autocomplete="off" spellcheck="false"><small>Estas redes são aplicadas também no firewall; acesso roteado exige modo Gateway.</small></label>
-          <div v-if="peer.mode === 'remote_access'" class="vpn-boot-control vpn-field-wide"><div><strong>Internet pelo SECENTRAL</strong><span>Permite ao par usar a WAN e o NAT do Gateway.</span></div><UiSwitch :checked="peer.internetAccess" :disabled="vpn.overview.value.operating_mode !== 'gateway'" :aria-label="`Internet para ${peer.name || peer.id}`" @toggle="peer.internetAccess = $event" /></div>
+          <div v-if="peer.mode === 'remote_access'" class="vpn-boot-control vpn-field-wide"><div><strong>Internet pelo SECENTRAL</strong><span>Permite ao par usar a WAN e o NAT do Gateway, sem liberar LANs/VLANs.</span></div><UiSwitch :checked="peer.internetAccess" :disabled="vpn.overview.value.operating_mode !== 'gateway'" :aria-label="`Internet para ${peer.name || peer.id}`" @toggle="peer.internetAccess = $event" /></div>
           <label class="vpn-field"><span>Keepalive persistente</span><input v-model.number="peer.persistentKeepalive" type="number" min="0" max="65535" inputmode="numeric"><small>25 s é recomendado quando o par está atrás de NAT; 0 desativa.</small></label>
         </div>
       </article>
@@ -234,7 +237,7 @@ function setPeerMode(peer: { mode: VPNPeerMode; internetAccess: boolean }, value
       <article class="card vpn-card vpn-test-peers">
         <div class="card-header"><span class="card-title">Resultado por par</span><button type="button" class="btn btn-ghost" @click="selectTab('peers')">Gerenciar pares</button></div>
         <div class="card-body">
-          <div v-for="peer in vpn.overview.value.peers" :key="peer.id" class="vpn-test-peer-row"><span :class="['nav-dot', peer.connected ? '' : 'gray']"></span><div><strong>{{ peer.name }}</strong><small>{{ peer.access_networks.join(', ') || (peer.internet_access ? 'Internet completa' : 'Somente túnel') }}</small></div><div><strong>{{ peer.connected ? 'Handshake recente' : 'Ainda não conectado' }}</strong><small>↓ {{ formatVPNBytes(peer.receive_bytes) }} · ↑ {{ formatVPNBytes(peer.transmit_bytes) }}</small></div></div>
+          <div v-for="peer in vpn.overview.value.peers" :key="peer.id" class="vpn-test-peer-row"><span :class="['nav-dot', peer.connected ? '' : 'gray']"></span><div><strong>{{ peer.name }}</strong><small>{{ peerAccessLabel(peer) || 'Somente túnel' }}</small></div><div><strong>{{ peer.connected ? 'Handshake recente' : 'Ainda não conectado' }}</strong><small>↓ {{ formatVPNBytes(peer.receive_bytes) }} · ↑ {{ formatVPNBytes(peer.transmit_bytes) }}</small></div></div>
           <div v-if="!vpn.overview.value.peers.length" class="vpn-inline-empty">Crie um par para iniciar o teste.</div>
         </div>
       </article>

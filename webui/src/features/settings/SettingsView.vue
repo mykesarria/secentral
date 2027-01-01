@@ -7,7 +7,7 @@ import { useAppTheme, type AppEffects, type AppTheme } from '@/app/theme'
 import type { UiSelectOption, UiSelectValue } from '@/shared/ui/select'
 import { generateTemporaryPassword } from './password'
 import { useSettings } from './useSettings'
-import type { SettingsTab, SystemMode, UserAccount, UserRole, DiagnosticTool } from './types'
+import type { SettingsTab, SystemMode, UserAccount, UserRole } from './types'
 import './settings.css'
 
 const modeOptions = [
@@ -492,7 +492,7 @@ function confirmRemoveUser(userId: string, _username: string) {
     <!-- ── TAB: Rede (Diagnósticos) ──────────────────────── -->
     <!-- ═══════════════════════════════════════════════════ -->
     <section v-show="s.activeTab.value === 'network'" class="cfg-tab-pane">
-      <div v-for="tool in (['ping', 'dns', 'traceroute'] as DiagnosticTool[])" :key="tool" class="cfg-diag-card">
+      <div v-for="tool in (['ping', 'dns', 'traceroute'] as const)" :key="tool" class="cfg-diag-card">
         <div class="cfg-diag-header">
           <strong>{{ { ping: 'Ping', dns: 'DNS Lookup', traceroute: 'Traceroute' }[tool] }}</strong>
           <input v-model="s.diagnostics[tool].target" type="text" :disabled="!s.canOperate.value" :placeholder="{ ping: 'Host ou IP', dns: 'Domínio', traceroute: 'Host ou IP' }[tool]" @keyup.enter="s.runDiagnostic(tool)" />

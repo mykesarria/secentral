@@ -56,6 +56,7 @@ const {
   metricsError,
   streamState,
   chartTimeRange,
+  chartIsLive,
   dashboardLayout,
   compactLayout,
   chartCustomFrom,
@@ -439,9 +440,7 @@ function selectDashboardLayout(value: UiSelectValue) {
                 id="g-temp"
                 class="sys-stat-bar dashboard-telemetry-bar"
                 :class="{ 'is-unavailable': !metrics.cpuTempAvailable }"
-                :style="metrics.cpuTempAvailable
-                  ? { background: temperatureColor, transform: `scaleX(${temperaturePercent / 100})` }
-                  : { transform: 'scaleX(1)', opacity: '0.18' }"
+                :style="{ background: temperatureColor, transform: `scaleX(${temperaturePercent / 100})` }"
               ></div>
             </div>
           </div>

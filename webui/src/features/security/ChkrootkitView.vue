@@ -63,9 +63,9 @@ async function openHistoryRun(run: ChkrootkitScanSummary) {
     </div>
 
     <nav class="tabs security-primary-tabs chkrootkit-tabs" role="tablist" aria-label="Seções do chkrootkit">
-      <button type="button" :class="['tab', { active: activeTab.value === 'summary' }]" role="tab" :aria-selected="activeTab.value === 'summary'" @click="activeTab = 'summary'">Resumo</button>
-      <button type="button" :class="['tab', { active: activeTab.value === 'detections' }]" role="tab" :aria-selected="activeTab.value === 'detections'" @click="activeTab = 'detections'">Detecções</button>
-      <button type="button" :class="['tab', { active: activeTab.value === 'history' }]" role="tab" :aria-selected="activeTab.value === 'history'" @click="activeTab = 'history'">Histórico</button>
+      <button type="button" :class="['tab', { active: activeTab === 'summary' }]" role="tab" :aria-selected="activeTab === 'summary'" @click="activeTab = 'summary'">Resumo</button>
+      <button type="button" :class="['tab', { active: activeTab === 'detections' }]" role="tab" :aria-selected="activeTab === 'detections'" @click="activeTab = 'detections'">Detecções</button>
+      <button type="button" :class="['tab', { active: activeTab === 'history' }]" role="tab" :aria-selected="activeTab === 'history'" @click="activeTab = 'history'">Histórico</button>
     </nav>
 
     <template v-if="activeTab === 'summary'">

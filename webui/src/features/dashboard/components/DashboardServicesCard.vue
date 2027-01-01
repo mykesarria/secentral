@@ -4,7 +4,7 @@ import DashboardServiceRow from './DashboardServiceRow.vue'
 
 defineProps<{
   services: ServiceHealthMap
-  memoryTotalMB: number
+  memoryTotalMb: number
 }>()
 </script>
 

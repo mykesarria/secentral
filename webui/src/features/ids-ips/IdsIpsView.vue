@@ -118,9 +118,9 @@ function tab(tab: IdsTab) { selectTab(tab) }
       <div class="ids-period-fields">
         <UiSelect :model-value="alertTimeRange" :options="alertTimeRangeOptions" compact aria-label="Selecionar período dos alertas" @update:model-value="setTimeRange" />
         <template v-if="alertTimeRange === 'custom'">
-          <UiDateTimePicker :model-value="alertCustomFrom" aria-label="Data e hora inicial dos alertas" @update:model-value="setAlertCustomFrom" />
+          <UiDateTimePicker id="ids-alert-from" :model-value="alertCustomFrom" aria-label="Data e hora inicial dos alertas" @update:model-value="setAlertCustomFrom" />
           <span class="ids-period-separator">até</span>
-          <UiDateTimePicker :model-value="alertCustomTo" aria-label="Data e hora final dos alertas" @update:model-value="setAlertCustomTo" />
+          <UiDateTimePicker id="ids-alert-to" :model-value="alertCustomTo" aria-label="Data e hora final dos alertas" @update:model-value="setAlertCustomTo" />
         </template>
         <button type="button" class="btn btn-ghost" :disabled="alertsLoading" @click="loadAlerts">{{ alertsLoading ? 'Lendo EVE…' : 'Atualizar eventos' }}</button>
       </div>

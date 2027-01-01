@@ -1,0 +1,1 @@
+var e=`secentral:dashboard-system`;function t(e){window.dispatchEvent(new CustomEvent(`secentral:dashboard-interfaces`,{detail:e}))}function n(t){window.dispatchEvent(new CustomEvent(e,{detail:t}))}export{t as n,n as r,e as t};
