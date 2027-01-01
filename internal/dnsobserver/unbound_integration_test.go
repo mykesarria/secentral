@@ -9,6 +9,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 )
@@ -65,7 +66,7 @@ dnstap:
 	}
 
 	command := exec.CommandContext(ctx, unbound, "-d", "-c", configPath)
-	output := &strings.Builder{}
+	output := &processOutput{}
 	command.Stdout = output
 	command.Stderr = output
 	if err := command.Start(); err != nil {
@@ -97,6 +98,24 @@ dnstap:
 	t.Fatalf("Unbound response was not received through dnstap; status=%+v output=%s", observer.Status(), output.String())
 }
 
+// processOutput can be read while the process is still writing to it.
+type processOutput struct {
+	mu   sync.Mutex
+	text strings.Builder
+}
+
+func (o *processOutput) Write(data []byte) (int, error) {
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	return o.text.Write(data)
+}
+
+func (o *processOutput) String() string {
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	return o.text.String()
+}
+
 func reserveUDPPort(t *testing.T) int {
 	t.Helper()
 	listener, err := net.ListenPacket("udp", "127.0.0.1:0")
@@ -108,7 +127,7 @@ func reserveUDPPort(t *testing.T) int {
 	return port
 }
 
-func waitForDNSResponse(t *testing.T, address, name string, output *strings.Builder) []byte {
+func waitForDNSResponse(t *testing.T, address, name string, output *processOutput) []byte {
 	t.Helper()
 	deadline := time.Now().Add(3 * time.Second)
 	var lastErr error

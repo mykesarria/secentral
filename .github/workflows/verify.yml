@@ -40,6 +40,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y unbound
           unbound -V | grep -- '--enable-dnstap'
+          # Ubuntu's AppArmor profile confines /usr/sbin/unbound and blocks the
+          # test's temporary configuration; a copy elsewhere is not confined.
+          mkdir -p "$RUNNER_TEMP/bin"
+          cp /usr/sbin/unbound "$RUNNER_TEMP/bin/"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Test Unbound RPZ and real dnstap integration
         env:
           SECENTRAL_TEST_UNBOUND: '1'
