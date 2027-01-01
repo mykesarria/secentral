@@ -72,6 +72,18 @@ each with its SHA-256 checksum. They are pre-releases for testing. On a
 development version, the installer compiles the source again instead of using the
 bundled binaries.
 
+### Supported distributions
+
+| Distribution | Suricata | nftables | Status |
+|---|---|---|---|
+| Debian 13 | 7.0 | 1.1.3 | Programs tested in CI |
+| Ubuntu 24.04 LTS | 7.0 | 1.0.9 | Programs tested in CI |
+| Ubuntu 26.04 LTS | 8.0 | 1.1.6 | Programs tested in CI |
+| Debian 12, Ubuntu 22.04 | missing or 6.0 | | Refused by the installer |
+
+The CI runs each distribution's own programs with the configuration SECENTRAL
+generates. The complete installation has not been validated on a real machine yet.
+
 ## Development requirements
 
 - Linux;

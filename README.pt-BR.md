@@ -68,6 +68,18 @@ cada um com seu SHA-256. São pré-lançamentos para teste. Em uma versão de
 desenvolvimento, o instalador compila o código novamente em vez de usar os
 binários incluídos.
 
+### Distribuições suportadas
+
+| Distribuição | Suricata | nftables | Situação |
+|---|---|---|---|
+| Debian 13 | 7.0 | 1.1.3 | Programas testados no CI |
+| Ubuntu 24.04 LTS | 7.0 | 1.0.9 | Programas testados no CI |
+| Ubuntu 26.04 LTS | 8.0 | 1.1.6 | Programas testados no CI |
+| Debian 12, Ubuntu 22.04 | ausente ou 6.0 | | Recusadas pelo instalador |
+
+O CI executa os programas de cada distribuição com a configuração gerada pelo
+SECENTRAL. A instalação completa ainda não foi validada em uma máquina real.
+
 ## Requisitos de desenvolvimento
 
 - Linux;

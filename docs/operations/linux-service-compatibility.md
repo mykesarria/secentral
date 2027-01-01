@@ -1,7 +1,8 @@
 # Linux service compatibility and runtime ownership
 
 This document describes the installation model used by SECENTRAL on Ubuntu,
-Linux Mint, Debian, and derivatives.
+Linux Mint, Debian, and derivatives. It requires a base of Debian 13 or Ubuntu
+24.04 or later, which provide Suricata 7 or 8 and dnscrypt-proxy.
 
 ## Firewall state
 
