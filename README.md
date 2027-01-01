@@ -1,5 +1,18 @@
 # SECENTRAL
 
+> [!WARNING]
+> **Projeto em desenvolvimento (0.1.0-dev). Não use em produção.**
+>
+> - A instalação assume o controle do firewall da máquina: desativa UFW e
+>   firewalld e apaga as regras existentes, inclusive as do Docker e do libvirt.
+> - O instalador e o desinstalador ainda não foram validados em uma máquina real.
+>   Teste somente em uma VM descartável.
+> - Não houve auditoria de segurança externa. API, banco e configuração podem
+>   mudar sem compatibilidade entre versões.
+> - O software é fornecido sem garantia, nos termos da [AGPL-3.0](LICENSE).
+>
+> *Work in progress. Not ready for production: test only in a disposable VM.*
+
 SECENTRAL é um firewall Linux com interface web, inspirado na experiência de
 OPNsense e pfSense, mas projetado para dois cenários de proteção:
 
@@ -39,17 +52,14 @@ feche permissões SECENTRAL já confirmadas.
 A instalação assume **propriedade exclusiva do firewall**. UFW, firewalld e
 serviços legados de persistência iptables são desativados/mascarados, e o
 ruleset ativo anterior é substituído por nftables gerenciado pelo SECENTRAL. O
-instalador não tenta mesclar regras de outro firewall. Backup/snapshot do
-sistema hospedeiro, quando desejado, é responsabilidade do operador.
+instalador não tenta mesclar regras de outro firewall. Ele registra o estado
+anterior para o [desinstalador](docs/operations/uninstall.md), mas isso não
+substitui um backup ou snapshot do sistema, que é responsabilidade do operador.
 
 O projeto separa o plano de controle do plano privilegiado. O Manager atende a
 API, a interface, a autenticação e o banco SQLite sem privilégios de rede. O
 Net-Daemon é o único processo autorizado a interagir com nftables, conntrack,
 interfaces e serviços do sistema.
-
-> O projeto está em desenvolvimento. Antes de instalar em uma máquina que seja
-> o único gateway de uma rede, execute a validação completa e mantenha um meio
-> alternativo de acesso ao equipamento.
 
 ## Requisitos de desenvolvimento
 

@@ -1,5 +1,8 @@
 # Como contribuir
 
+> O projeto está em desenvolvimento e ainda muda bastante. Antes de um trabalho
+> grande, abra uma issue para combinar a direção.
+
 1. Prepare o ambiente conforme o [README](README.md#requisitos-de-desenvolvimento).
 2. Escreva primeiro um teste que falhe e depois a correção.
 3. Se alterar `webui/src`, execute `make frontend` e inclua os arquivos gerados em
