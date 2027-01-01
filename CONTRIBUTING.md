@@ -22,3 +22,5 @@ em um namespace de rede isolado, sem tocar no firewall da máquina.
 Use apenas dados fictícios em testes, exemplos e capturas: IPs `192.0.2.0/24`,
 `198.51.100.0/24` e `203.0.113.0/24`, domínios `example.com`, MACs iniciados em
 `02:00`. Vulnerabilidades seguem a [política de segurança](SECURITY.md).
+
+As contribuições são aceitas sob a mesma licença do projeto, a [AGPL-3.0](LICENSE).

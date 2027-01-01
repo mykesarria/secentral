@@ -264,3 +264,13 @@ moderno claro e clássico, com Mica estrutural, Acrylic apenas em superfícies
 transitórias, micro-iluminação orientada ao ponteiro e efeitos reduzidos
 independentes da paleta. A referência completa está em
 [identidade visual Fluent](docs/design/secentral-identidade-visual-fluent-design.html).
+
+## Licença
+
+O SECENTRAL é software livre sob a [GNU Affero General Public License v3.0](LICENSE)
+(`AGPL-3.0-only`), sem garantia de qualquer tipo. Quem distribuir uma versão
+modificada, ou permitir que outras pessoas a usem pela rede, precisa oferecer a
+elas o código-fonte correspondente.
+
+As bibliotecas e fontes de terceiros mantêm as próprias licenças; as da interface
+estão em [`cmd/manager/web/vendor/licenses`](cmd/manager/web/vendor/licenses).
